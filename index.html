@@ -1,2403 +1,1013 @@
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
   <meta charset="UTF-8" />
-
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-
-  <title>AI FREE FIRE ULTIMATE GAMING OPTIMIZER</title>
-
+  <title>FREE FIRE SENSITIVITY GENERATOR | Pro &amp; Creator Settings (0-200)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&family=Teko:wght@600;700&display=swap" rel="stylesheet" />
   <style>
-
     :root {
-
-      --bg: #08090d;
-
-      --panel: #11131b;
-
-      --card: #171a24;
-
-      --border: rgba(255, 42, 42, 0.28);
-
-      --red: #ff2424;
-
+      --bg-black: #060608;
+      --bg-panel: rgba(15, 15, 20, 0.94);
+      --bg-card: rgba(23, 23, 30, 0.96);
+      --red: #ff1a1a;
+      --red-dark: #8f0000;
       --orange: #ff9f1c;
-
-      --cyan: #00e5ff;
-
-      --text: #f3f4f6;
-
+      --green: #22c55e;
+      --border: rgba(255, 26, 26, 0.28);
+      --text: #f5f5f7;
       --muted: #9ca3af;
-
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
     html { scroll-behavior: smooth; }
-
     body {
-
-      background: var(--bg);
-
+      background: var(--bg-black);
       color: var(--text);
-
       font-family: 'Rajdhani', -apple-system, BlinkMacSystemFont, sans-serif;
-
       min-height: 100vh;
-
-      line-height: 1.45;
-
       overflow-x: hidden;
-
+      line-height: 1.42;
     }
+    button, select, input { touch-action: manipulation; font-family: inherit; }
 
-    button, select, input, textarea { font-family: inherit; touch-action: manipulation; }
-
-    .bg-backdrop {
-
+    .bg-layer {
       position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 0; pointer-events: none;
-
       background:
-
-        radial-gradient(circle at 18% 10%, rgba(255, 36, 36, 0.16), transparent 42%),
-
-        radial-gradient(circle at 85% 20%, rgba(0, 229, 255, 0.08), transparent 38%),
-
-        radial-gradient(circle at 50% 90%, rgba(255, 159, 28, 0.09), transparent 45%);
-
+        radial-gradient(circle at 50% 8%, rgba(255, 24, 24, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 85% 82%, rgba(170, 0, 0, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 12% 75%, rgba(255, 40, 40, 0.12) 0%, transparent 45%),
+        linear-gradient(180deg, #09090d 0%, #040406 100%);
+    }
+    .bg-grid {
+      position: absolute; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 26, 26, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 26, 26, 0.05) 1px, transparent 1px);
+      background-size: 36px 36px;
+      -webkit-mask-image: radial-gradient(circle at center, black 38%, transparent 95%);
+      mask-image: radial-gradient(circle at center, black 38%, transparent 95%);
+    }
+    .bg-watermark {
+      position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; pointer-events: none;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      overflow: hidden; -webkit-user-select: none; user-select: none;
+    }
+    .bg-watermark span {
+      font-family: 'Teko', 'Orbitron', sans-serif; font-weight: 700; text-transform: uppercase;
+      line-height: 0.82; white-space: nowrap; text-align: center; pointer-events: none;
+    }
+    .bg-watermark .wm-ff {
+      font-size: clamp(4.8rem, 19vw, 18rem); letter-spacing: 0.04em;
+      color: rgba(255, 26, 26, 0.06); -webkit-text-stroke: 2px rgba(255, 35, 35, 0.16);
+      transform: rotate(-6deg) translateY(8px);
+    }
+    .bg-watermark .wm-garena {
+      font-size: clamp(3.8rem, 15vw, 14rem); letter-spacing: 0.15em;
+      color: transparent; -webkit-text-stroke: 2px rgba(255, 255, 255, 0.055);
+      transform: rotate(-6deg);
     }
 
-    .topbar { position: sticky; top: 0; z-index: 40; background: rgba(10, 11, 16, 0.96); border-bottom: 1px solid var(--border); }
+    .container { position: relative; z-index: 10; max-width: 960px; margin: 0 auto; padding: 20px 15px 56px; }
 
-    .topbar-inner { max-width: 1120px; margin: 0 auto; padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    header { text-align: center; margin-bottom: 22px; }
+    .brand-bar {
+      display: inline-flex; align-items: center; background: rgba(255, 20, 20, 0.12);
+      border: 1px solid var(--border); padding: 7px 17px; border-radius: 50px; margin-bottom: 12px;
+      box-shadow: 0 0 22px rgba(255, 26, 26, 0.22);
+    }
+    .garena-logo {
+      width: 32px; height: 32px; margin-right: 10px;
+      filter: drop-shadow(0 0 10px rgba(255, 26, 26, 0.9));
+      animation: pulseGlow 2.4s infinite ease-in-out;
+    }
+    .brand-tag { font-family: 'Orbitron', sans-serif; font-size: 0.74rem; font-weight: 800; letter-spacing: 2.2px; color: #ff5252; text-transform: uppercase; }
 
-    .logo-wrap { display: flex; align-items: center; margin-bottom: 4px; }
+    h1 {
+      font-family: 'Orbitron', sans-serif; font-size: clamp(1.65rem, 5vw, 2.95rem); font-weight: 900;
+      letter-spacing: 1.4px; line-height: 1.12; text-transform: uppercase; margin-bottom: 8px;
+    }
+    h1 .highlight {
+      display: inline-block;
+      background: linear-gradient(90deg, #ff1a1a, #ff6b3d, #ff1a1a); background-size: 200% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      animation: shineText 3.8s linear infinite;
+    }
+    .subtitle { color: var(--muted); font-size: clamp(0.95rem, 2.5vw, 1.08rem); font-weight: 600; max-width: 620px; margin: 0 auto 12px; }
+    .badges-row { display: flex; justify-content: center; flex-wrap: wrap; }
+    .pill {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase;
+      padding: 4px 11px; margin: 3px; border-radius: 4px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14); color: #d1d5db;
+    }
+    .pill.red { background: rgba(255, 26, 26, 0.16); border-color: rgba(255, 26, 26, 0.45); color: #ff7a7a; }
 
-    .emblem { width: 38px; height: 38px; flex-shrink: 0; margin-right: 11px; }
+    .hud-panel {
+      position: relative; background: var(--bg-panel); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px 16px; margin-bottom: 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    .hud-panel::before, .hud-panel::after { content: ''; position: absolute; width: 18px; height: 18px; border: 2px solid var(--red); pointer-events: none; }
+    .hud-panel::before { top: 0; left: 0; border-right: none; border-bottom: none; border-top-left-radius: 14px; }
+    .hud-panel::after { bottom: 0; right: 0; border-left: none; border-top: none; border-bottom-right-radius: 14px; }
+    @media (min-width: 640px) { .hud-panel { padding: 26px 24px; } }
 
-    .brand-title { font-family: 'Orbitron', sans-serif; font-size: clamp(0.92rem, 2.5vw, 1.18rem); font-weight: 900; letter-spacing: 0.9px; }
+    .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 13px; }
+    .section-title {
+      display: flex; align-items: center; font-family: 'Orbitron', sans-serif; font-size: 0.96rem;
+      font-weight: 800; letter-spacing: 0.9px; text-transform: uppercase; color: #fff; margin-bottom: 4px;
+    }
+    .step-badge {
+      display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px;
+      margin-right: 9px; background: linear-gradient(135deg, var(--red), var(--red-dark));
+      border-radius: 6px; font-size: 0.8rem; box-shadow: 0 0 10px rgba(255, 26, 26, 0.45);
+    }
+    .hint-text { font-size: 0.84rem; color: #ff7a7a; font-weight: 700; }
 
-    .brand-sub { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    .brand-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-gap: 9px; gap: 9px; margin-bottom: 20px; }
+    @media (min-width: 600px) { .brand-grid { grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); } }
+    .brand-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 11px 6px; min-height: 62px; background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; color: #e5e7eb;
+      font-size: 0.94rem; font-weight: 700; cursor: pointer; -webkit-appearance: none; appearance: none;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+    .brand-btn svg, .brand-btn span { pointer-events: none; }
+    .brand-btn svg { width: 20px; height: 20px; margin-bottom: 4px; opacity: 0.9; }
+    .brand-btn.active {
+      background: linear-gradient(145deg, rgba(255, 26, 26, 0.3), rgba(140, 0, 0, 0.42));
+      border-color: var(--red); color: #fff; box-shadow: 0 0 16px rgba(255, 26, 26, 0.4);
+    }
+    .brand-btn:active { transform: scale(0.96); }
 
-    .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; }
+    .two-col { display: grid; grid-template-columns: 1fr; grid-gap: 12px; gap: 12px; margin-bottom: 18px; }
+    @media (min-width: 640px) { .two-col { grid-template-columns: 1fr 1.6fr; } }
+    .field-label { display: block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+    .gaming-input, .gaming-select {
+      width: 100%; height: 48px; padding: 0 14px; background: #0c0d12;
+      border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 9px; color: #fff;
+      font-size: 16px; font-weight: 600; outline: none; -webkit-appearance: none; appearance: none;
+    }
+    .select-wrap { position: relative; }
+    .select-wrap::after {
+      content: ''; position: absolute; right: 15px; top: 50%; width: 10px; height: 10px; margin-top: -7px;
+      border-right: 2.5px solid #ff3b30; border-bottom: 2.5px solid #ff3b30; transform: rotate(45deg); pointer-events: none;
+    }
+    .gaming-select { padding-right: 38px; cursor: pointer; }
+    .gaming-select option { background: #111218; color: #fff; }
+    .gaming-input:focus, .gaming-select:focus { border-color: var(--red); }
 
-    .topbar-actions > * { margin: 2px 0 2px 6px; }
+    .mode-grid { display: grid; grid-template-columns: repeat(2, 1fr); grid-gap: 8px; gap: 8px; margin-bottom: 20px; }
+    @media (min-width: 560px) { .mode-grid { grid-template-columns: repeat(4, 1fr); } }
+    .mode-btn {
+      padding: 11px 6px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px; color: var(--muted); font-size: 0.88rem; font-weight: 700; text-transform: uppercase;
+      cursor: pointer; -webkit-appearance: none; appearance: none;
+    }
+    .mode-btn.active { background: rgba(255, 26, 26, 0.24); border-color: var(--red); color: #fff; box-shadow: 0 0 12px rgba(255, 26, 26, 0.3); }
 
-    .nav-tabs { max-width: 1120px; margin: 0 auto; padding: 0 16px 10px; display: flex; flex-wrap: wrap; }
+    .btn-generate {
+      position: relative; width: 100%; padding: 17px 20px; border: none; border-radius: 10px;
+      background: linear-gradient(90deg, #b80000 0%, #ff1a1a 50%, #b80000 100%); background-size: 200% auto;
+      color: #fff; font-family: 'Orbitron', sans-serif; font-size: clamp(0.95rem, 3.2vw, 1.16rem);
+      font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; cursor: pointer;
+      -webkit-appearance: none; appearance: none; overflow: hidden;
+      box-shadow: 0 0 28px rgba(255, 26, 26, 0.6), 0 8px 20px rgba(0, 0, 0, 0.6);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .btn-generate svg { margin-right: 10px; pointer-events: none; }
+    .btn-generate span { pointer-events: none; }
+    .btn-generate::after {
+      content: ''; position: absolute; top: -50%; left: -60%; width: 45%; height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+      transform: skewX(-25deg); animation: sweep 3s infinite ease-in-out; pointer-events: none;
+    }
+    .btn-generate:active { transform: scale(0.98); }
 
-    .nav-tab {
+    .results-box { display: none; animation: fadeSlideUp 0.35s ease-out; }
+    .results-box.visible { display: block; }
+    .device-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+    .device-name { font-family: 'Orbitron', sans-serif; font-size: clamp(1.04rem, 3vw, 1.35rem); font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .spec-chips { display: flex; flex-wrap: wrap; }
+    .spec-chip { padding: 4px 10px; margin: 3px 6px 3px 0; background: rgba(255, 26, 26, 0.16); border: 1px solid rgba(255, 26, 26, 0.42); border-radius: 6px; font-size: 0.82rem; font-weight: 700; color: #ffd4d4; }
 
-      padding: 8px 13px; margin: 3px 6px 3px 0; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.14);
+    .sens-grid { display: grid; grid-template-columns: 1fr; grid-gap: 12px; gap: 12px; margin-bottom: 18px; }
+    @media (min-width: 600px) { .sens-grid { grid-template-columns: repeat(2, 1fr); } }
+    .sens-card { background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 13px 15px; }
+    .sens-top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
+    .sens-label { font-family: 'Orbitron', sans-serif; font-size: 0.88rem; font-weight: 700; text-transform: uppercase; display: flex; align-items: center; }
+    .sens-dot { width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 8px var(--red); }
+    .sens-val { font-family: 'Orbitron', sans-serif; font-size: 1.48rem; font-weight: 900; color: #ff3b30; }
+    .sens-max { font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-left: 3px; }
+    .bar-track { width: 100%; height: 9px; background: rgba(255, 255, 255, 0.08); border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, #990000, #ff1a1a, #ff7a3d); transition: width 0.65s ease-out; }
 
-      background: rgba(255, 255, 255, 0.04); color: var(--muted); font-family: 'Orbitron', sans-serif;
-
-      font-size: 0.74rem; font-weight: 700; cursor: pointer; -webkit-appearance: none; appearance: none;
-
+    .actions-row { display: grid; grid-template-columns: 1fr; grid-gap: 10px; gap: 10px; margin-bottom: 16px; }
+    @media (min-width: 520px) { .actions-row { grid-template-columns: 1.5fr 1fr; } }
+    .btn-copy {
+      padding: 14px 18px; border: 1px solid #ff3b30; border-radius: 10px;
+      background: linear-gradient(135deg, #ff1a1a, #b30000); color: #fff;
+      font-family: 'Orbitron', sans-serif; font-size: 0.92rem; font-weight: 800; letter-spacing: 1.4px;
+      text-transform: uppercase; cursor: pointer; -webkit-appearance: none; appearance: none;
+      box-shadow: 0 0 20px rgba(255, 26, 26, 0.45);
+    }
+    .btn-copy.copied { background: linear-gradient(135deg, #16a34a, #15803d); border-color: #22c55e; }
+    .btn-secondary {
+      padding: 14px 16px; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05); color: #fff;
+      font-family: 'Orbitron', sans-serif; font-size: 0.84rem; font-weight: 700; text-transform: uppercase; cursor: pointer;
     }
 
-    .nav-tab.active { background: rgba(255, 36, 36, 0.24); border-color: var(--red); color: #fff; box-shadow: 0 0 14px rgba(255, 36, 36, 0.28); }
-
-    .container { position: relative; z-index: 5; max-width: 1120px; margin: 0 auto; padding: 18px 15px 60px; }
-
-    .view { display: none; }
-
-    .view.active { display: block; }
-
-    .hidden { display: none !important; }
-
-    .panel {
-
-      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
-
-      padding: 18px; margin-bottom: 18px; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
-
+    .cal-title { font-family: 'Orbitron', sans-serif; font-size: 0.82rem; color: var(--orange); text-transform: uppercase; margin-bottom: 8px; }
+    .cal-row { display: flex; flex-wrap: wrap; margin-bottom: 12px; }
+    .cal-btn {
+      padding: 7px 12px; margin: 3px 6px 3px 0; border-radius: 99px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #e5e7eb; font-size: 0.84rem; font-weight: 700; cursor: pointer;
     }
-
-    .warning-banner { border-color: var(--red); background: rgba(160, 0, 0, 0.3); text-align: center; }
-
-    .warning-banner strong { color: #ffd166; }
-
-    .panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-
-    h2 { font-family: 'Orbitron', sans-serif; font-size: 1.04rem; letter-spacing: 0.8px; color: #fff; margin-bottom: 4px; }
-
-    h3 { font-family: 'Orbitron', sans-serif; font-size: 0.92rem; margin-bottom: 10px; color: var(--orange); }
-
-    .eyebrow { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 1.4px; color: var(--cyan); font-weight: 700; }
-
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); grid-gap: 12px; gap: 12px; margin-bottom: 14px; }
-
-    .field { display: flex; flex-direction: column; margin-bottom: 10px; }
-
-    .field label { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin-bottom: 5px; }
-
-    .align-end { justify-content: flex-end; }
-
-    .input, .select, .textarea {
-
-      width: 100%; min-height: 46px; padding: 8px 12px; background: #0a0c12; color: #fff;
-
-      border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 8px; font-size: 16px; font-weight: 600; outline: none;
-
-    }
-
-    .select { cursor: pointer; }
-
-    .select option { background: #11131b; color: #ffffff; }
-
-    .input:focus, .select:focus, .textarea:focus { border-color: var(--cyan); }
-
-    .btn-primary {
-
-      min-height: 46px; padding: 10px 18px; border: none; border-radius: 8px; cursor: pointer;
-
-      background: linear-gradient(135deg, #d90000, #ff3824); color: #fff;
-
-      font-family: 'Orbitron', sans-serif; font-size: 0.82rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
-
-      -webkit-appearance: none; appearance: none;
-
-    }
-
-    .btn-primary.glow { box-shadow: 0 0 22px rgba(255, 36, 36, 0.55); }
-
-    .btn-primary:active { transform: scale(0.98); }
-
-    .btn-outline {
-
-      min-height: 38px; padding: 8px 13px; border-radius: 8px; cursor: pointer;
-
-      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.22);
-
-      color: #e5e7eb; font-family: 'Orbitron', sans-serif; font-size: 0.74rem; font-weight: 700;
-
-      -webkit-appearance: none; appearance: none;
-
-    }
-
-    .btn-outline:hover { border-color: var(--cyan); color: #fff; }
-
-    .btn-browser-top { border-color: var(--red); color: #fff; background: rgba(255, 36, 36, 0.16); }
-
-    .pill { padding: 4px 10px; border-radius: 99px; font-size: 0.76rem; font-weight: 700; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18); display: inline-block; }
-
-    .pill.cyan { color: var(--cyan); border-color: rgba(0, 229, 255, 0.45); background: rgba(0, 229, 255, 0.1); }
-
-    .pill.orange { color: var(--orange); border-color: rgba(255, 159, 28, 0.45); background: rgba(255, 159, 28, 0.1); }
-
-    .row-between { display: flex; flex-wrap: wrap; align-items: center; }
-
-    .row-between > * { margin: 4px 8px 4px 0; }
-
-    .quick-lists { margin-bottom: 14px; }
-
-    .quick-lists > div { margin-bottom: 6px; }
-
-    .mini-label { font-size: 0.82rem; font-weight: 700; color: var(--orange); margin-right: 6px; }
-
-    .chip-row { display: inline-flex; flex-wrap: wrap; }
-
-    .chip-btn, .cal-btn {
-
-      padding: 7px 12px; margin: 3px 6px 3px 0; border-radius: 99px; background: var(--card); border: 1px solid rgba(255, 255, 255, 0.2);
-
-      color: #fff; font-size: 0.84rem; font-weight: 700; cursor: pointer; -webkit-appearance: none; appearance: none;
-
-    }
-
     .cal-btn:hover { border-color: var(--orange); color: var(--orange); }
 
-    .search-results { max-height: 220px; overflow-y: auto; background: #0a0c12; border: 1px solid var(--cyan); border-radius: 8px; margin-bottom: 14px; }
+    .dpi-box {
+      padding: 13px 15px; border-radius: 10px; margin-top: 10px;
+      background: rgba(255, 159, 28, 0.08); border: 1px solid rgba(255, 159, 28, 0.35);
+      font-size: 0.92rem;
+    }
+    .dpi-box strong { color: var(--orange); }
 
-    .search-item { padding: 10px 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); cursor: pointer; display: flex; justify-content: space-between; font-weight: 600; }
+    .creators-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); grid-gap: 11px; gap: 11px; }
+    .creator-card {
+      background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 11px;
+      padding: 14px; cursor: pointer; text-align: left; color: #fff;
+      transition: border-color 0.2s, transform 0.15s, background 0.2s; -webkit-appearance: none; appearance: none;
+    }
+    .creator-card:hover { border-color: var(--red); transform: translateY(-2px); }
+    .creator-card.active {
+      border-color: var(--red); background: linear-gradient(145deg, rgba(255, 26, 26, 0.24), rgba(20, 20, 28, 0.96));
+      box-shadow: 0 0 18px rgba(255, 26, 26, 0.35);
+    }
+    .creator-card * { pointer-events: none; }
+    .creator-name { font-family: 'Orbitron', sans-serif; font-size: 0.98rem; font-weight: 800; color: #fff; margin-bottom: 3px; }
+    .creator-role { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: #ff6b6b; letter-spacing: 0.8px; margin-bottom: 6px; }
+    .creator-mini { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
 
-    .search-item:hover { background: rgba(0, 229, 255, 0.12); }
+    .os-switch { display: grid; grid-template-columns: repeat(2, 1fr); grid-gap: 8px; gap: 8px; margin-bottom: 14px; }
+    .os-btn {
+      padding: 11px 10px; border-radius: 9px; background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14); color: var(--muted);
+      font-family: 'Orbitron', sans-serif; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .os-btn.active { background: rgba(255, 26, 26, 0.22); border-color: var(--red); color: #fff; }
+    .tips-grid { display: grid; grid-template-columns: 1fr; grid-gap: 10px; gap: 10px; }
+    @media (min-width: 640px) { .tips-grid { grid-template-columns: repeat(2, 1fr); } }
+    .tip-card {
+      background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 10px; padding: 13px 14px;
+    }
+    .tip-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
+    .tip-name { font-family: 'Orbitron', sans-serif; font-size: 0.84rem; font-weight: 700; color: #fff; }
+    .toggle-badge {
+      padding: 2px 9px; border-radius: 99px; font-size: 0.72rem; font-weight: 800; text-transform: uppercase;
+    }
+    .toggle-badge.off { background: rgba(255, 36, 36, 0.18); border: 1px solid #ff3b30; color: #ff7a7a; }
+    .toggle-badge.on { background: rgba(34, 197, 94, 0.18); border: 1px solid #22c55e; color: #4ade80; }
+    .toggle-badge.set { background: rgba(255, 159, 28, 0.18); border: 1px solid #ff9f1c; color: #ffbf69; }
+    .tip-path { font-size: 0.82rem; color: #ff8585; font-weight: 700; margin-bottom: 4px; }
+    .tip-desc { font-size: 0.9rem; color: #d1d5db; }
 
-    .spec-grid, .sens-grid, .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); grid-gap: 12px; gap: 12px; margin: 12px 0; }
-
-    .spec-item, .sens-card, .guide-card { background: var(--card); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 10px; padding: 12px 14px; }
-
-    .spec-k { font-size: 0.76rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }
-
-    .spec-v { font-size: 1rem; font-weight: 700; color: #fff; }
-
-    .source-line { font-size: 0.86rem; color: var(--muted); word-break: break-word; }
-
-    .source-line a { color: var(--cyan); }
-
-    .divider { border: none; border-top: 1px solid rgba(255, 255, 255, 0.1); margin: 18px 0; }
-
-    .muted-note { color: var(--muted); font-size: 0.92rem; margin-bottom: 10px; }
-
-    .sens-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
-
-    .sens-num { font-family: 'Orbitron', sans-serif; font-size: 1.4rem; font-weight: 900; color: var(--red); }
-
-    .bar-track { height: 8px; background: rgba(255, 255, 255, 0.08); border-radius: 99px; overflow: hidden; }
-
-    .bar-fill { height: 100%; background: linear-gradient(90deg, #a80000, #ff2424, #ff9f1c); }
-
-    .diag-report, .history-box { margin-top: 12px; padding: 12px; background: var(--card); border: 1px solid rgba(0, 229, 255, 0.3); border-radius: 10px; font-size: 0.94rem; }
-
-    .table-wrap { overflow-x: auto; }
-
-    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-
-    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
-
-    th { color: var(--cyan); font-family: 'Orbitron', sans-serif; font-size: 0.74rem; text-transform: uppercase; }
-
-    .modal { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 100; background: rgba(0, 0, 0, 0.84); display: flex; align-items: center; justify-content: center; padding: 14px; overflow-y: auto; }
-
-    .modal-card { width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; background: var(--panel); border: 1.5px solid var(--red); border-radius: 14px; padding: 20px; }
-
-    .checkbox-inline { display: inline-flex; align-items: center; font-weight: 700; }
-
-    .checkbox-inline input { margin-right: 6px; }
+    footer { text-align: center; color: #6b7280; font-size: 0.84rem; margin-top: 22px; }
 
     .toast {
-
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(90px);
-
-      background: #10131b; border: 1px solid var(--cyan); color: #fff; padding: 10px 20px; border-radius: 99px;
-
-      font-family: 'Orbitron', sans-serif; font-size: 0.78rem; opacity: 0; transition: 0.25s; z-index: 200; pointer-events: none;
-
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(90px);
+      background: #121218; border: 1px solid #22c55e; color: #fff; padding: 11px 22px; border-radius: 50px;
+      font-family: 'Orbitron', sans-serif; font-size: 0.78rem; font-weight: 700; opacity: 0; transition: 0.25s; z-index: 200; pointer-events: none;
     }
-
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+    @keyframes pulseGlow { 0%, 100% { filter: drop-shadow(0 0 8px rgba(255, 26, 26, 0.75)); } 50% { filter: drop-shadow(0 0 18px rgba(255, 60, 40, 1)); } }
+    @keyframes shineText { to { background-position: 200% center; } }
+    @keyframes sweep { 0% { left: -60%; } 35%, 100% { left: 130%; } }
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
   </style>
-
 </head>
-
 <body>
-
-  <div class="bg-backdrop" aria-hidden="true"></div>
-
-  <header class="topbar">
-
-    <div class="topbar-inner">
-
-      <div class="logo-wrap">
-
-        <svg class="emblem" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-
-          <path d="M32 4L56 15V33C56 46.8 45.8 56.9 32 60C18.2 56.9 8 46.8 8 33V15L32 4Z" fill="#ff1e1e" stroke="#00e5ff" stroke-width="2"/>
-
-          <path d="M29 21L38 15L35 26L43 28L28 45L31 32L23 30L29 21Z" fill="#ff9f1c"/>
-
-        </svg>
-
-        <div>
-
-          <div class="brand-title">AI FREE FIRE ULTIMATE GAMING OPTIMIZER</div>
-
-          <div class="brand-sub">Global Smartphone Database &bull; Diagnostics &bull; 0–200 Sensitivity &bull; Android DPI</div>
-
-        </div>
-
-      </div>
-
-      <div class="topbar-actions">
-
-        <button type="button" id="openBrowserBtn" class="btn-outline btn-browser-top">OPEN IN BROWSER</button>
-
-        <span class="pill cyan">Single-File HTML</span>
-
-      </div>
-
-    </div>
-
-    <nav class="nav-tabs" id="navTabs">
-
-      <button type="button" class="nav-tab active" data-view="selectorView">1. Device &amp; Optimize</button>
-
-      <button type="button" class="nav-tab" data-view="scannerView">2. Device Scanner</button>
-
-      <button type="button" class="nav-tab" data-view="compareView">3. Compare &amp; Coverage</button>
-
-      <button type="button" class="nav-tab" data-view="adminView">4. Database Manager</button>
-
-    </nav>
-
-  </header>
+  <div class="bg-layer" aria-hidden="true"><div class="bg-grid"></div></div>
+  <div class="bg-watermark" aria-hidden="true">
+    <span class="wm-ff">FREE FIRE</span>
+    <span class="wm-garena">GARENA</span>
+  </div>
 
   <main class="container">
-
-    <div id="jsWarning" class="panel warning-banner">
-
-      <strong>Opened inside iPhone Files Preview:</strong> iOS Quick Look pauses interactive buttons. Use the <strong>Apple Shortcut (Base64 &rarr; Open URLs)</strong> to launch this file inside <strong>Safari</strong>!
-
-    </div>
-
-    <script>document.getElementById('jsWarning').style.display = 'none';</script>
-
-    <!-- VIEW 1: 6-STEP SMARTPHONE SELECTOR + SENSITIVITY + DPI + CALIBRATION + GUIDE -->
-
-    <section id="selectorView" class="view active">
-
-      <div class="panel">
-
-        <div class="panel-head">
-
-          <h2>Smartphone Selection &amp; Verification</h2>
-
-          <input type="text" id="globalSearchInput" class="input" placeholder="Search model or number (e.g. iPhone 17 Pro Max, SM-S928B, A27)..." autocomplete="off" />
-
-        </div>
-
-        <div id="searchResultsBox" class="search-results hidden"></div>
-
-        <div class="quick-lists">
-
-          <div><span class="mini-label">Favorites:</span> <span id="favoritesBar" class="chip-row"></span></div>
-
-          <div><span class="mini-label">Recent:</span> <span id="recentsBar" class="chip-row"></span></div>
-
-        </div>
-
-        <div class="grid-3">
-
-          <div class="field"><label for="mfrSelect">Step 1: Manufacturer</label><select id="mfrSelect" class="select"></select></div>
-
-          <div class="field"><label for="familySelect">Step 2: Smartphone Family</label><select id="familySelect" class="select"></select></div>
-
-          <div class="field"><label for="modelSelect">Step 3: Exact Model</label><select id="modelSelect" class="select"></select></div>
-
-          <div class="field"><label for="variantSelect">Step 4: Hardware / Regional Variant</label><select id="variantSelect" class="select"></select></div>
-
-          <div class="field"><label for="osSelect">Step 5: Operating System Version</label><select id="osSelect" class="select"></select></div>
-
-          <div class="field align-end"><button type="button" id="confirmDeviceBtn" class="btn-primary">Step 6: Confirm Device</button></div>
-
-        </div>
-
-        <div class="row-between">
-
-          <button type="button" id="favoriteToggleBtn" class="btn-outline">Save to Favorites</button>
-
-          <button type="button" id="addCompareBtn" class="btn-outline">Add to Comparison</button>
-
-          <button type="button" id="openReportModalBtn" class="btn-outline">Report Unknown Model</button>
-
-        </div>
-
+    <header>
+      <div class="brand-bar">
+        <svg class="garena-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Garena Inspired Emblem">
+          <path d="M32 4L56 15V33C56 46.8 45.8 56.9 32 60C18.2 56.9 8 46.8 8 33V15L32 4Z" fill="url(#gGrad)" stroke="#FF5E5E" stroke-width="2.5"/>
+          <path d="M32 14C23.5 14 17 20.6 17 29.5C17 38.7 23.8 45 32.8 45C40.4 45 45.8 40.2 46.6 33H33.5V27.8H51.5C51.8 29.3 52 30.8 52 32.5C52 44 43.8 51.5 32.6 51.5C20.5 51.5 11.5 42.3 11.5 29.6C11.5 17.5 20.4 8.5 32.2 8.5C38.8 8.5 44.3 11.1 48 15.6L42.8 20.1C40.1 16.5 36.4 14 32 14Z" fill="#FFFFFF"/>
+          <path d="M29 22L36 16L34 25L41 26L30 37L32 28L25 27L29 22Z" fill="#FFD166"/>
+          <defs>
+            <linearGradient id="gGrad" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#FF2E2E"/>
+              <stop offset="1" stop-color="#8A0000"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="brand-tag">Pro Headshot &amp; Creators Hub</span>
       </div>
 
-      <div id="confirmedCard" class="panel hidden">
+      <h1>FREE FIRE <span class="highlight">SENSITIVITY GENERATOR</span></h1>
+      <p class="subtitle">Best 0–200 sensitivity for your iPhone or Android, famous creator presets (White444, B2K, Raistar), and smooth FPS phone settings.</p>
 
-        <div class="panel-head">
+      <div class="badges-row">
+        <span class="pill red">0–200 Scale</span>
+        <span class="pill">White444 &amp; B2K Presets</span>
+        <span class="pill">iPhone &amp; Android Tips</span>
+      </div>
+    </header>
 
-          <div>
-
-            <div class="eyebrow">Confirmed Hardware Profile</div>
-
-            <h2 id="specTitle">—</h2>
-
-          </div>
-
-          <span id="specStatusBadge" class="pill">—</span>
-
-        </div>
-
-        <div id="specGrid" class="spec-grid"></div>
-
-        <div id="specSourceLine" class="source-line"></div>
-
-        <hr class="divider" />
-
-        <h3>Configure Match &amp; Touch Preferences</h3>
-
-        <div class="grid-3">
-
-          <div class="field">
-
-            <label for="gameVersionSelect">Game Version</label>
-
-            <select id="gameVersionSelect" class="select">
-
-              <option value="Free Fire MAX">Free Fire MAX (0–200)</option>
-
-              <option value="Free Fire">Free Fire (0–200)</option>
-
-            </select>
-
-          </div>
-
-          <div class="field">
-
-            <label for="playstyleSelect">Playstyle</label>
-
-            <select id="playstyleSelect" class="select">
-
-              <option value="headshot">One-Tap Headshot</option>
-
-              <option value="balanced">Balanced Ranked</option>
-
-              <option value="rush">Aggressive Rush / SMG</option>
-
-            </select>
-
-          </div>
-
-          <div class="field">
-
-            <label for="fingerSelect">Finger Configuration</label>
-
-            <select id="fingerSelect" class="select">
-
-              <option value="2-finger">2-Finger Standard</option>
-
-              <option value="3-finger">3-Finger Claw</option>
-
-              <option value="4-finger">4-Finger Claw</option>
-
-              <option value="5-finger">5-Finger Claw</option>
-
-            </select>
-
-          </div>
-
-          <div class="field">
-
-            <label for="hudSelect">HUD Layout</label>
-
-            <select id="hudSelect" class="select">
-
-              <option value="default">Standard Drag HUD</option>
-
-              <option value="custom-360">Fast 360 Gloo-Wall HUD</option>
-
-            </select>
-
-          </div>
-
-          <div class="field">
-
-            <label for="touchConfigSelect">Screen Protector / Touch</label>
-
-            <select id="touchConfigSelect" class="select">
-
-              <option value="default">Standard / Thin Film</option>
-
-              <option value="protector-thick">Thick Tempered Glass (+Drag)</option>
-
-              <option value="high-sensitivity">Touch Sensitivity Enabled</option>
-
-            </select>
-
-          </div>
-
-          <div class="field align-end"><button type="button" id="runOptimizerBtn" class="btn-primary glow">Generate Full Optimization</button></div>
-
-        </div>
-
+    <!-- SECTION 1: PHONE SENSITIVITY GENERATOR -->
+    <section class="hud-panel">
+      <div class="section-head">
+        <div class="section-title"><span class="step-badge">1</span> Select Your Phone Brand</div>
+        <span class="hint-text" id="brandStatus">Apple / iPhone Selected</span>
       </div>
 
-      <div id="optimizationResults" class="hidden">
-
-        <div class="panel">
-
-          <div class="panel-head">
-
-            <div>
-
-              <div class="eyebrow">Free Fire / Free Fire MAX Sensitivity Engine (0–200)</div>
-
-              <h2 id="sensHeading">Sensitivity Profile</h2>
-
-            </div>
-
-            <span id="profileTypeBadge" class="pill orange">Estimated</span>
-
-          </div>
-
-          <p id="sensDisclaimer" class="muted-note"></p>
-
-          <div id="sensBars" class="sens-grid"></div>
-
-          <div class="row-between">
-
-            <button type="button" id="copySensBtn" class="btn-primary">Copy Sensitivity Settings</button>
-
-            <button type="button" id="resetCalBtn" class="btn-outline">Reset Calibration</button>
-
-          </div>
-
-          <hr class="divider" />
-
-          <h3>Player Calibration Feedback Loop</h3>
-
-          <p class="muted-note">Test in Training Grounds, tap what feels off, and progressively adjust:</p>
-
-          <div id="calibrationButtons" class="chip-row">
-
-            <button type="button" class="cal-btn" data-issue="above_head">Aim goes above head</button>
-
-            <button type="button" class="cal-btn" data-issue="below_head">Aim stops below head</button>
-
-            <button type="button" class="cal-btn" data-issue="drag_slow">Drag feels slow</button>
-
-            <button type="button" class="cal-btn" data-issue="drag_fast">Drag feels too fast</button>
-
-            <button type="button" class="cal-btn" data-issue="aim_shakes">Aim shakes</button>
-
-            <button type="button" class="cal-btn" data-issue="scope_difficult">Scope control difficult</button>
-
-            <button type="button" class="cal-btn" data-issue="headshots_inconsistent">Headshots inconsistent</button>
-
-          </div>
-
-          <div id="calibrationHistory" class="history-box"></div>
-
-        </div>
-
-        <div id="androidDpiPanel" class="panel hidden">
-
-          <div class="panel-head">
-
-            <h2>Android DPI Recommendation Engine</h2>
-
-            <span class="pill cyan">Android Only</span>
-
-          </div>
-
-          <div id="dpiContent"></div>
-
-        </div>
-
-        <div class="panel">
-
-          <div class="panel-head">
-
-            <h2>Model-Specific System Optimization Guide</h2>
-
-            <span id="guideOsPill" class="pill">—</span>
-
-          </div>
-
-          <div id="guideSections" class="guide-grid"></div>
-
-        </div>
-
+      <div class="brand-grid" id="brandGrid">
+        <button type="button" class="brand-btn active" data-brand="Apple">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.67-.81 1.12-1.94.99-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-.99 2.96 1.08.08 2.15-.53 2.82-1.34z"/></svg>
+          <span>iPhone</span>
+        </button>
+        <button type="button" class="brand-btn" data-brand="Samsung">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          <span>Samsung</span>
+        </button>
+        <button type="button" class="brand-btn" data-brand="Xiaomi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          <span>Xiaomi</span>
+        </button>
+        <button type="button" class="brand-btn" data-brand="Oppo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          <span>Oppo</span>
+        </button>
+        <button type="button" class="brand-btn" data-brand="Vivo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          <span>Vivo</span>
+        </button>
+        <button type="button" class="brand-btn" data-brand="Realme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          <span>Realme</span>
+        </button>
+        <button type="button" class="brand-btn" data-brand="OnePlus">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          <span>OnePlus</span>
+        </button>
+        <button type="button" class="brand-btn" data-brand="Android">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 16v-5a7 7 0 0 1 14 0v5"/><path d="M3 16h18"/><path d="M8 5l-1.5-2"/><path d="M16 5l1.5-2"/></svg>
+          <span>Android</span>
+        </button>
+        <button type="button" class="brand-btn" data-brand="Other">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span>Other</span>
+        </button>
       </div>
 
+      <div class="section-head">
+        <div class="section-title"><span class="step-badge">2</span> Choose Phone Model</div>
+      </div>
+      <div class="two-col">
+        <div>
+          <label class="field-label" for="modelSearch">Search Model</label>
+          <input type="text" id="modelSearch" class="gaming-input" placeholder="e.g. 15 Pro, A27, 7i..." autocomplete="off" />
+        </div>
+        <div>
+          <label class="field-label" for="modelSelect">Phone Model</label>
+          <div class="select-wrap">
+            <select id="modelSelect" class="gaming-select"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div class="section-title"><span class="step-badge">3</span> Playstyle</div>
+      </div>
+      <div class="mode-grid" id="modeGrid">
+        <button type="button" class="mode-btn active" data-mode="headshot">One-Tap Headshot</button>
+        <button type="button" class="mode-btn" data-mode="balanced">Balanced Ranked</button>
+        <button type="button" class="mode-btn" data-mode="rush">Fast Rush / SMG</button>
+        <button type="button" class="mode-btn" data-mode="sniper">AWM / Sniper</button>
+      </div>
+
+      <button type="button" id="generateBtn" class="btn-generate">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
+        <span>GENERATE SENSITIVITY</span>
+      </button>
     </section>
 
-    <!-- VIEW 2: DEVICE SCANNER -->
-
-    <section id="scannerView" class="view">
-
-      <div class="panel">
-
-        <div class="panel-head">
-
-          <h2>Browser Telemetry Scanner</h2>
-
-          <button type="button" id="rescanBtn" class="btn-outline">Run Scan</button>
-
+    <!-- RESULTS BOX -->
+    <section id="resultsBox" class="hud-panel results-box" aria-live="polite">
+      <div class="device-banner">
+        <div>
+          <div class="hint-text" id="resSourceTag">OPTIMIZED 0–200 SENSITIVITY</div>
+          <div class="device-name" id="resTitle">—</div>
         </div>
-
-        <p class="muted-note">Displays only signals genuinely accessible to your browser. Browser telemetry is kept separate from confirmed hardware specs.</p>
-
-        <div id="telemetryGrid" class="spec-grid"></div>
-
-        <hr class="divider" />
-
-        <h3>Manual Diagnostic Questionnaire (Restricted Hardware Info)</h3>
-
-        <div class="grid-3">
-
-          <div class="field"><label for="diagBattery">Battery Health % (iOS / Android)</label><input type="number" id="diagBattery" class="input" min="40" max="100" placeholder="e.g. 88" /></div>
-
-          <div class="field"><label for="diagStorage">Free Storage Space (GB)</label><input type="number" id="diagStorage" class="input" min="1" max="2048" placeholder="e.g. 24" /></div>
-
-          <div class="field">
-
-            <label for="diagThermal">Device Heating During Play?</label>
-
-            <select id="diagThermal" class="select">
-
-              <option value="cool">Cool / Normal</option>
-
-              <option value="warm">Warm after 20+ mins</option>
-
-              <option value="hot">Hot / Thermal Throttling</option>
-
-            </select>
-
-          </div>
-
+        <div class="spec-chips">
+          <span class="spec-chip" id="resModeChip">One-Tap</span>
+          <span class="spec-chip" id="resFireBtn">Fire Button: 45%</span>
         </div>
-
-        <button type="button" id="runDiagBtn" class="btn-primary">Analyze Diagnostic Report</button>
-
-        <div id="diagReportBox" class="diag-report hidden"></div>
-
       </div>
 
+      <div class="sens-grid" id="sensGrid"></div>
+
+      <div class="actions-row">
+        <button type="button" id="copyBtn" class="btn-copy">COPY SETTINGS</button>
+        <button type="button" id="retuneBtn" class="btn-secondary">Re-Tune (+ / -)</button>
+      </div>
+
+      <div class="cal-title">Quick Aim Fix (Tap if shots miss):</div>
+      <div class="cal-row" id="calRow">
+        <button type="button" class="cal-btn" data-fix="above">Aim goes above head</button>
+        <button type="button" class="cal-btn" data-fix="below">Aim stops on chest</button>
+        <button type="button" class="cal-btn" data-fix="slow">Drag feels slow</button>
+        <button type="button" class="cal-btn" data-fix="shake">Aim shakes too much</button>
+      </div>
+
+      <div id="androidDpiBox" class="dpi-box" style="display:none;"></div>
     </section>
 
-    <!-- VIEW 3: COMPARISON & COVERAGE -->
-
-    <section id="compareView" class="view">
-
-      <div class="panel">
-
-        <div class="panel-head">
-
-          <h2>Side-by-Side Model Comparison</h2>
-
-          <button type="button" id="clearCompareBtn" class="btn-outline">Clear</button>
-
-        </div>
-
-        <div id="compareContainer" class="muted-note">Select up to 3 devices from Tab 1 and click "Add to Comparison".</div>
-
+    <!-- SECTION 2: FAMOUS CREATORS SENSITIVITY PRESETS -->
+    <section class="hud-panel">
+      <div class="section-head">
+        <div class="section-title"><span class="step-badge">&#9733;</span> Famous Creators Sensitivity (0–200)</div>
+        <span class="hint-text">Tap any creator to load</span>
       </div>
-
-      <div class="panel">
-
-        <div class="panel-head">
-
-          <h2>Global Database Coverage Report</h2>
-
-          <button type="button" id="refreshCoverageBtn" class="btn-outline">Refresh Audit</button>
-
-        </div>
-
-        <div id="coverageSummary" class="muted-note"></div>
-
-        <div id="coverageTableWrap" class="table-wrap"></div>
-
-      </div>
-
+      <p class="subtitle" style="margin:0 0 14px;text-align:left;max-width:none;">
+        Signature 0–200 style presets inspired by legendary Free Fire players. Tap a creator to load their numbers above and copy them in one tap!
+      </p>
+      <div class="creators-grid" id="creatorsGrid"></div>
     </section>
 
-    <!-- VIEW 4: LOCAL DATABASE IMPORT / EXPORT MANAGER -->
-
-    <section id="adminView" class="view">
-
-      <div class="panel">
-
-        <div class="panel-head">
-
-          <h2>Expandable Database Import &amp; Verification</h2>
-
-          <span class="pill orange">Local Browser Storage</span>
-
-        </div>
-
-        <p class="muted-note">Import additional CSV or JSON smartphone catalogs directly into your browser database with duplicate detection, approval review, and full JSON export.</p>
-
-        <div class="field">
-
-          <label for="importFormat">Import Format</label>
-
-          <select id="importFormat" class="select">
-
-            <option value="json">JSON Array</option>
-
-            <option value="csv">CSV</option>
-
-          </select>
-
-        </div>
-
-        <div class="field">
-
-          <label for="importPayload">Paste CSV or JSON Device Records</label>
-
-          <textarea id="importPayload" class="textarea" rows="5" placeholder='[{"manufacturer_id":"samsung","family_name":"Galaxy A","exact_model_name":"Samsung Galaxy A36 5G","regional_variant":"Global","source_url":"https://www.samsung.com/","verification_status":"Partially verified"}]'></textarea>
-
-        </div>
-
-        <div class="row-between">
-
-          <label class="checkbox-inline"><input type="checkbox" id="importAutoApprove" checked /> Approve immediately</label>
-
-          <button type="button" id="runImportBtn" class="btn-primary">Import &amp; Deduplicate</button>
-
-          <button type="button" id="exportDbBtn" class="btn-outline">Export Full JSON</button>
-
-          <button type="button" id="resetDbBtn" class="btn-outline">Reset to Default Seed</button>
-
-        </div>
-
-        <div id="importResultBox" class="diag-report hidden"></div>
-
+    <!-- SECTION 3: IPHONE & ANDROID SETTINGS TOGGLES -->
+    <section class="hud-panel">
+      <div class="section-head">
+        <div class="section-title"><span class="step-badge">&#9881;</span> Smooth FPS &amp; Headshot Phone Settings</div>
+        <span class="hint-text">Turn ON / OFF in Settings App</span>
       </div>
 
-      <div class="panel">
-
-        <h3>Pending Approvals &amp; Unknown Model Reports</h3>
-
-        <div id="adminQueues"></div>
-
+      <div class="os-switch" id="osSwitch">
+        <button type="button" class="os-btn active" data-os="ios">iPhone Settings App</button>
+        <button type="button" class="os-btn" data-os="android">Android Settings App</button>
       </div>
 
+      <div id="tipsGrid" class="tips-grid"></div>
     </section>
 
+    <footer>
+      FREE FIRE SENSITIVITY GENERATOR &bull; Creator presets are 0–200 style adaptations. Test in Training Grounds for your finger speed.
+    </footer>
   </main>
 
-  <!-- OPEN IN BROWSER MODAL -->
-
-  <div id="browserModal" class="modal hidden" role="dialog" aria-modal="true">
-
-    <div class="modal-card">
-
-      <div class="panel-head">
-
-        <h3>OPEN IN BROWSER</h3>
-
-        <button type="button" id="closeBrowserModalBtn" class="btn-outline">Close</button>
-
-      </div>
-
-      <div id="browserEnvNote" class="diag-report" style="margin-top:0;margin-bottom:12px;"></div>
-
-      <div id="browserHostedBox" class="row-between hidden" style="margin-bottom:12px;">
-
-        <a id="browserNewTabLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary" style="text-decoration:none;display:inline-flex;align-items:center;">Open in New Tab</a>
-
-        <button type="button" id="copyPageUrlBtn" class="btn-outline">Copy URL</button>
-
-      </div>
-
-      <div class="spec-grid" style="margin-top:0;">
-
-        <div class="spec-item">
-
-          <div class="spec-k">iPhone / iPad (iOS)</div>
-
-          <div class="spec-v" style="font-size:0.92rem;font-weight:600;">To open a saved <code>.html</code> file in Safari, run the 3-step Apple Shortcut (Select File &rarr; Base64 Encode &rarr; Open URL <code>data:text/html;base64,...</code>), or host on a link and open in Safari.</div>
-
-        </div>
-
-        <div class="spec-item">
-
-          <div class="spec-k">Android / Samsung</div>
-
-          <div class="spec-v" style="font-size:0.92rem;font-weight:600;">In <strong>My Files</strong> or <strong>Files by Google</strong>, tap the file or <strong>&#8942; &rarr; Open with</strong> &rarr; choose <strong>Google Chrome</strong>, <strong>Samsung Internet</strong>, <strong>Firefox</strong>, or <strong>Microsoft Edge</strong>.</div>
-
-        </div>
-
-      </div>
-
-      <p class="muted-note" style="margin-bottom:0;">Due to iOS and Android security restrictions, an HTML file cannot automatically detect installed browsers or force-open local <code>file://</code> files into another browser app.</p>
-
-    </div>
-
-  </div>
-
-  <!-- UNKNOWN MODEL REPORT MODAL -->
-
-  <div id="reportModal" class="modal hidden" role="dialog" aria-modal="true">
-
-    <div class="modal-card">
-
-      <div class="panel-head">
-
-        <h3>Report Unknown / Missing Smartphone</h3>
-
-        <button type="button" id="closeReportModalBtn" class="btn-outline">Close</button>
-
-      </div>
-
-      <div class="field"><label for="repMfr">Manufacturer</label><input id="repMfr" class="input" placeholder="e.g. Samsung" /></div>
-
-      <div class="field"><label for="repModel">Exact Model Name</label><input id="repModel" class="input" placeholder="e.g. Galaxy A27 5G Latin America" /></div>
-
-      <div class="field"><label for="repNum">Model Number (if known)</label><input id="repNum" class="input" placeholder="e.g. SM-A276M" /></div>
-
-      <div class="field"><label for="repVariant">Regional Variant / OS</label><input id="repVariant" class="input" placeholder="e.g. Global / Android 15" /></div>
-
-      <button type="button" id="submitReportBtn" class="btn-primary">Submit to Verification Queue</button>
-
-    </div>
-
-  </div>
-
-  <div id="toast" class="toast"></div>
+  <div id="toast" class="toast">COPIED TO CLIPBOARD!</div>
 
   <script>
-
     (function () {
+      var DEVICE_DB = {
+        Apple: [
+          { name: 'iPhone 18 Pro Max', tier: 'ios_pro' },
+          { name: 'iPhone 18 Pro', tier: 'ios_pro' },
+          { name: 'iPhone Duo', tier: 'ios_pro' },
+          { name: 'iPhone 17 Pro Max', tier: 'ios_pro' },
+          { name: 'iPhone 17 Pro', tier: 'ios_pro' },
+          { name: 'iPhone Air', tier: 'ios_std' },
+          { name: 'iPhone 17', tier: 'ios_std' },
+          { name: 'iPhone 17e', tier: 'ios_std' },
+          { name: 'iPhone 16 Pro Max', tier: 'ios_pro' },
+          { name: 'iPhone 16 Pro', tier: 'ios_pro' },
+          { name: 'iPhone 16 Plus', tier: 'ios_std' },
+          { name: 'iPhone 16', tier: 'ios_std' },
+          { name: 'iPhone 16e', tier: 'ios_std' },
+          { name: 'iPhone 15 Pro Max', tier: 'ios_pro' },
+          { name: 'iPhone 15 Pro', tier: 'ios_pro' },
+          { name: 'iPhone 15 Plus', tier: 'ios_std' },
+          { name: 'iPhone 15', tier: 'ios_std' },
+          { name: 'iPhone 14 Pro Max', tier: 'ios_pro' },
+          { name: 'iPhone 14 Pro', tier: 'ios_pro' },
+          { name: 'iPhone 14 Plus', tier: 'ios_std' },
+          { name: 'iPhone 14', tier: 'ios_std' },
+          { name: 'iPhone 13 Pro Max', tier: 'ios_pro' },
+          { name: 'iPhone 13 Pro', tier: 'ios_pro' },
+          { name: 'iPhone 13', tier: 'ios_std' },
+          { name: 'iPhone 13 mini', tier: 'ios_std' },
+          { name: 'iPhone 12 Pro Max', tier: 'ios_std' },
+          { name: 'iPhone 12 Pro', tier: 'ios_std' },
+          { name: 'iPhone 12', tier: 'ios_std' },
+          { name: 'iPhone 12 mini', tier: 'ios_std' },
+          { name: 'iPhone 11 Pro Max', tier: 'ios_std' },
+          { name: 'iPhone 11 Pro', tier: 'ios_std' },
+          { name: 'iPhone 11', tier: 'ios_std' },
+          { name: 'iPhone XS Max', tier: 'ios_old' },
+          { name: 'iPhone XS', tier: 'ios_old' },
+          { name: 'iPhone XR', tier: 'ios_old' },
+          { name: 'iPhone X', tier: 'ios_old' },
+          { name: 'iPhone SE (3rd Gen)', tier: 'ios_std' },
+          { name: 'iPhone SE (2nd Gen)', tier: 'ios_old' },
+          { name: 'iPhone 8 Plus', tier: 'ios_old' },
+          { name: 'iPhone 8', tier: 'ios_old' },
+          { name: 'iPhone 7 Plus / 7', tier: 'ios_old' },
+          { name: 'iPhone 6s Plus / 6s', tier: 'ios_old' }
+        ],
+        Samsung: [
+          { name: 'Samsung Galaxy S26 Ultra', tier: 'flagship' },
+          { name: 'Samsung Galaxy S26+ / S26', tier: 'flagship' },
+          { name: 'Samsung Galaxy S25 Ultra', tier: 'flagship' },
+          { name: 'Samsung Galaxy S25+ / S25', tier: 'flagship' },
+          { name: 'Samsung Galaxy S24 Ultra', tier: 'flagship' },
+          { name: 'Samsung Galaxy S24+ / S24', tier: 'flagship' },
+          { name: 'Samsung Galaxy S24 FE', tier: 'upper' },
+          { name: 'Samsung Galaxy S23 Ultra', tier: 'flagship' },
+          { name: 'Samsung Galaxy S23+ / S23 / S23 FE', tier: 'upper' },
+          { name: 'Samsung Galaxy S22 Ultra / S22+ / S22', tier: 'upper' },
+          { name: 'Samsung Galaxy S21 Ultra / S21 FE', tier: 'upper' },
+          { name: 'Samsung Galaxy S20 FE / S20 Ultra', tier: 'upper' },
+          { name: 'Samsung Galaxy Z Fold 6 / Fold 5', tier: 'flagship' },
+          { name: 'Samsung Galaxy Z Flip 6 / Flip 5', tier: 'flagship' },
+          { name: 'Samsung Galaxy Note 20 Ultra', tier: 'upper' },
+          { name: 'Samsung Galaxy A56 5G', tier: 'upper' },
+          { name: 'Samsung Galaxy A55 5G', tier: 'upper' },
+          { name: 'Samsung Galaxy A54 5G / A53 5G', tier: 'upper' },
+          { name: 'Samsung Galaxy A36 5G / A35 5G', tier: 'mid' },
+          { name: 'Samsung Galaxy A27 5G', tier: 'mid' },
+          { name: 'Samsung Galaxy A26 / A25 5G', tier: 'mid' },
+          { name: 'Samsung Galaxy A16 / A15 / A14', tier: 'budget' },
+          { name: 'Samsung Galaxy A06 / A05s', tier: 'budget' },
+          { name: 'Samsung Galaxy M55 5G / M34 5G', tier: 'mid' },
+          { name: 'Samsung Galaxy F54 5G / F15 5G', tier: 'mid' }
+        ],
+        Xiaomi: [
+          { name: 'Xiaomi 15 Ultra / 15 Pro / 15', tier: 'flagship' },
+          { name: 'Xiaomi 14 Ultra / 14 Pro / 14', tier: 'flagship' },
+          { name: 'Xiaomi 14T Pro / 13T Pro', tier: 'flagship' },
+          { name: 'Redmi Note 14 Pro+ / 14 Pro', tier: 'upper' },
+          { name: 'Redmi Note 14 / 13 Pro+ / 13 Pro', tier: 'upper' },
+          { name: 'Redmi Note 13 / 12 Pro / 12', tier: 'mid' },
+          { name: 'Redmi Note 11 / 10 Pro', tier: 'budget' },
+          { name: 'Redmi 14C / 13C / 12 5G', tier: 'budget' },
+          { name: 'POCO F7 Pro / F6 Pro / F6', tier: 'flagship' },
+          { name: 'POCO X7 Pro / X6 Pro 5G', tier: 'flagship' },
+          { name: 'POCO X5 Pro / X3 Pro', tier: 'upper' },
+          { name: 'POCO M6 Pro / C65', tier: 'budget' }
+        ],
+        Oppo: [
+          { name: 'OPPO Find X8 Pro / X8', tier: 'flagship' },
+          { name: 'OPPO Find X7 Ultra / N3', tier: 'flagship' },
+          { name: 'OPPO Reno 13 Pro / 13 5G', tier: 'upper' },
+          { name: 'OPPO Reno 12 Pro / 12 5G', tier: 'upper' },
+          { name: 'OPPO Reno 11 Pro / 10 Pro', tier: 'mid' },
+          { name: 'OPPO F27 Pro+ / F25 Pro', tier: 'mid' },
+          { name: 'OPPO A80 / A78 / A60 / A38', tier: 'budget' }
+        ],
+        Vivo: [
+          { name: 'Vivo X200 Pro / X100 Pro', tier: 'flagship' },
+          { name: 'Vivo V40 Pro / V40 5G', tier: 'upper' },
+          { name: 'Vivo V30 Pro / V29 Pro', tier: 'upper' },
+          { name: 'Vivo T3 Ultra / T3 5G', tier: 'mid' },
+          { name: 'Vivo Y200 Pro / Y100 / Y36', tier: 'budget' },
+          { name: 'iQOO 13 5G / iQOO 12 5G', tier: 'flagship' },
+          { name: 'iQOO Neo 10 / Z9s Pro', tier: 'upper' }
+        ],
+        Realme: [
+          { name: 'Realme GT 7 Pro / GT 6', tier: 'flagship' },
+          { name: 'Realme 14 Pro+ / 13 Pro+', tier: 'upper' },
+          { name: 'Realme 12 Pro+ / 12+ 5G', tier: 'mid' },
+          { name: 'Realme 7i', tier: 'mid' },
+          { name: 'Realme Narzo 70 Pro / P2 Pro', tier: 'mid' },
+          { name: 'Realme C67 / C55 / C53', tier: 'budget' }
+        ],
+        OnePlus: [
+          { name: 'OnePlus 13 / 13R', tier: 'flagship' },
+          { name: 'OnePlus 12 / 12R', tier: 'flagship' },
+          { name: 'OnePlus 11 / 10 Pro', tier: 'upper' },
+          { name: 'OnePlus Nord 4 / Nord 3', tier: 'upper' },
+          { name: 'OnePlus Nord CE 4 / CE 3', tier: 'mid' }
+        ],
+        Android: [
+          { name: 'Android Flagship (12GB+ RAM, 120Hz+)', tier: 'flagship' },
+          { name: 'Android Gaming Phone (144Hz–165Hz)', tier: 'flagship' },
+          { name: 'Android Mid-Range (6GB–8GB RAM)', tier: 'mid' },
+          { name: 'Android Budget (2GB–4GB RAM, 60Hz)', tier: 'budget' }
+        ],
+        Other: [
+          { name: 'ASUS ROG Phone 9 Pro / 8 Pro', tier: 'flagship' },
+          { name: 'RedMagic 10 Pro / 9 Pro', tier: 'flagship' },
+          { name: 'Google Pixel 9 Pro / 8 Pro / 7a', tier: 'upper' },
+          { name: 'Nothing Phone (2) / (2a) / CMF 1', tier: 'upper' },
+          { name: 'Motorola Edge 50 Pro / Moto G85', tier: 'mid' },
+          { name: 'Infinix GT 20 Pro / Note 40 Pro', tier: 'upper' },
+          { name: 'Tecno Pova 6 Pro / Camon 30 Pro', tier: 'mid' },
+          { name: 'Huawei Pura 70 Ultra / Honor Magic 6', tier: 'flagship' },
+          { name: 'Sony Xperia 1 VI / Nokia XR21', tier: 'upper' }
+        ]
+      };
 
-      var MANUFACTURERS = [
-
-        { id: 'apple', name: 'Apple', ecosystem: 'iOS', official_support_url: 'https://support.apple.com/en-us/108044', catalog_target_count: 55, families: ['Original / Classic', 'iPhone SE', 'iPhone Numbered', 'iPhone Plus', 'iPhone mini', 'iPhone Air / e', 'iPhone Pro / Pro Max', 'iPhone Duo'] },
-
-        { id: 'samsung', name: 'Samsung', ecosystem: 'Android', official_support_url: 'https://www.samsung.com/support/', catalog_target_count: 350, families: ['Galaxy S', 'Galaxy A', 'Galaxy M', 'Galaxy F', 'Galaxy Z Fold', 'Galaxy Z Flip', 'Galaxy Note', 'Galaxy XCover'] },
-
-        { id: 'xiaomi', name: 'Xiaomi', ecosystem: 'Android', official_support_url: 'https://www.mi.com/global/support/', catalog_target_count: 280, families: ['Xiaomi Flagship', 'Xiaomi T', 'Xiaomi Civi', 'Redmi Note', 'Redmi K', 'Redmi A', 'Redmi Numbered', 'POCO F', 'POCO X', 'POCO M', 'POCO C'] },
-
-        { id: 'oppo', name: 'OPPO', ecosystem: 'Android', official_support_url: 'https://support.oppo.com/', catalog_target_count: 180, families: ['Find X', 'Find N', 'Reno', 'A Series', 'K Series', 'F Series', 'R Series'] },
-
-        { id: 'vivo', name: 'Vivo', ecosystem: 'Android', official_support_url: 'https://www.vivo.com/en/support', catalog_target_count: 190, families: ['X Series', 'V Series', 'Y Series', 'T Series', 'S Series', 'iQOO Flagship', 'iQOO Neo', 'iQOO Z'] },
-
-        { id: 'realme', name: 'Realme', ecosystem: 'Android', official_support_url: 'https://www.realme.com/global/support', catalog_target_count: 120, families: ['GT Series', 'Numbered Series', 'Narzo Series', 'C Series', 'P Series'] },
-
-        { id: 'oneplus', name: 'OnePlus', ecosystem: 'Android', official_support_url: 'https://service.oneplus.com/', catalog_target_count: 65, families: ['Numbered Series', 'R Series', 'Nord Series', 'Ace Series', 'Open'] },
-
-        { id: 'google', name: 'Google', ecosystem: 'Android', official_support_url: 'https://support.google.com/pixelphone/', catalog_target_count: 30, families: ['Pixel', 'Pixel a', 'Pixel Pro', 'Pixel Fold'] },
-
-        { id: 'motorola', name: 'Motorola', ecosystem: 'Android', official_support_url: 'https://en-us.support.motorola.com/', catalog_target_count: 140, families: ['Edge', 'Razr', 'Moto G', 'Moto E', 'ThinkPhone'] },
-
-        { id: 'tecno', name: 'Tecno', ecosystem: 'Android', official_support_url: 'https://www.tecno-mobile.com/support/', catalog_target_count: 90, families: ['Phantom', 'Camon', 'Pova', 'Spark', 'Pop'] },
-
-        { id: 'infinix', name: 'Infinix', ecosystem: 'Android', official_support_url: 'https://www.infinixmobility.com/support', catalog_target_count: 85, families: ['GT', 'Zero', 'Note', 'Hot', 'Smart'] },
-
-        { id: 'huawei', name: 'Huawei', ecosystem: 'Android', official_support_url: 'https://consumer.huawei.com/en/support/', catalog_target_count: 130, families: ['P / Pura', 'Mate', 'Nova', 'Pocket'] },
-
-        { id: 'honor', name: 'Honor', ecosystem: 'Android', official_support_url: 'https://www.honor.com/global/support/', catalog_target_count: 95, families: ['Magic', 'Honor Numbered', 'X Series', 'Play'] },
-
-        { id: 'nothing', name: 'Nothing', ecosystem: 'Android', official_support_url: 'https://nothing.tech/pages/support-centre', catalog_target_count: 12, families: ['Phone', 'CMF Phone'] },
-
-        { id: 'asus', name: 'ASUS', ecosystem: 'Android', official_support_url: 'https://www.asus.com/support/', catalog_target_count: 45, families: ['ROG Phone', 'Zenfone'] },
-
-        { id: 'sony', name: 'Sony', ecosystem: 'Android', official_support_url: 'https://www.sony.com/electronics/support/mobile-phones-tablets-mobile-phones', catalog_target_count: 60, families: ['Xperia 1', 'Xperia 5', 'Xperia 10', 'Xperia PRO'] },
-
-        { id: 'lenovo', name: 'Lenovo', ecosystem: 'Android', official_support_url: 'https://support.lenovo.com/', catalog_target_count: 40, families: ['Legion Phone', 'K Series', 'Tab / Phab'] },
-
-        { id: 'zte', name: 'ZTE', ecosystem: 'Android', official_support_url: 'https://www.ztedevices.com/en/support/', catalog_target_count: 45, families: ['Axon', 'Blade'] },
-
-        { id: 'nubia', name: 'Nubia', ecosystem: 'Android', official_support_url: 'https://intl.nubia.com/pages/support', catalog_target_count: 25, families: ['Z Series', 'Flip', 'Focus'] },
-
-        { id: 'redmagic', name: 'RedMagic', ecosystem: 'Android', official_support_url: 'https://global.redmagic.gg/pages/redmagic-support', catalog_target_count: 22, families: ['RedMagic Numbered', 'RedMagic Pro'] },
-
-        { id: 'meizu', name: 'Meizu', ecosystem: 'Android', official_support_url: 'https://www.meizu.com/', catalog_target_count: 35, families: ['Meizu Flagship', 'Meizu Note'] },
-
-        { id: 'htc', name: 'HTC', ecosystem: 'Android', official_support_url: 'https://www.htc.com/us/support/', catalog_target_count: 40, families: ['U Series', 'Desire', 'One'] },
-
-        { id: 'lg', name: 'LG', ecosystem: 'Android', official_support_url: 'https://www.lg.com/us/support/mobile-devices', catalog_target_count: 50, families: ['V Series', 'G Series', 'Velvet / Wing', 'K / Q Series'] },
-
-        { id: 'nokia', name: 'Nokia (HMD)', ecosystem: 'Android', official_support_url: 'https://www.hmd.com/en_int/support', catalog_target_count: 60, families: ['XR Series', 'X Series', 'G Series', 'C Series'] },
-
-        { id: 'sharp', name: 'Sharp', ecosystem: 'Android', official_support_url: 'https://jp.sharp/products/aquos/', catalog_target_count: 35, families: ['AQUOS R', 'AQUOS sense', 'AQUOS wish'] },
-
-        { id: 'tcl', name: 'TCL', ecosystem: 'Android', official_support_url: 'https://www.tcl.com/global/en/support-mobile', catalog_target_count: 35, families: ['TCL 50 / 40 Series', 'TCL NxtPaper'] },
-
-        { id: 'fairphone', name: 'Fairphone', ecosystem: 'Android', official_support_url: 'https://support.fairphone.com/', catalog_target_count: 6, families: ['Fairphone Series'] }
-
+      var CREATORS = [
+        {
+          id: 'white444', name: 'White444', role: 'One-Tap Legend',
+          desc: 'Ultra-fast Desert Eagle & M1887 flick headshots',
+          fireBtn: '42%', dpi: '550–620 DPI (Android)',
+          vals: [
+            { key: 'General', val: 196 }, { key: 'Red Dot', val: 192 },
+            { key: '2X Scope', val: 178 }, { key: '4X Scope', val: 164 },
+            { key: 'Sniper Scope', val: 118 }, { key: 'Free Look', val: 170 }
+          ]
+        },
+        {
+          id: 'b2k', name: 'B2K (Born2Kill)', role: 'AWM Sniper King',
+          desc: 'Fast 360 movement + steady double-AWM & 4X scope',
+          fireBtn: '45%', dpi: '520–580 DPI (Android)',
+          vals: [
+            { key: 'General', val: 190 }, { key: 'Red Dot', val: 176 },
+            { key: '2X Scope', val: 168 }, { key: '4X Scope', val: 154 },
+            { key: 'Sniper Scope', val: 136 }, { key: 'Free Look', val: 166 }
+          ]
+        },
+        {
+          id: 'raistar', name: 'Raistar', role: 'Speed & Drag King',
+          desc: 'Lightning gloo-wall spins & SMG / shotgun headshot drag',
+          fireBtn: '44%', dpi: '540–600 DPI (Android)',
+          vals: [
+            { key: 'General', val: 198 }, { key: 'Red Dot', val: 188 },
+            { key: '2X Scope', val: 172 }, { key: '4X Scope', val: 156 },
+            { key: 'Sniper Scope', val: 116 }, { key: 'Free Look', val: 182 }
+          ]
+        },
+        {
+          id: 'ruok', name: 'Ruok FF', role: 'Red Number Master',
+          desc: 'Controlled smooth upward drag with zero aim shake',
+          fireBtn: '43%', dpi: '500–560 DPI (Android)',
+          vals: [
+            { key: 'General', val: 192 }, { key: 'Red Dot', val: 186 },
+            { key: '2X Scope', val: 174 }, { key: '4X Scope', val: 160 },
+            { key: 'Sniper Scope', val: 120 }, { key: 'Free Look', val: 162 }
+          ]
+        },
+        {
+          id: 'vincenzo', name: 'Vincenzo', role: '1v4 Clutch & Drag',
+          desc: 'Balanced long-range AR + close-range M1887 control',
+          fireBtn: '46%', dpi: '480–540 DPI (Android)',
+          vals: [
+            { key: 'General', val: 188 }, { key: 'Red Dot', val: 180 },
+            { key: '2X Scope', val: 170 }, { key: '4X Scope', val: 158 },
+            { key: 'Sniper Scope', val: 124 }, { key: 'Free Look', val: 158 }
+          ]
+        },
+        {
+          id: 'nobru', name: 'Nobru', role: 'Tournament Rush',
+          desc: 'Steady ranked spray accuracy + quick camera turning',
+          fireBtn: '48%', dpi: '460–520 DPI (Android)',
+          vals: [
+            { key: 'General', val: 184 }, { key: 'Red Dot', val: 174 },
+            { key: '2X Scope', val: 166 }, { key: '4X Scope', val: 155 },
+            { key: 'Sniper Scope', val: 122 }, { key: 'Free Look', val: 160 }
+          ]
+        },
+        {
+          id: 'm8n', name: 'M8N', role: 'Sniper & One-Tap',
+          desc: 'Crisp desert eagle + fast sniper switch precision',
+          fireBtn: '44%', dpi: '520–580 DPI (Android)',
+          vals: [
+            { key: 'General', val: 194 }, { key: 'Red Dot', val: 182 },
+            { key: '2X Scope', val: 170 }, { key: '4X Scope', val: 158 },
+            { key: 'Sniper Scope', val: 132 }, { key: 'Free Look', val: 168 }
+          ]
+        }
       ];
 
-      function makeApple(o) {
+      var TIPS = {
+        ios: [
+          { name: 'Low Power Mode', badge: 'OFF', cls: 'off', path: 'Settings > Battery > Low Power Mode', desc: 'Always turn OFF before playing. Low Power Mode slows down your chip and locks 120Hz iPhones to 60Hz, causing frame drops.' },
+          { name: 'Limit Frame Rate', badge: 'OFF', cls: 'off', path: 'Settings > Accessibility > Motion > Limit Frame Rate', desc: 'On ProMotion iPhones (13 Pro / 14 Pro / 15 Pro / 16 Pro / 17 Pro), keep this OFF so gameplay stays ultra-smooth at 120Hz.' },
+          { name: 'Touch Accommodations', badge: 'OFF', cls: 'off', path: 'Settings > Accessibility > Touch > Touch Accommodations', desc: 'Keep OFF so iOS does not add hold delays when you try to flick upward fast for one-tap headshots.' },
+          { name: 'Haptic Touch Speed', badge: 'FAST', cls: 'set', path: 'Settings > Accessibility > Touch > Haptic Touch', desc: 'Switch from Default to Fast for snappier touch feel across your screen.' },
+          { name: 'Display Zoom', badge: 'DEFAULT', cls: 'set', path: 'Settings > Display & Brightness > Display Zoom', desc: 'Set to Default (not Larger Text) so your Free Fire HUD buttons and drag space stay properly sized.' },
+          { name: 'Gaming Focus Mode', badge: 'ON', cls: 'on', path: 'Settings > Focus > + Gaming', desc: 'Turn ON while playing to block WhatsApp/Instagram pop-up banners that ruin your drag shots.' },
+          { name: 'Background App Refresh', badge: 'OFF', cls: 'off', path: 'Settings > General > Background App Refresh', desc: 'Turn OFF for heavy social & video apps so RAM stays free and your iPhone stays cooler.' },
+          { name: 'In-Game Graphics & FPS', badge: 'HIGH FPS', cls: 'on', path: 'Free Fire > Settings > Display', desc: 'Set Graphics to Smooth or Standard and High FPS to High. Smooth FPS = much easier red headshot drags!' }
+        ],
+        android: [
+          { name: 'Refresh Rate / Motion Smoothness', badge: 'HIGH', cls: 'on', path: 'Settings > Display > Motion smoothness / Refresh rate', desc: 'Set to 90Hz, 120Hz, or 144Hz (if supported) for smoother enemy tracking and faster touch response.' },
+          { name: 'Battery Saver / Power Saving', badge: 'OFF', cls: 'off', path: 'Settings > Battery > Power saving', desc: 'Keep OFF while gaming. Battery Saver limits CPU speed and drops FPS during intense squad fights.' },
+          { name: 'Game Booster / Game Turbo', badge: 'ON', cls: 'on', path: 'Game Booster / Game Turbo / Game Space', desc: 'Add Free Fire and set it to Performance or Priority Mode to block calls/notifications and stabilize FPS.' },
+          { name: 'Touch Sensitivity Mode', badge: 'ON', cls: 'on', path: 'Settings > Display > Touch sensitivity', desc: 'Turn ON if you use tempered glass so every upward swipe registers instantly without skipping.' },
+          { name: 'Smallest Width (DPI)', badge: 'SET DPI', cls: 'set', path: 'Settings > Developer options > Smallest width', desc: 'Use the safe DPI shown in your generator result (usually 460–560). Avoid going over 700 to prevent UI glitches.' },
+          { name: 'Animation Scales', badge: '0.5x', cls: 'set', path: 'Settings > Developer options > Window/Transition scale', desc: 'Set Window, Transition, and Animator scales to 0.5x for snappier responsiveness.' },
+          { name: 'Free Storage & Cooling', badge: '15%+ FREE', cls: 'on', path: 'Settings > Storage', desc: 'Keep at least 15% storage free and remove thick phone cases during long sessions to stop thermal lag.' },
+          { name: 'In-Game Graphics & FPS', badge: 'HIGH FPS', cls: 'on', path: 'Free Fire > Settings > Display', desc: 'Use Smooth or Standard graphics with High FPS = High for consistent drag headshots without frame drops.' }
+        ]
+      };
 
-        return {
+      var selectedBrand = 'Apple';
+      var selectedMode = 'headshot';
+      var jitter = 0;
+      var currentVals = null;
+      var currentLabel = '';
+      var currentFireBtn = '45%';
+      var currentDpi = '';
+      var currentIsAndroid = false;
 
-          id: o.id, manufacturer_id: 'apple', family_name: o.family,
+      var brandGrid = document.getElementById('brandGrid');
+      var brandStatus = document.getElementById('brandStatus');
+      var modelSearch = document.getElementById('modelSearch');
+      var modelSelect = document.getElementById('modelSelect');
+      var modeGrid = document.getElementById('modeGrid');
+      var generateBtn = document.getElementById('generateBtn');
+      var resultsBox = document.getElementById('resultsBox');
+      var sensGrid = document.getElementById('sensGrid');
+      var copyBtn = document.getElementById('copyBtn');
+      var retuneBtn = document.getElementById('retuneBtn');
+      var calRow = document.getElementById('calRow');
+      var androidDpiBox = document.getElementById('androidDpiBox');
+      var creatorsGrid = document.getElementById('creatorsGrid');
+      var osSwitch = document.getElementById('osSwitch');
+      var tipsGrid = document.getElementById('tipsGrid');
+      var toast = document.getElementById('toast');
+      var toastTimer = null;
 
-          marketing_name: o.name, exact_model_name: o.name,
-
-          model_number: o.mn || 'Unknown', hardware_identifier: o.hw || 'Unknown',
-
-          regional_variant: o.v || 'Global', release_date: o.rel || 'Unknown',
-
-          os_family: 'iOS', os_at_launch: o.osl || 'Unknown', supported_os_versions: o.oss || [],
-
-          processor: o.soc || 'Unknown', gpu: o.gpu || 'Unknown',
-
-          ram_configs: o.ram || [], storage_configs: o.st || [],
-
-          display_tech: o.dt || 'Unknown', display_resolution: o.res || 'Unknown',
-
-          display_size_inches: o.sz || null, refresh_rate_hz: o.hz || null, pixel_density_ppi: o.ppi || null,
-
-          battery_mah: o.bat || null, charging_specs: o.chg || 'Unknown',
-
-          gaming_features: ['Game Mode (iOS 18+)'], touch_settings: ['Touch Accommodations', 'Haptic Touch', 'Display Zoom'],
-
-          verification_status: o.vs || 'Partially verified',
-
-          source_name: 'Apple Official Support / Tech Specs',
-
-          source_url: o.url || 'https://support.apple.com/en-us/108044',
-
-          last_verified: '2026-12-16', approval_status: 'approved'
-
-        };
-
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2400);
       }
 
-      function makeAndroid(o) {
-
-        return {
-
-          id: o.id, manufacturer_id: o.mfr, family_name: o.family,
-
-          marketing_name: o.name, exact_model_name: o.name,
-
-          model_number: o.mn || 'Unknown', hardware_identifier: o.hw || 'Unknown',
-
-          regional_variant: o.v || 'Global', release_date: o.rel || 'Unknown',
-
-          os_family: 'Android', os_at_launch: o.osl || 'Unknown', supported_os_versions: o.oss || [],
-
-          processor: o.soc || 'Unknown', gpu: o.gpu || 'Unknown',
-
-          ram_configs: o.ram || [], storage_configs: o.st || [],
-
-          display_tech: o.dt || 'Unknown', display_resolution: o.res || 'Unknown',
-
-          display_size_inches: o.sz || null, refresh_rate_hz: o.hz || null, pixel_density_ppi: o.ppi || null,
-
-          battery_mah: o.bat || null, charging_specs: o.chg || 'Unknown',
-
-          gaming_features: o.gf || ['Standard Android Game Dashboard'],
-
-          touch_settings: o.ts || ['Pointer Speed', 'Touch & Hold Delay'],
-
-          verification_status: o.vs || 'Partially verified',
-
-          source_name: o.sn || 'Manufacturer Official Specifications',
-
-          source_url: o.url || 'https://www.android.com/',
-
-          last_verified: '2026-12-16', approval_status: 'approved'
-
-        };
-
+      function populateModels(list) {
+        if (!list.length) {
+          modelSelect.innerHTML = '<option value="">No matching models</option>';
+          return;
+        }
+        modelSelect.innerHTML = list.map(function (m, i) {
+          return '<option value="' + m.name + '" data-tier="' + m.tier + '"' + (i === 0 ? ' selected' : '') + '>' + m.name + '</option>';
+        }).join('');
       }
 
-      var INITIAL_DEVICES = [
-
-        makeApple({ id: 'apple-iphone-2g', family: 'Original / Classic', name: 'iPhone (Original / 1st Gen)', mn: 'A1203', hw: 'iPhone1,1', rel: '2007-06', osl: 'iPhone OS 1.0', oss: ['iPhone OS 1.0 - 3.1.3'], sz: 3.5, hz: 60, res: '480 x 320', ppi: 163, dt: 'TFT LCD', st: ['4GB', '8GB', '16GB'] }),
-
-        makeApple({ id: 'apple-iphone-3g', family: 'Original / Classic', name: 'iPhone 3G', mn: 'A1241 / A1324', hw: 'iPhone1,2', rel: '2008-07', osl: 'iPhone OS 2.0', oss: ['iPhone OS 2.0 - iOS 4.2.1'], sz: 3.5, hz: 60, res: '480 x 320', ppi: 163, dt: 'TFT LCD', st: ['8GB', '16GB'] }),
-
-        makeApple({ id: 'apple-iphone-3gs', family: 'Original / Classic', name: 'iPhone 3GS', mn: 'A1303 / A1325', hw: 'iPhone2,1', rel: '2009-06', osl: 'iPhone OS 3.0', oss: ['iPhone OS 3.0 - iOS 6.1.6'], sz: 3.5, hz: 60, res: '480 x 320', ppi: 163, dt: 'TFT LCD', st: ['8GB', '16GB', '32GB'] }),
-
-        makeApple({ id: 'apple-iphone-4', family: 'Original / Classic', name: 'iPhone 4', mn: 'A1332 / A1349', hw: 'iPhone3,1', rel: '2010-06', osl: 'iOS 4', oss: ['iOS 4 - iOS 7.1.2'], sz: 3.5, hz: 60, res: '960 x 640', ppi: 326, dt: 'IPS LCD Retina' }),
-
-        makeApple({ id: 'apple-iphone-4s', family: 'Original / Classic', name: 'iPhone 4S', mn: 'A1387 / A1431', hw: 'iPhone4,1', rel: '2011-10', osl: 'iOS 5', oss: ['iOS 5 - iOS 9.3.6'], sz: 3.5, hz: 60, res: '960 x 640', ppi: 326, dt: 'IPS LCD Retina' }),
-
-        makeApple({ id: 'apple-iphone-5', family: 'iPhone Numbered', name: 'iPhone 5', mn: 'A1428 / A1429 / A1442', hw: 'iPhone5,1', rel: '2012-09', osl: 'iOS 6', oss: ['iOS 6 - iOS 10.3.4'], sz: 4.0, hz: 60, res: '1136 x 640', ppi: 326, dt: 'IPS LCD Retina' }),
-
-        makeApple({ id: 'apple-iphone-5c', family: 'iPhone Numbered', name: 'iPhone 5c', mn: 'A1456 / A1507 / A1532', hw: 'iPhone5,3', rel: '2013-09', osl: 'iOS 7', oss: ['iOS 7 - iOS 10.3.3'], sz: 4.0, hz: 60, res: '1136 x 640', ppi: 326, dt: 'IPS LCD Retina' }),
-
-        makeApple({ id: 'apple-iphone-5s', family: 'iPhone Numbered', name: 'iPhone 5s', mn: 'A1453 / A1457 / A1533', hw: 'iPhone6,1', rel: '2013-09', osl: 'iOS 7', oss: ['iOS 7 - iOS 12.5.7'], sz: 4.0, hz: 60, res: '1136 x 640', ppi: 326, dt: 'IPS LCD Retina' }),
-
-        makeApple({ id: 'apple-iphone-6', family: 'iPhone Numbered', name: 'iPhone 6', mn: 'A1549 / A1586 / A1589', hw: 'iPhone7,2', rel: '2014-09', osl: 'iOS 8', oss: ['iOS 8 - iOS 12.5.7'], sz: 4.7, hz: 60, res: '1334 x 750', ppi: 326, dt: 'IPS LCD Retina HD' }),
-
-        makeApple({ id: 'apple-iphone-6-plus', family: 'iPhone Plus', name: 'iPhone 6 Plus', mn: 'A1522 / A1524 / A1593', hw: 'iPhone7,1', rel: '2014-09', osl: 'iOS 8', oss: ['iOS 8 - iOS 12.5.7'], sz: 5.5, hz: 60, res: '1920 x 1080', ppi: 401, dt: 'IPS LCD Retina HD' }),
-
-        makeApple({ id: 'apple-iphone-6s', family: 'iPhone Numbered', name: 'iPhone 6s', mn: 'A1633 / A1688 / A1700', hw: 'iPhone8,1', rel: '2015-09', osl: 'iOS 9', oss: ['iOS 9 - iOS 15.8.x'], sz: 4.7, hz: 60, res: '1334 x 750', ppi: 326, dt: 'IPS LCD Retina HD' }),
-
-        makeApple({ id: 'apple-iphone-6s-plus', family: 'iPhone Plus', name: 'iPhone 6s Plus', mn: 'A1634 / A1687 / A1699', hw: 'iPhone8,2', rel: '2015-09', osl: 'iOS 9', oss: ['iOS 9 - iOS 15.8.x'], sz: 5.5, hz: 60, res: '1920 x 1080', ppi: 401, dt: 'IPS LCD Retina HD' }),
-
-        makeApple({ id: 'apple-iphone-se-1', family: 'iPhone SE', name: 'iPhone SE (1st generation)', mn: 'A1662 / A1723 / A1724', hw: 'iPhone8,4', rel: '2016-03', osl: 'iOS 9.3', oss: ['iOS 9.3 - iOS 15.8.x'], sz: 4.0, hz: 60, res: '1136 x 640', ppi: 326, dt: 'IPS LCD Retina' }),
-
-        makeApple({ id: 'apple-iphone-7', family: 'iPhone Numbered', name: 'iPhone 7', mn: 'A1660 / A1778 / A1779', hw: 'iPhone9,1', rel: '2016-09', osl: 'iOS 10', oss: ['iOS 10 - iOS 15.8.x'], sz: 4.7, hz: 60, res: '1334 x 750', ppi: 326, dt: 'IPS LCD Retina HD' }),
-
-        makeApple({ id: 'apple-iphone-7-plus', family: 'iPhone Plus', name: 'iPhone 7 Plus', mn: 'A1661 / A1784 / A1785', hw: 'iPhone9,2', rel: '2016-09', osl: 'iOS 10', oss: ['iOS 10 - iOS 15.8.x'], sz: 5.5, hz: 60, res: '1920 x 1080', ppi: 401, dt: 'IPS LCD Retina HD' }),
-
-        makeApple({ id: 'apple-iphone-8', family: 'iPhone Numbered', name: 'iPhone 8', mn: 'A1863 / A1905 / A1906', hw: 'iPhone10,1', rel: '2017-09', osl: 'iOS 11', oss: ['iOS 11 - iOS 16.7.x'], sz: 4.7, hz: 60, res: '1334 x 750', ppi: 326, dt: 'IPS LCD Retina HD' }),
-
-        makeApple({ id: 'apple-iphone-8-plus', family: 'iPhone Plus', name: 'iPhone 8 Plus', mn: 'A1864 / A1897 / A1898', hw: 'iPhone10,2', rel: '2017-09', osl: 'iOS 11', oss: ['iOS 11 - iOS 16.7.x'], sz: 5.5, hz: 60, res: '1920 x 1080', ppi: 401, dt: 'IPS LCD Retina HD' }),
-
-        makeApple({ id: 'apple-iphone-x', family: 'iPhone Numbered', name: 'iPhone X', mn: 'A1865 / A1901 / A1902', hw: 'iPhone10,3', rel: '2017-11', osl: 'iOS 11.1', oss: ['iOS 11.1 - iOS 16.7.x'], sz: 5.8, hz: 60, res: '2436 x 1125', ppi: 458, dt: 'OLED Super Retina HD' }),
-
-        makeApple({ id: 'apple-iphone-xr', family: 'iPhone Numbered', name: 'iPhone XR', mn: 'A1984 / A2105 / A2106', hw: 'iPhone11,8', rel: '2018-10', osl: 'iOS 12', oss: ['iOS 12 - iOS 18'], sz: 6.1, hz: 60, res: '1792 x 828', ppi: 326, dt: 'IPS LCD Liquid Retina HD' }),
-
-        makeApple({ id: 'apple-iphone-xs', family: 'iPhone Numbered', name: 'iPhone XS', mn: 'A1920 / A2097 / A2098', hw: 'iPhone11,2', rel: '2018-09', osl: 'iOS 12', oss: ['iOS 12 - iOS 18'], sz: 5.8, hz: 60, res: '2436 x 1125', ppi: 458, dt: 'OLED Super Retina HD' }),
-
-        makeApple({ id: 'apple-iphone-xs-max', family: 'iPhone Pro / Pro Max', name: 'iPhone XS Max', mn: 'A1921 / A2101 / A2102', hw: 'iPhone11,6', rel: '2018-09', osl: 'iOS 12', oss: ['iOS 12 - iOS 18'], sz: 6.5, hz: 60, res: '2688 x 1242', ppi: 458, dt: 'OLED Super Retina HD' }),
-
-        makeApple({ id: 'apple-iphone-11', family: 'iPhone Numbered', name: 'iPhone 11', mn: 'A2111 / A2221 / A2223', hw: 'iPhone12,1', rel: '2019-09', osl: 'iOS 13', oss: ['iOS 13', 'iOS 17', 'iOS 18', 'iOS 26'], sz: 6.1, hz: 60, res: '1792 x 828', ppi: 326, dt: 'IPS LCD Liquid Retina HD' }),
-
-        makeApple({ id: 'apple-iphone-11-pro', family: 'iPhone Pro / Pro Max', name: 'iPhone 11 Pro', mn: 'A2160 / A2215 / A2217', hw: 'iPhone12,3', rel: '2019-09', osl: 'iOS 13', oss: ['iOS 13', 'iOS 17', 'iOS 18', 'iOS 26'], sz: 5.8, hz: 60, res: '2436 x 1125', ppi: 458, dt: 'OLED Super Retina XDR' }),
-
-        makeApple({ id: 'apple-iphone-11-pro-max', family: 'iPhone Pro / Pro Max', name: 'iPhone 11 Pro Max', mn: 'A2161 / A2218 / A2220', hw: 'iPhone12,5', rel: '2019-09', osl: 'iOS 13', oss: ['iOS 13', 'iOS 17', 'iOS 18', 'iOS 26'], sz: 6.5, hz: 60, res: '2688 x 1242', ppi: 458, dt: 'OLED Super Retina XDR' }),
-
-        makeApple({ id: 'apple-iphone-se-2', family: 'iPhone SE', name: 'iPhone SE (2nd generation)', mn: 'A2275 / A2296 / A2298', hw: 'iPhone12,8', rel: '2020-04', osl: 'iOS 13.4', oss: ['iOS 13.4', 'iOS 17', 'iOS 18', 'iOS 26'], sz: 4.7, hz: 60, res: '1334 x 750', ppi: 326, dt: 'IPS LCD Retina HD' }),
-
-        makeApple({ id: 'apple-iphone-12-mini', family: 'iPhone mini', name: 'iPhone 12 mini', mn: 'A2176 / A2398 / A2400', hw: 'iPhone13,1', rel: '2020-11', osl: 'iOS 14.1', oss: ['iOS 14', 'iOS 17', 'iOS 18', 'iOS 26'], sz: 5.4, hz: 60, res: '2340 x 1080', ppi: 476, dt: 'OLED Super Retina XDR' }),
-
-        makeApple({ id: 'apple-iphone-12', family: 'iPhone Numbered', name: 'iPhone 12', mn: 'A2172 / A2402 / A2404', hw: 'iPhone13,2', rel: '2020-10', osl: 'iOS 14.1', oss: ['iOS 14', 'iOS 17', 'iOS 18', 'iOS 26'], sz: 6.1, hz: 60, res: '2532 x 1170', ppi: 460, dt: 'OLED Super Retina XDR' }),
-
-        makeApple({ id: 'apple-iphone-12-pro', family: 'iPhone Pro / Pro Max', name: 'iPhone 12 Pro', mn: 'A2341 / A2406 / A2408', hw: 'iPhone13,3', rel: '2020-10', osl: 'iOS 14.1', oss: ['iOS 14', 'iOS 17', 'iOS 18', 'iOS 26'], sz: 6.1, hz: 60, res: '2532 x 1170', ppi: 460, dt: 'OLED Super Retina XDR' }),
-
-        makeApple({ id: 'apple-iphone-12-pro-max', family: 'iPhone Pro / Pro Max', name: 'iPhone 12 Pro Max', mn: 'A2342 / A2410 / A2412', hw: 'iPhone13,4', rel: '2020-11', osl: 'iOS 14.1', oss: ['iOS 14', 'iOS 17', 'iOS 18', 'iOS 26'], sz: 6.7, hz: 60, res: '2778 x 1284', ppi: 458, dt: 'OLED Super Retina XDR' }),
-
-        makeApple({ id: 'apple-iphone-13-mini', family: 'iPhone mini', name: 'iPhone 13 mini', mn: 'A2481 / A2626 / A2628', hw: 'iPhone14,4', rel: '2021-09', osl: 'iOS 15', oss: ['iOS 15', 'iOS 17', 'iOS 18', 'iOS 26'], sz: 5.4, hz: 60, res: '2340 x 1080', ppi: 476, dt: 'OLED Super Retina XDR' }),
-
-        makeApple({ id: 'apple-iphone-13', family: 'iPhone Numbered', name: 'iPhone 13', mn: 'A2482 / A2631 / A2633', hw: 'iPhone14,5', rel: '2021-09', osl: 'iOS 15', oss: ['iOS 15', 'iOS 17', 'iOS 18', 'iOS 26'], sz: 6.1, hz: 60, res: '2532 x 1170', ppi: 460, dt: 'OLED Super Retina XDR' }),
-
-        makeApple({ id: 'apple-iphone-13-pro', family: 'iPhone Pro / Pro Max', name: 'iPhone 13 Pro', mn: 'A2483 / A2636 / A2638', hw: 'iPhone14,2', rel: '2021-09', osl: 'iOS 15', oss: ['iOS 15', 'iOS 17', 'iOS 18', 'iOS 26'], sz: 6.1, hz: 120, res: '2532 x 1170', ppi: 460, dt: 'OLED Super Retina XDR ProMotion' }),
-
-        makeApple({ id: 'apple-iphone-13-pro-max', family: 'iPhone Pro / Pro Max', name: 'iPhone 13 Pro Max', mn: 'A2484 / A2641 / A2643', hw: 'iPhone14,3', rel: '2021-09', osl: 'iOS 15', oss: ['iOS 15', 'iOS 17', 'iOS 18', 'iOS 26'], sz: 6.7, hz: 120, res: '2778 x 1284', ppi: 458, dt: 'OLED Super Retina XDR ProMotion' }),
-
-        makeApple({ id: 'apple-iphone-se-3', family: 'iPhone SE', name: 'iPhone SE (3rd generation)', mn: 'A2595 / A2782 / A2783', hw: 'iPhone14,6', rel: '2022-03', osl: 'iOS 15.4', oss: ['iOS 15.4', 'iOS 17', 'iOS 18', 'iOS 26'], sz: 4.7, hz: 60, res: '1334 x 750', ppi: 326, dt: 'IPS LCD Retina HD' }),
-
-        makeApple({ id: 'apple-iphone-14', family: 'iPhone Numbered', name: 'iPhone 14', mn: 'A2649 / A2881 / A2882', hw: 'iPhone14,7', rel: '2022-09', osl: 'iOS 16', oss: ['iOS 16', 'iOS 17', 'iOS 18', 'iOS 26'], sz: 6.1, hz: 60, res: '2532 x 1170', ppi: 460, dt: 'OLED Super Retina XDR' }),
-
-        makeApple({ id: 'apple-iphone-14-plus', family: 'iPhone Plus', name: 'iPhone 14 Plus', mn: 'A2632 / A2885 / A2886', hw: 'iPhone14,8', rel: '2022-10', osl: 'iOS 16', oss: ['iOS 16', 'iOS 17', 'iOS 18', 'iOS 26'], sz: 6.7, hz: 60, res: '2778 x 1284', ppi: 458, dt: 'OLED Super Retina XDR' }),
-
-        makeApple({ id: 'apple-iphone-14-pro', family: 'iPhone Pro / Pro Max', name: 'iPhone 14 Pro', mn: 'A2650 / A2889 / A2890', hw: 'iPhone15,2', rel: '2022-09', osl: 'iOS 16', oss: ['iOS 16', 'iOS 17', 'iOS 18', 'iOS 26'], sz: 6.1, hz: 120, res: '2556 x 1179', ppi: 460, dt: 'OLED Super Retina XDR ProMotion' }),
-
-        makeApple({ id: 'apple-iphone-14-pro-max', family: 'iPhone Pro / Pro Max', name: 'iPhone 14 Pro Max', mn: 'A2651 / A2893 / A2894', hw: 'iPhone15,3', rel: '2022-09', osl: 'iOS 16', oss: ['iOS 16', 'iOS 17', 'iOS 18', 'iOS 26'], sz: 6.7, hz: 120, res: '2796 x 1290', ppi: 460, dt: 'OLED Super Retina XDR ProMotion' }),
-
-        makeApple({ id: 'apple-iphone-15', family: 'iPhone Numbered', name: 'iPhone 15', mn: 'A2846 / A3089 / A3090', hw: 'iPhone15,4', rel: '2023-09', osl: 'iOS 17', oss: ['iOS 17', 'iOS 18', 'iOS 26'], sz: 6.1, hz: 60, res: '2556 x 1179', ppi: 460, dt: 'OLED Super Retina XDR' }),
-
-        makeApple({ id: 'apple-iphone-15-plus', family: 'iPhone Plus', name: 'iPhone 15 Plus', mn: 'A2847 / A3093 / A3094', hw: 'iPhone15,5', rel: '2023-09', osl: 'iOS 17', oss: ['iOS 17', 'iOS 18', 'iOS 26'], sz: 6.7, hz: 60, res: '2796 x 1290', ppi: 460, dt: 'OLED Super Retina XDR' }),
-
-        makeApple({ id: 'apple-iphone-15-pro', family: 'iPhone Pro / Pro Max', name: 'iPhone 15 Pro', mn: 'A2848 / A3101 / A3102', hw: 'iPhone16,1', rel: '2023-09', osl: 'iOS 17', oss: ['iOS 17', 'iOS 18', 'iOS 26'], sz: 6.1, hz: 120, res: '2556 x 1179', ppi: 460, dt: 'OLED Super Retina XDR ProMotion' }),
-
-        makeApple({ id: 'apple-iphone-15-pro-max', family: 'iPhone Pro / Pro Max', name: 'iPhone 15 Pro Max', mn: 'A2849 / A3105 / A3106', hw: 'iPhone16,2', rel: '2023-09', osl: 'iOS 17', oss: ['iOS 17', 'iOS 18', 'iOS 26'], sz: 6.7, hz: 120, res: '2796 x 1290', ppi: 460, dt: 'OLED Super Retina XDR ProMotion' }),
-
-        makeApple({ id: 'apple-iphone-16', family: 'iPhone Numbered', name: 'iPhone 16', rel: '2024-09', osl: 'iOS 18', oss: ['iOS 18', 'iOS 26'], sz: 6.1, hz: 60, res: '2556 x 1179', ppi: 460, dt: 'OLED Super Retina XDR' }),
-
-        makeApple({ id: 'apple-iphone-16-plus', family: 'iPhone Plus', name: 'iPhone 16 Plus', rel: '2024-09', osl: 'iOS 18', oss: ['iOS 18', 'iOS 26'], sz: 6.7, hz: 60, res: '2796 x 1290', ppi: 460, dt: 'OLED Super Retina XDR' }),
-
-        makeApple({ id: 'apple-iphone-16e', family: 'iPhone Air / e', name: 'iPhone 16e', rel: '2025-02', osl: 'iOS 18', oss: ['iOS 18', 'iOS 26'], sz: 6.1, hz: 60, dt: 'OLED Super Retina XDR' }),
-
-        makeApple({ id: 'apple-iphone-16-pro', family: 'iPhone Pro / Pro Max', name: 'iPhone 16 Pro', rel: '2024-09', osl: 'iOS 18', oss: ['iOS 18', 'iOS 26'], sz: 6.3, hz: 120, res: '2622 x 1206', ppi: 460, dt: 'OLED Super Retina XDR ProMotion' }),
-
-        makeApple({ id: 'apple-iphone-16-pro-max', family: 'iPhone Pro / Pro Max', name: 'iPhone 16 Pro Max', rel: '2024-09', osl: 'iOS 18', oss: ['iOS 18', 'iOS 26'], sz: 6.9, hz: 120, res: '2868 x 1320', ppi: 460, dt: 'OLED Super Retina XDR ProMotion' }),
-
-        makeApple({ id: 'apple-iphone-17', family: 'iPhone Numbered', name: 'iPhone 17', rel: '2025-09', oss: ['iOS 26', 'iOS 27'] }),
-
-        makeApple({ id: 'apple-iphone-17e', family: 'iPhone Air / e', name: 'iPhone 17e', rel: '2026', oss: ['iOS 26', 'iOS 27'] }),
-
-        makeApple({ id: 'apple-iphone-air', family: 'iPhone Air / e', name: 'iPhone Air', rel: '2025-09', oss: ['iOS 26', 'iOS 27'] }),
-
-        makeApple({ id: 'apple-iphone-17-pro', family: 'iPhone Pro / Pro Max', name: 'iPhone 17 Pro', rel: '2025-09', oss: ['iOS 26', 'iOS 27'], hz: 120, dt: 'Super Retina XDR OLED ProMotion', vs: 'Officially verified', url: 'https://www.apple.com/iphone-17-pro/specs/' }),
-
-        makeApple({ id: 'apple-iphone-17-pro-max', family: 'iPhone Pro / Pro Max', name: 'iPhone 17 Pro Max', rel: '2025-09', oss: ['iOS 26', 'iOS 27'], st: ['256GB', '512GB', '1TB'], dt: 'Super Retina XDR OLED', res: '2868 x 1320', sz: 6.9, hz: 120, ppi: 460, vs: 'Officially verified', url: 'https://support.apple.com/en-us/125091' }),
-
-        makeApple({ id: 'apple-iphone-18-pro', family: 'iPhone Pro / Pro Max', name: 'iPhone 18 Pro', rel: '2026', oss: ['iOS 27'], hz: 120, vs: 'Partially verified', url: 'https://support.apple.com/docs/iphone' }),
-
-        makeApple({ id: 'apple-iphone-18-pro-max', family: 'iPhone Pro / Pro Max', name: 'iPhone 18 Pro Max', rel: '2026', oss: ['iOS 27'], hz: 120, vs: 'Partially verified', url: 'https://support.apple.com/docs/iphone' }),
-
-        makeApple({ id: 'apple-iphone-duo', family: 'iPhone Duo', name: 'iPhone Duo', rel: '2026', st: ['256GB', '512GB', '1TB', '2TB'], oss: ['iOS 27'], vs: 'Officially verified', url: 'https://support.apple.com/en-us/108044' }),
-
-        makeAndroid({ id: 'samsung-s25-ultra', mfr: 'samsung', family: 'Galaxy S', name: 'Samsung Galaxy S25 Ultra', mn: 'SM-S938B / SM-S938U', v: 'Global / US', osl: 'Android 15 (One UI 7)', oss: ['Android 15', 'Android 16'], dt: 'Dynamic LTPO AMOLED 2X', sz: 6.9, hz: 120, gf: ['Game Booster', 'Pause USB Power Delivery'], ts: ['Touch Sensitivity'], url: 'https://www.samsung.com/global/galaxy/' }),
-
-        makeAndroid({ id: 'samsung-s24-ultra', mfr: 'samsung', family: 'Galaxy S', name: 'Samsung Galaxy S24 Ultra', mn: 'SM-S928B / SM-S928U', v: 'Global / US', osl: 'Android 14 (One UI 6.1)', oss: ['Android 14', 'Android 15', 'Android 16'], soc: 'Snapdragon 8 Gen 3 for Galaxy', gpu: 'Adreno 750', dt: 'Dynamic LTPO AMOLED 2X', res: '3120 x 1440', sz: 6.8, hz: 120, ppi: 505, bat: 5000, chg: '45W Wired', gf: ['Game Booster', 'Pause USB Power Delivery'], ts: ['Touch Sensitivity'], url: 'https://www.samsung.com/global/galaxy/galaxy-s24-ultra/specs/' }),
-
-        makeAndroid({ id: 'samsung-a55-5g', mfr: 'samsung', family: 'Galaxy A', name: 'Samsung Galaxy A55 5G', mn: 'SM-A556B / SM-A556E', osl: 'Android 14 (One UI 6.1)', oss: ['Android 14', 'Android 15'], dt: 'Super AMOLED', sz: 6.6, hz: 120, res: '2340 x 1080', bat: 5000, gf: ['Game Booster'], ts: ['Touch Sensitivity'], url: 'https://www.samsung.com/' }),
-
-        makeAndroid({ id: 'samsung-a27-5g', mfr: 'samsung', family: 'Galaxy A', name: 'Samsung Galaxy A27 5G', mn: 'Unknown', oss: ['Android 15', 'Android 16'], gf: ['Game Booster'], ts: ['Touch Sensitivity'], vs: 'Estimated', url: 'https://www.samsung.com/support/' }),
-
-        makeAndroid({ id: 'samsung-m55-5g', mfr: 'samsung', family: 'Galaxy M', name: 'Samsung Galaxy M55 5G', mn: 'SM-M556B', v: 'Global / India', osl: 'Android 14', oss: ['Android 14', 'Android 15'], sz: 6.7, hz: 120, bat: 5000, gf: ['Game Booster'], url: 'https://www.samsung.com/' }),
-
-        makeAndroid({ id: 'samsung-f54-5g', mfr: 'samsung', family: 'Galaxy F', name: 'Samsung Galaxy F54 5G', mn: 'SM-E546B', v: 'India', osl: 'Android 13', oss: ['Android 13', 'Android 14', 'Android 15'], sz: 6.7, hz: 120, bat: 6000, gf: ['Game Booster'], url: 'https://www.samsung.com/in/' }),
-
-        makeAndroid({ id: 'samsung-z-fold-6', mfr: 'samsung', family: 'Galaxy Z Fold', name: 'Samsung Galaxy Z Fold 6', mn: 'SM-F956B / SM-F956U', osl: 'Android 14', oss: ['Android 14', 'Android 15'], sz: 7.6, hz: 120, gf: ['Game Booster', 'Multi-Window Gaming'], url: 'https://www.samsung.com/' }),
-
-        makeAndroid({ id: 'samsung-z-flip-6', mfr: 'samsung', family: 'Galaxy Z Flip', name: 'Samsung Galaxy Z Flip 6', mn: 'SM-F741B / SM-F741U', osl: 'Android 14', oss: ['Android 14', 'Android 15'], sz: 6.7, hz: 120, gf: ['Game Booster'], url: 'https://www.samsung.com/' }),
-
-        makeAndroid({ id: 'samsung-note-20-ultra', mfr: 'samsung', family: 'Galaxy Note', name: 'Samsung Galaxy Note 20 Ultra', mn: 'SM-N986B / SM-N986U', osl: 'Android 10', oss: ['Android 10 - Android 13'], sz: 6.9, hz: 120, gf: ['Game Booster'], url: 'https://www.samsung.com/' }),
-
-        makeAndroid({ id: 'samsung-xcover-7', mfr: 'samsung', family: 'Galaxy XCover', name: 'Samsung Galaxy XCover 7', mn: 'SM-G556B', osl: 'Android 14', oss: ['Android 14', 'Android 15'], sz: 6.6, hz: 60, ts: ['Glove Mode / Touch Sensitivity'], url: 'https://www.samsung.com/' }),
-
-        makeAndroid({ id: 'xiaomi-15-ultra', mfr: 'xiaomi', family: 'Xiaomi Flagship', name: 'Xiaomi 15 Ultra', osl: 'Android 15 (HyperOS 2)', oss: ['Android 15', 'Android 16'], hz: 120, gf: ['Game Turbo', 'WildBoost'], url: 'https://www.mi.com/global/' }),
-
-        makeAndroid({ id: 'xiaomi-14t-pro', mfr: 'xiaomi', family: 'Xiaomi T', name: 'Xiaomi 14T Pro', osl: 'Android 14 (HyperOS)', oss: ['Android 14', 'Android 15'], hz: 144, sz: 6.67, gf: ['Game Turbo'], url: 'https://www.mi.com/global/' }),
-
-        makeAndroid({ id: 'xiaomi-redmi-note-14-pro', mfr: 'xiaomi', family: 'Redmi Note', name: 'Redmi Note 14 Pro 5G', oss: ['Android 14', 'Android 15'], hz: 120, sz: 6.67, gf: ['Game Turbo'], url: 'https://www.mi.com/global/' }),
-
-        makeAndroid({ id: 'xiaomi-poco-x6-pro', mfr: 'xiaomi', family: 'POCO X', name: 'POCO X6 Pro 5G', osl: 'Android 14 (HyperOS)', oss: ['Android 14', 'Android 15'], hz: 120, sz: 6.67, gf: ['Game Turbo', 'WildBoost Optimization 2.0'], url: 'https://www.po.co/global/' }),
-
-        makeAndroid({ id: 'xiaomi-poco-f6', mfr: 'xiaomi', family: 'POCO F', name: 'POCO F6', osl: 'Android 14 (HyperOS)', oss: ['Android 14', 'Android 15'], hz: 120, sz: 6.67, gf: ['Game Turbo'], url: 'https://www.po.co/global/' }),
-
-        makeAndroid({ id: 'oppo-find-x8-pro', mfr: 'oppo', family: 'Find X', name: 'OPPO Find X8 Pro', osl: 'Android 15 (ColorOS 15)', oss: ['Android 15'], hz: 120, gf: ['HyperBoost Game Engine', 'Game Space'], url: 'https://www.oppo.com/en/' }),
-
-        makeAndroid({ id: 'oppo-reno-13-pro', mfr: 'oppo', family: 'Reno', name: 'OPPO Reno 13 Pro 5G', oss: ['Android 15'], hz: 120, gf: ['Game Space', 'HyperBoost'], url: 'https://www.oppo.com/en/' }),
-
-        makeAndroid({ id: 'vivo-x200-pro', mfr: 'vivo', family: 'X Series', name: 'Vivo X200 Pro', osl: 'Android 15', oss: ['Android 15'], hz: 120, gf: ['Ultra Game Mode', '4D Game Vibration'], url: 'https://www.vivo.com/en' }),
-
-        makeAndroid({ id: 'vivo-iqoo-13', mfr: 'vivo', family: 'iQOO Flagship', name: 'iQOO 13 5G', osl: 'Android 15', oss: ['Android 15'], hz: 144, gf: ['Monster Mode', 'Ultra Game Mode'], url: 'https://www.iqoo.com/' }),
-
-        makeAndroid({ id: 'realme-gt-7-pro', mfr: 'realme', family: 'GT Series', name: 'Realme GT 7 Pro', osl: 'Android 15 (realme UI 6.0)', oss: ['Android 15'], hz: 120, gf: ['GT Mode', 'Game Space'], url: 'https://www.realme.com/global/' }),
-
-        makeAndroid({ id: 'oneplus-13', mfr: 'oneplus', family: 'Numbered Series', name: 'OnePlus 13', osl: 'Android 15 (OxygenOS 15)', oss: ['Android 15'], hz: 120, gf: ['HyperBoost', 'Pro Gamer Mode'], url: 'https://www.oneplus.com/' }),
-
-        makeAndroid({ id: 'google-pixel-9-pro', mfr: 'google', family: 'Pixel Pro', name: 'Google Pixel 9 Pro', osl: 'Android 14', oss: ['Android 14', 'Android 15', 'Android 16'], sz: 6.3, hz: 120, gf: ['Game Dashboard'], ts: ['Screen Protector Mode'], url: 'https://store.google.com/' }),
-
-        makeAndroid({ id: 'asus-rog-phone-9-pro', mfr: 'asus', family: 'ROG Phone', name: 'ASUS ROG Phone 9 Pro', osl: 'Android 15', oss: ['Android 15'], hz: 185, gf: ['Armoury Crate', 'X Mode', 'AirTrigger'], url: 'https://rog.asus.com/' }),
-
-        makeAndroid({ id: 'redmagic-10-pro', mfr: 'redmagic', family: 'RedMagic Pro', name: 'RedMagic 10 Pro', osl: 'Android 15 (REDMAGIC OS 10)', oss: ['Android 15'], hz: 144, gf: ['Game Space', 'Active Cooling Fan', 'Shoulder Triggers'], url: 'https://global.redmagic.gg/' }),
-
-        makeAndroid({ id: 'nothing-phone-2a', mfr: 'nothing', family: 'Phone', name: 'Nothing Phone (2a)', osl: 'Android 14 (Nothing OS 2.5)', oss: ['Android 14', 'Android 15'], sz: 6.7, hz: 120, gf: ['Game Mode'], url: 'https://nothing.tech/' }),
-
-        makeAndroid({ id: 'motorola-edge-50-pro', mfr: 'motorola', family: 'Edge', name: 'Motorola Edge 50 Pro', osl: 'Android 14', oss: ['Android 14', 'Android 15'], hz: 144, gf: ['Moto Gametime'], url: 'https://www.motorola.com/' }),
-
-        makeAndroid({ id: 'infinix-gt-20-pro', mfr: 'infinix', family: 'GT', name: 'Infinix GT 20 Pro', osl: 'Android 14 (XOS 14)', oss: ['Android 14', 'Android 15'], hz: 144, gf: ['XArena', 'Bypass Charging'], url: 'https://www.infinixmobility.com/' }),
-
-        makeAndroid({ id: 'tecno-pova-6-pro', mfr: 'tecno', family: 'Pova', name: 'Tecno Pova 6 Pro 5G', osl: 'Android 14 (HiOS 14)', oss: ['Android 14'], hz: 120, bat: 6000, gf: ['Game Space'], url: 'https://www.tecno-mobile.com/' }),
-
-        makeAndroid({ id: 'fairphone-5', mfr: 'fairphone', family: 'Fairphone Series', name: 'Fairphone 5', osl: 'Android 13', oss: ['Android 13', 'Android 14', 'Android 15'], sz: 6.46, hz: 90, url: 'https://www.fairphone.com/' })
-
-      ];
+      function selectBrand(brand) {
+        selectedBrand = brand;
+        var btns = brandGrid.querySelectorAll('.brand-btn');
+        for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('active', btns[i].getAttribute('data-brand') === brand);
+        var models = DEVICE_DB[brand] || [];
+        brandStatus.textContent = (brand === 'Apple' ? 'iPhone' : brand) + ' (' + models.length + ' Models)';
+        modelSearch.value = '';
+        populateModels(models);
+        renderTips(brand === 'Apple' ? 'ios' : 'android');
+      }
+
+      brandGrid.addEventListener('click', function (e) {
+        var b = e.target;
+        while (b && b !== brandGrid) {
+          if (b.classList && b.classList.contains('brand-btn')) { selectBrand(b.getAttribute('data-brand')); return; }
+          b = b.parentNode;
+        }
+      });
+
+      modelSearch.addEventListener('input', function () {
+        var q = modelSearch.value.trim().toLowerCase();
+        var list = (DEVICE_DB[selectedBrand] || []).filter(function (m) {
+          return m.name.toLowerCase().indexOf(q) !== -1;
+        });
+        populateModels(list);
+      });
+
+      modeGrid.addEventListener('click', function (e) {
+        var b = e.target;
+        while (b && b !== modeGrid) {
+          if (b.classList && b.classList.contains('mode-btn')) {
+            selectedMode = b.getAttribute('data-mode');
+            var all = modeGrid.querySelectorAll('.mode-btn');
+            for (var i = 0; i < all.length; i++) all[i].classList.toggle('active', all[i] === b);
+            clearCreatorActive();
+            if (resultsBox.classList.contains('visible')) generateForDevice();
+            return;
+          }
+          b = b.parentNode;
+        }
+      });
 
       function clamp200(n) { return Math.max(0, Math.min(200, Math.round(n))); }
-
-      function hashModel(str) {
-
+      function hashStr(str) {
         var h = 2166136261;
-
         for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
-
         return Math.abs(h);
-
       }
 
-      function generateSensitivityProfile(device, options) {
+      function generateForDevice() {
+        var idx = modelSelect.selectedIndex;
+        var opt = idx >= 0 ? modelSelect.options[idx] : null;
+        if (!opt || !opt.value) return;
+        clearCreatorActive();
 
-        var gameVersion = options.gameVersion || 'Free Fire MAX';
+        var modelName = opt.value;
+        var tier = opt.getAttribute('data-tier') || 'mid';
+        var seed = hashStr(modelName + '|' + selectedMode) + jitter * 19;
+        function rand(s, span) { return ((seed >> s) % span) - Math.floor(span / 2); }
 
-        var playstyle = options.playstyle || 'headshot';
-
-        var fingers = options.fingers || '2-finger';
-
-        var hudLayout = options.hudLayout || 'default';
-
-        var touchConfig = options.touchConfig || 'default';
-
-        var calibration = options.calibration || null;
-
-        var isIOS = device.os_family === 'iOS';
-
-        var hz = device.refresh_rate_hz || 60;
-
-        var size = device.display_size_inches || (isIOS ? 6.1 : 6.5);
-
-        var ppi = device.pixel_density_ppi || 400;
-
-        var seed = hashModel(device.id + '|' + device.exact_model_name + '|' + device.regional_variant);
-
-        function microOffset(shift, span) { return ((seed >> shift) % span) - Math.floor(span / 2); }
-
-        var sizeDelta = Math.round((6.4 - size) * 6);
-
-        var hzDelta = hz >= 120 ? -5 : (hz >= 90 ? 0 : 6);
-
-        var ppiDelta = ppi >= 450 ? -2 : (ppi < 350 ? 4 : 0);
-
-        var osDelta = isIOS ? -3 : 2;
-
-        var base = {
-
-          general: 184 + sizeDelta + hzDelta + ppiDelta + osDelta + microOffset(1, 5),
-
-          red_dot: 175 + sizeDelta + hzDelta + microOffset(3, 5),
-
-          scope_2x: 164 + sizeDelta + Math.round(hzDelta / 2) + microOffset(5, 7),
-
-          scope_4x: 150 + sizeDelta + microOffset(7, 7),
-
-          sniper_scope: 118 + Math.round(sizeDelta / 2) + microOffset(9, 7),
-
-          free_look: 148 + hzDelta + microOffset(11, 9)
-
+        var bases = {
+          ios_pro:  { gen: 185, red: 175, s2x: 164, s4x: 152, awm: 118, look: 150, fire: 44, dpi: '' },
+          ios_std:  { gen: 190, red: 180, s2x: 168, s4x: 156, awm: 122, look: 154, fire: 46, dpi: '' },
+          ios_old:  { gen: 194, red: 185, s2x: 174, s4x: 162, awm: 128, look: 160, fire: 48, dpi: '' },
+          flagship: { gen: 183, red: 173, s2x: 161, s4x: 148, awm: 116, look: 146, fire: 44, dpi: '470–520 DPI (Conservative Safe)' },
+          upper:    { gen: 189, red: 179, s2x: 167, s4x: 154, awm: 120, look: 152, fire: 46, dpi: '480–540 DPI (Recommended)' },
+          mid:      { gen: 194, red: 186, s2x: 174, s4x: 162, awm: 126, look: 158, fire: 48, dpi: '520–580 DPI (Recommended)' },
+          budget:   { gen: 198, red: 192, s2x: 182, s4x: 170, awm: 134, look: 166, fire: 52, dpi: '580–640 DPI (Smooth Drag)' }
+        };
+        var modeMap = {
+          headshot: { gen: 6, red: 8, s2x: 4, s4x: 2, awm: -4, look: 0, fire: -1, label: 'One-Tap Headshot' },
+          balanced: { gen: 0, red: 0, s2x: 2, s4x: 4, awm: 4, look: 6, fire: 0, label: 'Balanced Ranked' },
+          rush:     { gen: 9, red: 5, s2x: -2, s4x: -6, awm: -8, look: 16, fire: 2, label: 'Fast Rush / SMG' },
+          sniper:   { gen: 4, red: -2, s2x: 2, s4x: 4, awm: 14, look: 8, fire: 0, label: 'AWM / Sniper' }
         };
 
-        var styleMap = { headshot: { g: 6, r: 8, s2: 4, s4: 2, awm: -4, fl: 0 }, balanced: { g: 0, r: 0, s2: 2, s4: 4, awm: 4, fl: 6 }, rush: { g: 10, r: 5, s2: -2, s4: -6, awm: -8, fl: 16 } };
-
-        var styleAdj = styleMap[playstyle] || { g: 0, r: 0, s2: 0, s4: 0, awm: 0, fl: 0 };
-
-        var fingerAdj = (fingers === '4-finger' || fingers === '5-finger') ? -4 : (fingers === '3-finger' ? -2 : 2);
-
-        var touchAdj = touchConfig === 'protector-thick' ? 6 : (touchConfig === 'high-sensitivity' ? -5 : 0);
-
-        var maxBonus = gameVersion === 'Free Fire MAX' ? 1 : 0;
-
-        var result = {
-
-          general: clamp200(base.general + styleAdj.g + fingerAdj + touchAdj + maxBonus),
-
-          red_dot: clamp200(base.red_dot + styleAdj.r + fingerAdj + touchAdj),
-
-          scope_2x: clamp200(base.scope_2x + styleAdj.s2 + touchAdj),
-
-          scope_4x: clamp200(base.scope_4x + styleAdj.s4 + touchAdj),
-
-          sniper_scope: clamp200(base.sniper_scope + styleAdj.awm),
-
-          free_look: clamp200(base.free_look + styleAdj.fl + (hudLayout === 'custom-360' ? 8 : 0))
-
-        };
-
-        if (calibration && Array.isArray(calibration.feedback)) {
-
-          for (var i = 0; i < calibration.feedback.length; i++) {
-
-            var issue = calibration.feedback[i];
-
-            if (issue === 'above_head') { result.general = clamp200(result.general - 6); result.red_dot = clamp200(result.red_dot - 7); }
-
-            else if (issue === 'below_head') { result.general = clamp200(result.general + 6); result.red_dot = clamp200(result.red_dot + 7); }
-
-            else if (issue === 'drag_slow') { result.general = clamp200(result.general + 8); result.red_dot = clamp200(result.red_dot + 6); result.free_look = clamp200(result.free_look + 8); }
-
-            else if (issue === 'drag_fast') { result.general = clamp200(result.general - 8); result.red_dot = clamp200(result.red_dot - 6); result.free_look = clamp200(result.free_look - 8); }
-
-            else if (issue === 'aim_shakes') { result.general = clamp200(result.general - 5); result.red_dot = clamp200(result.red_dot - 6); result.scope_2x = clamp200(result.scope_2x - 5); }
-
-            else if (issue === 'scope_difficult') { result.scope_2x = clamp200(result.scope_2x - 7); result.scope_4x = clamp200(result.scope_4x - 8); result.sniper_scope = clamp200(result.sniper_scope - 6); }
-
-            else if (issue === 'headshots_inconsistent') { result.red_dot = clamp200(result.red_dot + 3); result.scope_2x = clamp200(result.scope_2x - 3); }
-
-          }
-
-        }
-
-        return {
-
-          game_version: gameVersion, profile_status: 'Estimated',
-
-          disclaimer: 'Starting recommendation based on device hardware profile and player preferences. Real match testing and calibration are required for optimal accuracy.',
-
-          settings: result
-
-        };
-
-      }
-
-      function generateAndroidDpi(device) {
-
-        if (device.os_family === 'iOS' || device.manufacturer_id === 'apple') return null;
-
-        var size = device.display_size_inches || 6.5, hz = device.refresh_rate_hz || 60;
-
-        var conservative = 440, recommended = 480, alternativeHigh = 540;
-
-        if (size >= 6.8) { conservative = 430; recommended = 470; alternativeHigh = 520; }
-
-        else if (size <= 6.2) { conservative = 460; recommended = 500; alternativeHigh = 560; }
-
-        if (hz < 90) { conservative += 20; recommended += 30; alternativeHigh += 40; }
-
-        var pathByMfr = {
-
-          samsung: 'Settings > About phone > Software information > Tap "Build number" 7 times > Back > Developer options > Minimum width',
-
-          xiaomi: 'Settings > About phone > Tap "OS version / MIUI version" 7 times > Additional settings > Developer options > Smallest width',
-
-          oppo: 'Settings > About device > Version > Tap "Build number" 7 times > Additional settings > Developer options > Smallest width',
-
-          vivo: 'Settings > About phone > Software information > Tap "Build number" 7 times > System > Developer options > Smallest width',
-
-          realme: 'Settings > About device > Version > Tap "Build number" 7 times > Additional settings > Developer options > Smallest width',
-
-          oneplus: 'Settings > About device > Version > Tap "Build number" 7 times > Additional settings > Developer options > Smallest width'
-
-        };
-
-        return {
-
-          recommended_dpi: recommended,
-
-          alternatives: { conservative_safe: conservative, aggressive_fast_drag: alternativeHigh },
-
-          purpose: 'Increasing Developer Options "Smallest width" (DPI) scales UI elements smaller and slightly increases effective swipe responsiveness per millimeter of finger travel.',
-
-          disadvantages: [
-
-            'System fonts, icons, and keyboards become smaller.',
-
-            'Excessive DPI (above 700–800) can cause UI layout glitches or crashes on some Android skins.',
-
-            'This website cannot automatically modify Android system DPI; you must change it manually.'
-
-          ],
-
-          instructions: pathByMfr[device.manufacturer_id] || 'Settings > About phone > Tap "Build number" 7 times > System > Developer options > Smallest width'
-
-        };
-
-      }
-
-      function generateOptimizationGuide(device, osVersion) {
-
-        var isIOS = device.os_family === 'iOS', hz = device.refresh_rate_hz, hasProMotion = isIOS && hz && hz >= 120;
-
-        var osLabel = osVersion || (device.supported_os_versions.length ? device.supported_os_versions[device.supported_os_versions.length - 1] : device.os_family);
-
-        if (isIOS) {
-
-          return {
-
-            os_family: 'iOS', os_version_selected: osLabel,
-
-            sections: [
-
-              { category: 'Display & Zoom', path: 'Settings > Display & Brightness > Display Zoom', recommendation: 'Set Display Zoom to "Default" for standard spacing; avoid "Larger Text" during matches.', verification: 'Official iOS setting path (general recommendation).' },
-
-              { category: 'Refresh Rate', path: hasProMotion ? 'Settings > Accessibility > Motion > Limit Frame Rate' : 'Hardware fixed 60Hz display', recommendation: hasProMotion ? 'Ensure "Limit Frame Rate" is OFF so ProMotion 120Hz remains active.' : 'This iPhone uses a 60Hz panel; set Free Fire FPS to High if thermal performance stays stable.', verification: hasProMotion ? 'Verified ProMotion hardware.' : 'Hardware-verified 60Hz panel.' },
-
-              { category: 'Battery & Thermal Control', path: 'Settings > Battery > Low Power Mode & Battery Health', recommendation: 'Turn OFF Low Power Mode before ranked matches (it throttles CPU/GPU and caps ProMotion to 60Hz).', verification: 'Officially documented iOS Low Power Mode behavior.' },
-
-              { category: 'Focus & Notifications', path: 'Settings > Focus > Gaming Focus', recommendation: 'Enable Gaming Focus and silence banners from messaging apps to avoid accidental touch pulls.', verification: 'Official iOS feature.' },
-
-              { category: 'Background Refresh & Storage', path: 'Settings > General > Background App Refresh & iPhone Storage', recommendation: 'Keep at least 15% free storage and disable Background App Refresh on unused apps.', verification: 'General iOS performance recommendation.' },
-
-              { category: 'Touch & Accessibility', path: 'Settings > Accessibility > Touch', recommendation: 'Keep Touch Accommodations OFF unless required, so hold timers do not delay fast drag shots.', verification: 'Official iOS Accessibility setting.' }
-
-            ]
-
-          };
-
-        }
-
-        var mfr = device.manufacturer_id, gameTool = (device.gaming_features && device.gaming_features[0]) || 'Manufacturer Game Mode';
-
-        var paths = {
-
-          samsung: { refresh: 'Settings > Display > Motion smoothness', game: 'Gaming Hub > Game Booster > Game optimization', battery: 'Settings > Battery > Power saving', touch: 'Settings > Display > Touch sensitivity' },
-
-          xiaomi: { refresh: 'Settings > Display & brightness > Refresh rate', game: 'Security app > Game Turbo > Performance settings', battery: 'Settings > Battery > Performance mode', touch: 'Game Turbo > Additional settings > Touch response' },
-
-          oppo: { refresh: 'Settings > Display & brightness > Screen refresh rate', game: 'Games app > Pro Gamer Mode / HyperBoost', battery: 'Settings > Battery > High performance mode', touch: 'Games app > Touch optimization' },
-
-          vivo: { refresh: 'Settings > Display & brightness > Screen refresh rate', game: 'Settings > Ultra Game Mode', battery: 'Settings > Battery > Monster / High performance', touch: 'Ultra Game Mode > Touch sensitivity' }
-
-        };
-
-        var p = paths[mfr] || { refresh: 'Settings > Display > Refresh rate', game: 'Settings / Launcher > ' + gameTool, battery: 'Settings > Battery > Battery Saver', touch: 'Settings > Display / System > Touch sensitivity' };
-
-        return {
-
-          os_family: 'Android', os_version_selected: osLabel,
-
-          sections: [
-
-            { category: 'Refresh Rate & Display Scaling', path: p.refresh + ' | Settings > Display > Display size and text', recommendation: hz && hz >= 90 ? ('Set refresh rate to ' + hz + 'Hz (or Adaptive High) and keep Display size at Default.') : 'This model operates at 60Hz; keep display scaling at Default.', verification: hz ? ('Based on model ' + hz + 'Hz spec.') : 'General Android recommendation.' },
-
-            { category: 'Gaming Enhancement & Performance Mode', path: p.game, recommendation: 'Add Free Fire to ' + gameTool + ', enable Balanced/Performance mode, and block pop-up notifications.', verification: device.gaming_features.length ? 'Manufacturer-documented feature.' : 'General Android recommendation.' },
-
-            { category: 'Battery Saver & Thermal Precautions', path: p.battery, recommendation: 'Turn OFF Battery Saver while playing. Remove thick cases during long sessions and avoid fast-charging while gaming unless Bypass Charging is supported.', verification: 'General hardware thermal guideline.' },
-
-            { category: 'Touch & Screen Protector Mode', path: p.touch, recommendation: 'If using tempered glass, enable Touch Sensitivity / Screen Protector Mode if available on your OS build.', verification: device.touch_settings.length ? 'Model-documented option.' : 'Conditional (only if option exists on device).' },
-
-            { category: 'Background Apps & Storage', path: 'Settings > Storage | Settings > Apps', recommendation: 'Close heavy background apps before launching Free Fire and keep 15–20% storage free.', verification: 'General Android recommendation.' },
-
-            { category: 'In-Game Free Fire Graphics', path: 'Free Fire > Settings > Display', recommendation: hz && hz >= 120 ? 'Set High FPS to High; pick Standard/Ultra graphics based on temperature stability.' : 'Prioritize High FPS over Ultra shadows for smoother drag consistency.', verification: 'General Free Fire recommendation.' }
-
-          ]
-
-        };
-
-      }
-
-      var VALID_STATUSES = ['Officially verified', 'Independently verified', 'Partially verified', 'Estimated', 'Unknown'];
-
-      var LS_FAVS = 'ff_opt_favs', LS_RECENTS = 'ff_opt_recents', LS_LOCAL_DB = 'ff_opt_local_db_v1', LS_CAL_HISTORY = 'ff_opt_cal_history';
-
-      var MEMORY_DB = null;
-
-      var MEMORY_KV = {};
-
-      function loadJson(key, fallback) {
-
-        try {
-
-          var raw = localStorage.getItem(key);
-
-          if (raw) return JSON.parse(raw);
-
-        } catch (e) {}
-
-        return MEMORY_KV[key] !== undefined ? MEMORY_KV[key] : fallback;
-
-      }
-
-      function saveJson(key, val) {
-
-        MEMORY_KV[key] = val;
-
-        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
-
-      }
-
-      function cloneSeedDb() {
-
-        return {
-
-          manufacturers: MANUFACTURERS.map(function (m) {
-
-            return { id: m.id, name: m.name, ecosystem: m.ecosystem, official_support_url: m.official_support_url, catalog_target_count: m.catalog_target_count, families: m.families.slice() };
-
-          }),
-
-          devices: INITIAL_DEVICES.slice(), unknownReports: [], importJobs: []
-
-        };
-
-      }
-
-      function getDb() {
-
-        if (MEMORY_DB) return MEMORY_DB;
-
-        var saved = loadJson(LS_LOCAL_DB, null);
-
-        if (saved && Array.isArray(saved.manufacturers) && Array.isArray(saved.devices)) {
-
-          MEMORY_DB = saved;
-
-          return MEMORY_DB;
-
-        }
-
-        MEMORY_DB = cloneSeedDb();
-
-        saveJson(LS_LOCAL_DB, MEMORY_DB);
-
-        return MEMORY_DB;
-
-      }
-
-      function parseCsvLine(line) {
-
-        var res = [], cur = '', inQ = false;
-
-        for (var i = 0; i < line.length; i++) {
-
-          var ch = line[i];
-
-          if (ch === '"') { if (inQ && line[i + 1] === '"') { cur += '"'; i++; } else { inQ = !inQ; } }
-
-          else if (ch === ',' && !inQ) { res.push(cur.trim()); cur = ''; }
-
-          else { cur += ch; }
-
-        }
-
-        res.push(cur.trim());
-
-        return res;
-
-      }
-
-      function parseCsv(text) {
-
-        var lines = text.split(/\r?\n/).filter(function (l) { return l.trim().length > 0; });
-
-        if (lines.length < 2) return [];
-
-        var headers = parseCsvLine(lines[0]), rows = [];
-
-        for (var i = 1; i < lines.length; i++) {
-
-          var cols = parseCsvLine(lines[i]), obj = {};
-
-          for (var j = 0; j < headers.length; j++) obj[headers[j]] = cols[j] !== undefined ? cols[j] : '';
-
-          rows.push(obj);
-
-        }
-
-        return rows;
-
-      }
-
-      function importRecords(db, format, payload, autoApprove) {
-
-        var rows = format === 'csv' ? parseCsv(payload) : (Array.isArray(payload) ? payload : []);
-
-        var imported = 0, updated = 0, dupes = 0, pending = 0, errors = [];
-
-        for (var i = 0; i < rows.length; i++) {
-
-          var r = rows[i];
-
-          var mfrId = String(r.manufacturer_id || '').trim().toLowerCase();
-
-          var exactName = String(r.exact_model_name || r.marketing_name || '').trim();
-
-          var variant = String(r.regional_variant || 'Global').trim();
-
-          var srcUrl = String(r.source_url || '').trim();
-
-          if (!mfrId || !exactName || !srcUrl) { errors.push({ row: i + 1, error: 'Missing manufacturer_id, exact_model_name, or source_url' }); continue; }
-
-          var mfr = null;
-
-          for (var m = 0; m < db.manufacturers.length; m++) if (db.manufacturers[m].id === mfrId) { mfr = db.manufacturers[m]; break; }
-
-          if (!mfr) { errors.push({ row: i + 1, error: 'Unknown manufacturer_id: ' + mfrId }); continue; }
-
-          var fam = String(r.family_name || 'General').trim();
-
-          if (mfr.families.indexOf(fam) === -1) mfr.families.push(fam);
-
-          var slug = (mfrId + '-' + exactName + '-' + variant).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-
-          var rec = {
-
-            id: r.id ? String(r.id).trim() : slug, manufacturer_id: mfrId, family_name: fam,
-
-            marketing_name: String(r.marketing_name || exactName).trim(), exact_model_name: exactName,
-
-            model_number: String(r.model_number || 'Unknown').trim() || 'Unknown',
-
-            hardware_identifier: String(r.hardware_identifier || 'Unknown').trim() || 'Unknown',
-
-            regional_variant: variant, release_date: String(r.release_date || 'Unknown').trim() || 'Unknown',
-
-            os_family: (r.os_family === 'iOS' || mfrId === 'apple') ? 'iOS' : 'Android',
-
-            os_at_launch: String(r.os_at_launch || 'Unknown').trim() || 'Unknown',
-
-            supported_os_versions: Array.isArray(r.supported_os_versions) ? r.supported_os_versions : (r.supported_os_versions ? String(r.supported_os_versions).split('|') : []),
-
-            processor: String(r.processor || 'Unknown').trim() || 'Unknown',
-
-            gpu: String(r.gpu || 'Unknown').trim() || 'Unknown',
-
-            ram_configs: Array.isArray(r.ram_configs) ? r.ram_configs : [],
-
-            storage_configs: Array.isArray(r.storage_configs) ? r.storage_configs : [],
-
-            display_tech: String(r.display_tech || 'Unknown').trim() || 'Unknown',
-
-            display_resolution: String(r.display_resolution || 'Unknown').trim() || 'Unknown',
-
-            display_size_inches: r.display_size_inches ? Number(r.display_size_inches) : null,
-
-            refresh_rate_hz: r.refresh_rate_hz ? Math.round(Number(r.refresh_rate_hz)) : null,
-
-            pixel_density_ppi: r.pixel_density_ppi ? Math.round(Number(r.pixel_density_ppi)) : null,
-
-            battery_mah: r.battery_mah ? Math.round(Number(r.battery_mah)) : null,
-
-            charging_specs: String(r.charging_specs || 'Unknown').trim() || 'Unknown',
-
-            gaming_features: Array.isArray(r.gaming_features) ? r.gaming_features : [],
-
-            touch_settings: Array.isArray(r.touch_settings) ? r.touch_settings : [],
-
-            verification_status: VALID_STATUSES.indexOf(r.verification_status) !== -1 ? r.verification_status : 'Unknown',
-
-            source_name: String(r.source_name || 'Imported Reference').trim(), source_url: srcUrl,
-
-            last_verified: String(r.last_verified || new Date().toISOString().slice(0, 10)),
-
-            approval_status: autoApprove ? 'approved' : 'pending'
-
-          };
-
-          var existingIdx = -1;
-
-          for (var d = 0; d < db.devices.length; d++) {
-
-            var cur = db.devices[d];
-
-            if (cur.id === rec.id || (cur.manufacturer_id === rec.manufacturer_id && cur.exact_model_name.toLowerCase() === rec.exact_model_name.toLowerCase() && cur.regional_variant.toLowerCase() === rec.regional_variant.toLowerCase())) { existingIdx = d; break; }
-
-          }
-
-          if (existingIdx !== -1) {
-
-            if (JSON.stringify(db.devices[existingIdx]) === JSON.stringify(rec)) dupes++;
-
-            else { db.devices[existingIdx] = rec; updated++; }
-
-          } else {
-
-            db.devices.push(rec); imported++;
-
-            if (rec.approval_status === 'pending') pending++;
-
-          }
-
-        }
-
-        return { imported_count: imported, updated_count: updated, duplicate_count: dupes, pending_approval_count: pending, errors: errors };
-
-      }
-
-      var manufacturers = [], allDevices = [], confirmedDevice = null, lastResult = null, calFeedback = [], compareIds = [];
-
-      function $(id) { return document.getElementById(id); }
-
-      var toastEl = $('toast'), toastTimer = null;
-
-      function toast(msg) {
-
-        toastEl.textContent = msg; toastEl.classList.add('show');
-
-        if (toastTimer) clearTimeout(toastTimer);
-
-        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
-
-      }
-
-      $('navTabs').addEventListener('click', function (e) {
-
-        var btn = e.target;
-
-        while (btn && btn !== $('navTabs')) {
-
-          if (btn.classList && btn.classList.contains('nav-tab')) {
-
-            var tabs = document.querySelectorAll('.nav-tab');
-
-            for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle('active', tabs[i] === btn);
-
-            var views = document.querySelectorAll('.view');
-
-            for (var j = 0; j < views.length; j++) views[j].classList.toggle('active', views[j].id === btn.getAttribute('data-view'));
-
-            if (btn.getAttribute('data-view') === 'compareView') renderCoverage();
-
-            if (btn.getAttribute('data-view') === 'adminView') renderAdminQueues();
-
-            return;
-
-          }
-
-          btn = btn.parentNode;
-
-        }
-
-      });
-
-      function boot() {
-
-        var db = getDb();
-
-        var approved = db.devices.filter(function (d) { return d.approval_status === 'approved'; });
-
-        manufacturers = db.manufacturers.map(function (m) {
-
-          var count = approved.filter(function (d) { return d.manufacturer_id === m.id; }).length;
-
-          return { id: m.id, name: m.name, ecosystem: m.ecosystem, catalog_target_count: m.catalog_target_count, families: m.families, model_count: count };
-
-        });
-
-        allDevices = approved;
-
-        renderManufacturers();
-
-        renderFavoritesAndRecents();
-
-        runBrowserScan();
-
-        renderAdminQueues();
-
-      }
-
-      function renderManufacturers() {
-
-        $('mfrSelect').innerHTML = manufacturers.map(function (m) {
-
-          return '<option value="' + m.id + '">' + m.name + ' (' + (m.model_count || 0) + ' models)</option>';
-
-        }).join('');
-
-        onManufacturerChange();
-
-      }
-
-      function onManufacturerChange() {
-
-        var mfrId = $('mfrSelect').value, mfr = null;
-
-        for (var i = 0; i < manufacturers.length; i++) if (manufacturers[i].id === mfrId) mfr = manufacturers[i];
-
-        var families = mfr ? mfr.families : [];
-
-        var devicesForMfr = allDevices.filter(function (d) { return d.manufacturer_id === mfrId; });
-
-        var activeFamilies = families.filter(function (f) { return devicesForMfr.some(function (d) { return d.family_name === f; }); });
-
-        var list = activeFamilies.length ? activeFamilies : families;
-
-        $('familySelect').innerHTML = list.map(function (f) { return '<option value="' + f + '">' + f + '</option>'; }).join('');
-
-        onFamilyChange();
-
-      }
-
-      function onFamilyChange() {
-
-        var mfrId = $('mfrSelect').value, family = $('familySelect').value;
-
-        var models = allDevices.filter(function (d) { return d.manufacturer_id === mfrId && d.family_name === family; });
-
-        var uniqueNames = [];
-
-        for (var i = 0; i < models.length; i++) if (uniqueNames.indexOf(models[i].exact_model_name) === -1) uniqueNames.push(models[i].exact_model_name);
-
-        $('modelSelect').innerHTML = uniqueNames.length
-
-          ? uniqueNames.map(function (n) { return '<option value="' + n + '">' + n + '</option>'; }).join('')
-
-          : '<option value="">No models imported in this family yet</option>';
-
-        onModelChange();
-
-      }
-
-      function onModelChange() {
-
-        var mfrId = $('mfrSelect').value, name = $('modelSelect').value;
-
-        var variants = allDevices.filter(function (d) { return d.manufacturer_id === mfrId && d.exact_model_name === name; });
-
-        $('variantSelect').innerHTML = variants.length
-
-          ? variants.map(function (v) { return '<option value="' + v.id + '">' + v.regional_variant + ' (' + v.model_number + ')</option>'; }).join('')
-
-          : '<option value="">N/A</option>';
-
-        onVariantChange();
-
-      }
-
-      function onVariantChange() {
-
-        var id = $('variantSelect').value, device = null;
-
-        for (var i = 0; i < allDevices.length; i++) if (allDevices[i].id === id) device = allDevices[i];
-
-        var osList = (device && device.supported_os_versions.length) ? device.supported_os_versions : [device ? device.os_family : 'Current OS'];
-
-        $('osSelect').innerHTML = osList.map(function (o) { return '<option value="' + o + '">' + o + '</option>'; }).join('');
-
-      }
-
-      $('mfrSelect').addEventListener('change', onManufacturerChange);
-
-      $('familySelect').addEventListener('change', onFamilyChange);
-
-      $('modelSelect').addEventListener('change', onModelChange);
-
-      $('variantSelect').addEventListener('change', onVariantChange);
-
-      $('globalSearchInput').addEventListener('input', function () {
-
-        var q = $('globalSearchInput').value.trim().toLowerCase(), box = $('searchResultsBox');
-
-        if (q.length < 2) { box.classList.add('hidden'); return; }
-
-        var hits = allDevices.filter(function (d) {
-
-          return d.exact_model_name.toLowerCase().indexOf(q) !== -1 || d.model_number.toLowerCase().indexOf(q) !== -1 || d.hardware_identifier.toLowerCase().indexOf(q) !== -1;
-
-        }).slice(0, 15);
-
-        box.innerHTML = hits.length
-
-          ? hits.map(function (d) { return '<div class="search-item" data-id="' + d.id + '"><span>' + d.exact_model_name + ' (' + d.regional_variant + ')</span><span>' + d.verification_status + '</span></div>'; }).join('')
-
-          : '<div class="search-item"><span>No matching model found — click "Report Unknown Model" below.</span></div>';
-
-        box.classList.remove('hidden');
-
-      });
-
-      $('searchResultsBox').addEventListener('click', function (e) {
-
-        var item = e.target;
-
-        while (item && item !== $('searchResultsBox')) {
-
-          if (item.getAttribute && item.getAttribute('data-id')) {
-
-            jumpToDevice(item.getAttribute('data-id'));
-
-            $('searchResultsBox').classList.add('hidden'); $('globalSearchInput').value = '';
-
-            return;
-
-          }
-
-          item = item.parentNode;
-
-        }
-
-      });
-
-      function jumpToDevice(deviceId) {
-
-        var d = null;
-
-        for (var i = 0; i < allDevices.length; i++) if (allDevices[i].id === deviceId) d = allDevices[i];
-
-        if (!d) return;
-
-        $('mfrSelect').value = d.manufacturer_id; onManufacturerChange();
-
-        $('familySelect').value = d.family_name; onFamilyChange();
-
-        $('modelSelect').value = d.exact_model_name; onModelChange();
-
-        $('variantSelect').value = d.id; onVariantChange();
-
-        confirmCurrentDevice();
-
-      }
-
-      function confirmCurrentDevice() {
-
-        var id = $('variantSelect').value, d = null;
-
-        for (var i = 0; i < allDevices.length; i++) if (allDevices[i].id === id) d = allDevices[i];
-
-        if (!d) { toast('Select an available device model first'); return; }
-
-        confirmedDevice = d; calFeedback = [];
-
-        var recents = [d.id].concat(loadJson(LS_RECENTS, []).filter(function (x) { return x !== d.id; })).slice(0, 6);
-
-        saveJson(LS_RECENTS, recents); renderFavoritesAndRecents();
-
-        $('specTitle').textContent = d.exact_model_name + ' — ' + d.regional_variant;
-
-        $('specStatusBadge').textContent = d.verification_status;
-
-        $('specStatusBadge').className = 'pill ' + (d.verification_status.indexOf('verified') !== -1 ? 'cyan' : 'orange');
-
-        var specs = [
-
-          ['Model Number', d.model_number], ['Hardware ID', d.hardware_identifier],
-
-          ['OS at Launch', d.os_at_launch], ['Selected OS', $('osSelect').value],
-
-          ['Processor / SoC', d.processor], ['GPU', d.gpu],
-
-          ['RAM Options', d.ram_configs.length ? d.ram_configs.join(', ') : 'Unknown'],
-
-          ['Storage Options', d.storage_configs.length ? d.storage_configs.join(', ') : 'Unknown'],
-
-          ['Display', d.display_tech + ' (' + (d.display_size_inches ? d.display_size_inches + '"' : 'Unknown') + ')'],
-
-          ['Resolution / PPI', d.display_resolution + ' / ' + (d.pixel_density_ppi ? d.pixel_density_ppi + ' ppi' : 'Unknown')],
-
-          ['Refresh Rate', d.refresh_rate_hz ? (d.refresh_rate_hz + ' Hz') : 'Unknown'],
-
-          ['Battery / Charging', (d.battery_mah ? d.battery_mah + ' mAh' : 'Unknown') + ' / ' + d.charging_specs]
-
+        var b = bases[tier] || bases.mid;
+        var m = modeMap[selectedMode] || modeMap.headshot;
+
+        currentVals = [
+          { key: 'General', val: clamp200(b.gen + m.gen + rand(1, 7)) },
+          { key: 'Red Dot', val: clamp200(b.red + m.red + rand(3, 7)) },
+          { key: '2X Scope', val: clamp200(b.s2x + m.s2x + rand(5, 9)) },
+          { key: '4X Scope', val: clamp200(b.s4x + m.s4x + rand(7, 9)) },
+          { key: 'Sniper Scope', val: clamp200(b.awm + m.awm + rand(9, 11)) },
+          { key: 'Free Look', val: clamp200(b.look + m.look + rand(11, 11)) }
         ];
+        currentLabel = modelName;
+        currentFireBtn = (b.fire + m.fire) + '%';
+        currentIsAndroid = (selectedBrand !== 'Apple');
+        currentDpi = b.dpi;
 
-        $('specGrid').innerHTML = specs.map(function (kv) { return '<div class="spec-item"><div class="spec-k">' + kv[0] + '</div><div class="spec-v">' + kv[1] + '</div></div>'; }).join('');
-
-        $('specSourceLine').innerHTML = 'Source: <strong>' + d.source_name + '</strong> (<a href="' + d.source_url + '" target="_blank" rel="noopener">' + d.source_url + '</a>) &bull; Last verified: ' + d.last_verified;
-
-        $('confirmedCard').classList.remove('hidden'); $('optimizationResults').classList.add('hidden');
-
-        toast('Confirmed: ' + d.exact_model_name);
-
+        renderResults('DEVICE SENSITIVITY (0–200)', m.label);
       }
 
-      $('confirmDeviceBtn').addEventListener('click', confirmCurrentDevice);
+      function renderResults(tagText, chipText) {
+        document.getElementById('resSourceTag').textContent = tagText;
+        document.getElementById('resTitle').textContent = currentLabel;
+        document.getElementById('resModeChip').textContent = chipText;
+        document.getElementById('resFireBtn').textContent = 'Fire Button: ' + currentFireBtn;
 
-      function renderFavoritesAndRecents() {
-
-        function renderChips(ids, el) {
-
-          var html = ids.map(function (id) {
-
-            var d = null;
-
-            for (var i = 0; i < allDevices.length; i++) if (allDevices[i].id === id) d = allDevices[i];
-
-            return d ? '<button type="button" class="chip-btn" data-id="' + d.id + '">' + d.exact_model_name + '</button>' : '';
-
-          }).join('');
-
-          el.innerHTML = html || '<span class="muted-note">None yet</span>';
-
-        }
-
-        renderChips(loadJson(LS_FAVS, []), $('favoritesBar'));
-
-        renderChips(loadJson(LS_RECENTS, []), $('recentsBar'));
-
-      }
-
-      [$('favoritesBar'), $('recentsBar')].forEach(function (bar) {
-
-        bar.addEventListener('click', function (e) {
-
-          var btn = e.target;
-
-          while (btn && btn !== bar) {
-
-            if (btn.getAttribute && btn.getAttribute('data-id')) { jumpToDevice(btn.getAttribute('data-id')); return; }
-
-            btn = btn.parentNode;
-
-          }
-
-        });
-
-      });
-
-      $('favoriteToggleBtn').addEventListener('click', function () {
-
-        var id = $('variantSelect').value; if (!id) return;
-
-        var favs = loadJson(LS_FAVS, []);
-
-        if (favs.indexOf(id) !== -1) { favs = favs.filter(function (x) { return x !== id; }); toast('Removed from Favorites'); }
-
-        else { favs.unshift(id); toast('Saved to Favorites'); }
-
-        saveJson(LS_FAVS, favs.slice(0, 10)); renderFavoritesAndRecents();
-
-      });
-
-      function runOptimization() {
-
-        if (!confirmedDevice) { toast('Confirm your device first'); return; }
-
-        var options = {
-
-          gameVersion: $('gameVersionSelect').value, playstyle: $('playstyleSelect').value,
-
-          fingers: $('fingerSelect').value, hudLayout: $('hudSelect').value,
-
-          touchConfig: $('touchConfigSelect').value, calibration: { feedback: calFeedback }
-
-        };
-
-        var osVersion = $('osSelect').value;
-
-        var sensitivity = generateSensitivityProfile(confirmedDevice, options);
-
-        var androidDpi = generateAndroidDpi(confirmedDevice);
-
-        var guide = generateOptimizationGuide(confirmedDevice, osVersion);
-
-        lastResult = { sensitivity: sensitivity, android_dpi: androidDpi, optimization_guide: guide };
-
-        $('sensHeading').textContent = confirmedDevice.exact_model_name + ' (' + sensitivity.game_version + ')';
-
-        $('profileTypeBadge').textContent = sensitivity.profile_status + ' Profile';
-
-        $('sensDisclaimer').textContent = sensitivity.disclaimer;
-
-        var s = sensitivity.settings;
-
-        var labels = [['General', s.general], ['Red Dot', s.red_dot], ['2X Scope', s.scope_2x], ['4X Scope', s.scope_4x], ['Sniper Scope', s.sniper_scope], ['Free Look', s.free_look]];
-
-        $('sensBars').innerHTML = labels.map(function (kv) {
-
-          return '<div class="sens-card"><div class="sens-top"><span>' + kv[0] + '</span><span class="sens-num">' + kv[1] + ' / 200</span></div><div class="bar-track"><div class="bar-fill" style="width:' + ((kv[1] / 200) * 100) + '%"></div></div></div>';
-
-        }).join('');
-
-        if (androidDpi && confirmedDevice.os_family === 'Android') {
-
-          $('androidDpiPanel').classList.remove('hidden');
-
-          $('dpiContent').innerHTML =
-
-            '<div class="spec-grid">' +
-
-              '<div class="spec-item"><div class="spec-k">Recommended DPI</div><div class="spec-v">' + androidDpi.recommended_dpi + '</div></div>' +
-
-              '<div class="spec-item"><div class="spec-k">Conservative Alternative</div><div class="spec-v">' + androidDpi.alternatives.conservative_safe + '</div></div>' +
-
-              '<div class="spec-item"><div class="spec-k">Fast-Drag Alternative</div><div class="spec-v">' + androidDpi.alternatives.aggressive_fast_drag + '</div></div>' +
-
+        sensGrid.innerHTML = currentVals.map(function (item) {
+          return '<div class="sens-card">' +
+            '<div class="sens-top">' +
+              '<div class="sens-label"><span class="sens-dot"></span>' + item.key + '</div>' +
+              '<div><span class="sens-val">' + item.val + '</span><span class="sens-max">/ 200</span></div>' +
             '</div>' +
-
-            '<p class="muted-note"><strong>Purpose:</strong> ' + androidDpi.purpose + '</p>' +
-
-            '<p class="muted-note"><strong>Risks / Disadvantages:</strong> ' + androidDpi.disadvantages.join(' ') + '</p>' +
-
-            '<p class="muted-note"><strong>Manual Steps:</strong> ' + androidDpi.instructions + '</p>';
-
-        } else {
-
-          $('androidDpiPanel').classList.add('hidden');
-
-        }
-
-        $('guideOsPill').textContent = guide.os_family + ' • ' + guide.os_version_selected;
-
-        $('guideSections').innerHTML = guide.sections.map(function (sec) {
-
-          return '<div class="guide-card"><div class="spec-k">' + sec.category + '</div><div class="spec-v" style="margin:4px 0;">' + sec.recommendation + '</div><div class="muted-note" style="margin:0;">Path: ' + sec.path + '<br/>Status: ' + sec.verification + '</div></div>';
-
+            '<div class="bar-track"><div class="bar-fill" data-w="' + ((item.val / 200) * 100) + '%"></div></div>' +
+          '</div>';
         }).join('');
 
-        $('optimizationResults').classList.remove('hidden');
-
-        renderCalHistory();
-
-      }
-
-      $('runOptimizerBtn').addEventListener('click', runOptimization);
-
-      $('calibrationButtons').addEventListener('click', function (e) {
-
-        var btn = e.target;
-
-        while (btn && btn !== $('calibrationButtons')) {
-
-          if (btn.classList && btn.classList.contains('cal-btn')) {
-
-            calFeedback.push(btn.getAttribute('data-issue'));
-
-            var hist = loadJson(LS_CAL_HISTORY, []);
-
-            hist.unshift({ device: confirmedDevice.exact_model_name, issue: btn.textContent, time: new Date().toLocaleTimeString() });
-
-            saveJson(LS_CAL_HISTORY, hist.slice(0, 8));
-
-            runOptimization(); toast('Applied calibration feedback'); return;
-
-          }
-
-          btn = btn.parentNode;
-
+        if (currentIsAndroid && currentDpi) {
+          androidDpiBox.style.display = 'block';
+          androidDpiBox.innerHTML = '<strong>Android DPI Recommendation:</strong> ' + currentDpi + ' &mdash; Change manually in <em>Settings &gt; Developer options &gt; Smallest width</em>. (Avoid going above 700.)';
+        } else {
+          androidDpiBox.style.display = 'none';
         }
 
+        resultsBox.classList.add('visible');
+        copyBtn.classList.remove('copied');
+        copyBtn.textContent = 'COPY SETTINGS';
+
+        setTimeout(function () {
+          var bars = sensGrid.querySelectorAll('.bar-fill');
+          for (var i = 0; i < bars.length; i++) bars[i].style.width = bars[i].getAttribute('data-w');
+        }, 40);
+
+        try { resultsBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+      }
+
+      generateBtn.addEventListener('click', function () {
+        jitter = 0;
+        generateForDevice();
       });
 
-      $('resetCalBtn').addEventListener('click', function () { calFeedback = []; runOptimization(); toast('Calibration reset to baseline'); });
+      retuneBtn.addEventListener('click', function () {
+        jitter += 1;
+        generateForDevice();
+        showToast('RE-TUNED SENSITIVITY!');
+      });
 
-      function renderCalHistory() {
+      calRow.addEventListener('click', function (e) {
+        if (!currentVals) return;
+        var fix = e.target.getAttribute('data-fix');
+        if (!fix) return;
+        if (fix === 'above') { currentVals[0].val = clamp200(currentVals[0].val - 6); currentVals[1].val = clamp200(currentVals[1].val - 7); }
+        else if (fix === 'below') { currentVals[0].val = clamp200(currentVals[0].val + 6); currentVals[1].val = clamp200(currentVals[1].val + 7); }
+        else if (fix === 'slow') { currentVals[0].val = clamp200(currentVals[0].val + 8); currentVals[5].val = clamp200(currentVals[5].val + 10); }
+        else if (fix === 'shake') { currentVals[0].val = clamp200(currentVals[0].val - 5); currentVals[1].val = clamp200(currentVals[1].val - 6); currentVals[2].val = clamp200(currentVals[2].val - 5); }
+        renderResults(document.getElementById('resSourceTag').textContent, 'Calibrated');
+        showToast('AIM CALIBRATED!');
+      });
 
-        var hist = loadJson(LS_CAL_HISTORY, []);
-
-        $('calibrationHistory').innerHTML = hist.length
-
-          ? '<strong>Recent Calibration Log:</strong> ' + hist.map(function (h) { return h.device + ': ' + h.issue + ' (' + h.time + ')'; }).join(' | ')
-
-          : 'No calibration adjustments applied yet.';
-
+      function clearCreatorActive() {
+        var cards = creatorsGrid.querySelectorAll('.creator-card');
+        for (var i = 0; i < cards.length; i++) cards[i].classList.remove('active');
       }
+
+      function renderCreators() {
+        creatorsGrid.innerHTML = CREATORS.map(function (c) {
+          return '<button type="button" class="creator-card" data-creator="' + c.id + '">' +
+            '<div class="creator-name">' + c.name + '</div>' +
+            '<div class="creator-role">' + c.role + '</div>' +
+            '<div class="creator-mini">' + c.desc + '</div>' +
+          '</button>';
+        }).join('');
+      }
+
+      creatorsGrid.addEventListener('click', function (e) {
+        var card = e.target;
+        while (card && card !== creatorsGrid) {
+          if (card.classList && card.classList.contains('creator-card')) {
+            var id = card.getAttribute('data-creator');
+            var creator = null;
+            for (var i = 0; i < CREATORS.length; i++) if (CREATORS[i].id === id) creator = CREATORS[i];
+            if (!creator) return;
+            clearCreatorActive();
+            card.classList.add('active');
+            currentVals = creator.vals.map(function (v) { return { key: v.key, val: v.val }; });
+            currentLabel = creator.name + ' Style Preset';
+            currentFireBtn = creator.fireBtn;
+            currentIsAndroid = (selectedBrand !== 'Apple');
+            currentDpi = creator.dpi;
+            renderResults('PRO CREATOR PRESET (0–200)', creator.role);
+            showToast(creator.name + ' PRESET LOADED!');
+            return;
+          }
+          card = card.parentNode;
+        }
+      });
+
+      function renderTips(os) {
+        var btns = osSwitch.querySelectorAll('.os-btn');
+        for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('active', btns[i].getAttribute('data-os') === os);
+        var list = TIPS[os] || TIPS.ios;
+        tipsGrid.innerHTML = list.map(function (t) {
+          return '<div class="tip-card">' +
+            '<div class="tip-top"><span class="tip-name">' + t.name + '</span><span class="toggle-badge ' + t.cls + '">' + t.badge + '</span></div>' +
+            '<div class="tip-path">' + t.path + '</div>' +
+            '<div class="tip-desc">' + t.desc + '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      osSwitch.addEventListener('click', function (e) {
+        var b = e.target;
+        while (b && b !== osSwitch) {
+          if (b.classList && b.classList.contains('os-btn')) { renderTips(b.getAttribute('data-os')); return; }
+          b = b.parentNode;
+        }
+      });
 
       function fallbackCopy(text) {
-
         var ta = document.createElement('textarea');
-
         ta.value = text; ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.fontSize = '16px';
-
         document.body.appendChild(ta);
-
         var isiOS = /ipad|iphone|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-
         if (isiOS) {
-
           var range = document.createRange(); range.selectNodeContents(ta);
-
           var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
-
           ta.setSelectionRange(0, 999999);
-
         } else { ta.focus(); ta.select(); }
-
         var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
-
         document.body.removeChild(ta);
-
         return ok;
-
       }
 
-      function copyWithFeedback(text, msg) {
+      copyBtn.addEventListener('click', function () {
+        if (!currentVals) return;
+        var lines = [
+          'FREE FIRE SENSITIVITY (0-200)',
+          'Profile: ' + currentLabel,
+          '----------------------------'
+        ];
+        for (var i = 0; i < currentVals.length; i++) lines.push(currentVals[i].key + ': ' + currentVals[i].val);
+        lines.push('----------------------------');
+        lines.push('Fire Button Size: ' + currentFireBtn);
+        if (currentIsAndroid && currentDpi) lines.push('Android DPI: ' + currentDpi);
+        var text = lines.join('\n');
+
+        function done() {
+          copyBtn.classList.add('copied');
+          copyBtn.textContent = 'COPIED!';
+          showToast('SETTINGS COPIED!');
+          setTimeout(function () { copyBtn.classList.remove('copied'); copyBtn.textContent = 'COPY SETTINGS'; }, 2000);
+        }
 
         if (navigator.clipboard && window.isSecureContext) {
-
-          navigator.clipboard.writeText(text).then(function () { toast(msg); }).catch(function () { toast(fallbackCopy(text) ? msg : 'Copy failed'); });
-
-        } else { toast(fallbackCopy(text) ? msg : 'Copy failed'); }
-
-      }
-
-      $('copySensBtn').addEventListener('click', function () {
-
-        if (!lastResult) return;
-
-        var s = lastResult.sensitivity.settings;
-
-        var text = confirmedDevice.exact_model_name + ' (' + lastResult.sensitivity.game_version + ')\nGeneral: ' + s.general + '\nRed Dot: ' + s.red_dot + '\n2X Scope: ' + s.scope_2x + '\n4X Scope: ' + s.scope_4x + '\nSniper Scope: ' + s.sniper_scope + '\nFree Look: ' + s.free_look;
-
-        copyWithFeedback(text, 'Sensitivity copied!');
-
-      });
-
-      function runBrowserScan() {
-
-        var glRenderer = 'Unavailable';
-
-        try {
-
-          var glCanvas = document.createElement('canvas');
-
-          var gl = glCanvas.getContext('webgl') || glCanvas.getContext('experimental-webgl');
-
-          if (gl) glRenderer = gl.getParameter(gl.RENDERER) || 'WebGL Supported';
-
-        } catch (e) {}
-
-        var ua = navigator.userAgent || '';
-
-        var osGuess = /iPhone|iPad|iPod/i.test(ua) ? 'iOS (Browser Reported)' : (/Android/i.test(ua) ? 'Android (Browser Reported)' : 'Desktop / Other');
-
-        var items = [
-
-          ['Browser Reported OS', osGuess],
-
-          ['Viewport Dimensions', window.innerWidth + ' x ' + window.innerHeight + ' CSS px'],
-
-          ['Screen Resolution (Logical)', window.screen.width + ' x ' + window.screen.height],
-
-          ['Device Pixel Ratio', (window.devicePixelRatio || 1) + 'x'],
-
-          ['Orientation', (screen.orientation && screen.orientation.type) || (window.innerWidth > window.innerHeight ? 'landscape' : 'portrait')],
-
-          ['Navigator Device Memory', navigator.deviceMemory ? ('~' + navigator.deviceMemory + ' GB (Browser Cap)') : 'Restricted / Not exposed by browser'],
-
-          ['Max Touch Points', String(navigator.maxTouchPoints || 0)],
-
-          ['WebGL Renderer', glRenderer],
-
-          ['Estimated Frame Pacing', 'Measuring...']
-
-        ];
-
-        $('telemetryGrid').innerHTML = items.map(function (kv, i) { return '<div class="spec-item"><div class="spec-k">' + kv[0] + '</div><div class="spec-v" id="tel-' + i + '">' + kv[1] + '</div></div>'; }).join('');
-
-        var frames = 0, start = performance.now();
-
-        function measure(now) {
-
-          frames++;
-
-          if (now - start < 500) requestAnimationFrame(measure);
-
-          else {
-
-            var fps = Math.round((frames * 1000) / (now - start));
-
-            var el = $('tel-8');
-
-            if (el) el.textContent = '~' + fps + ' Hz (Browser rAF Pacing)';
-
-          }
-
-        }
-
-        requestAnimationFrame(measure);
-
-      }
-
-      $('rescanBtn').addEventListener('click', runBrowserScan);
-
-      $('runDiagBtn').addEventListener('click', function () {
-
-        var bat = Number($('diagBattery').value), stor = Number($('diagStorage').value), therm = $('diagThermal').value, notes = [];
-
-        if (bat && bat < 80) notes.push('Battery health under 80% can trigger OS peak-performance throttling.');
-
-        if (stor && stor < 10) notes.push('Low free storage (<10GB) can cause frame stutters during Free Fire map loading.');
-
-        if (therm === 'hot') notes.push('Thermal throttling detected: lower graphics to Smooth/Standard and remove thick cases.');
-
-        if (!notes.length) notes.push('Diagnostic inputs look healthy for stable ranked performance.');
-
-        var box = $('diagReportBox'); box.innerHTML = notes.map(function (n) { return '<div>&bull; ' + n + '</div>'; }).join(''); box.classList.remove('hidden');
-
-      });
-
-      $('addCompareBtn').addEventListener('click', function () {
-
-        var id = $('variantSelect').value; if (!id) return;
-
-        if (compareIds.indexOf(id) === -1) compareIds = compareIds.concat([id]).slice(-3);
-
-        renderCompare(); toast('Added to Model Comparison (Tab 3)');
-
-      });
-
-      $('clearCompareBtn').addEventListener('click', function () { compareIds = []; renderCompare(); });
-
-      function renderCompare() {
-
-        var list = compareIds.map(function (id) { for (var i = 0; i < allDevices.length; i++) if (allDevices[i].id === id) return allDevices[i]; return null; }).filter(Boolean);
-
-        if (!list.length) { $('compareContainer').innerHTML = 'Select up to 3 devices from Tab 1 and click "Add to Comparison".'; return; }
-
-        var rows = [
-
-          ['Model', function (d) { return d.exact_model_name; }],
-
-          ['OS Family', function (d) { return d.os_family; }],
-
-          ['Processor', function (d) { return d.processor; }],
-
-          ['Display Size', function (d) { return d.display_size_inches ? (d.display_size_inches + '"') : 'Unknown'; }],
-
-          ['Refresh Rate', function (d) { return d.refresh_rate_hz ? (d.refresh_rate_hz + ' Hz') : 'Unknown'; }],
-
-          ['Verification', function (d) { return d.verification_status; }]
-
-        ];
-
-        $('compareContainer').innerHTML = '<div class="table-wrap"><table><thead><tr><th>Spec</th>' + list.map(function (d) { return '<th>' + d.exact_model_name + '</th>'; }).join('') + '</tr></thead><tbody>' +
-
-          rows.map(function (r) { return '<tr><td><strong>' + r[0] + '</strong></td>' + list.map(function (d) { return '<td>' + r[1](d) + '</td>'; }).join('') + '</tr>'; }).join('') +
-
-          '</tbody></table></div>';
-
-      }
-
-      function renderCoverage() {
-
-        var db = getDb(), approved = db.devices.filter(function (d) { return d.approval_status === 'approved'; });
-
-        var pendingCount = db.devices.filter(function (d) { return d.approval_status === 'pending'; }).length;
-
-        $('coverageSummary').textContent = 'Manufacturers: ' + db.manufacturers.length + ' | Approved Models: ' + approved.length + ' | Pending Approval: ' + pendingCount + ' | Coverage reflects only records currently in your catalog; expand anytime via Tab 4 CSV/JSON Import.';
-
-        $('coverageTableWrap').innerHTML = '<table><thead><tr><th>Manufacturer</th><th>OS</th><th>Models in DB</th><th>Verified</th><th>Target Catalog</th><th>Coverage</th></tr></thead><tbody>' +
-
-          db.manufacturers.map(function (m) {
-
-            var models = approved.filter(function (d) { return d.manufacturer_id === m.id; });
-
-            var ver = models.filter(function (d) { return d.verification_status === 'Officially verified' || d.verification_status === 'Independently verified'; }).length;
-
-            var pct = m.catalog_target_count > 0 ? Math.min(100, Math.round((models.length / m.catalog_target_count) * 100)) : 0;
-
-            return '<tr><td>' + m.name + '</td><td>' + m.ecosystem + '</td><td>' + models.length + '</td><td>' + ver + '</td><td>' + m.catalog_target_count + '</td><td>' + pct + '%</td></tr>';
-
-          }).join('') + '</tbody></table>';
-
-      }
-
-      $('refreshCoverageBtn').addEventListener('click', renderCoverage);
-
-      $('openBrowserBtn').addEventListener('click', function () {
-
-        var proto = window.location.protocol || '';
-
-        var isHosted = (proto === 'http:' || proto === 'https:');
-
-        if (isHosted) {
-
-          try { window.open(window.location.href, '_blank', 'noopener,noreferrer'); } catch (e) {}
-
-          $('browserEnvNote').innerHTML = '<strong>Hosted Online:</strong> Opened a new tab, or tap below to open or copy the URL.';
-
-          $('browserNewTabLink').href = window.location.href;
-
-          $('browserHostedBox').classList.remove('hidden');
-
+          navigator.clipboard.writeText(text).then(done).catch(function () {
+            if (fallbackCopy(text)) done(); else showToast('COPY FAILED');
+          });
         } else {
-
-          $('browserEnvNote').innerHTML = '<strong>Local HTML Mode:</strong> You are running this page locally without a web server. See the browser instructions below.';
-
-          $('browserHostedBox').classList.add('hidden');
-
+          if (fallbackCopy(text)) done(); else showToast('COPY FAILED');
         }
-
-        $('browserModal').classList.remove('hidden');
-
       });
 
-      $('closeBrowserModalBtn').addEventListener('click', function () { $('browserModal').classList.add('hidden'); });
-
-      $('copyPageUrlBtn').addEventListener('click', function () { copyWithFeedback(window.location.href, 'Website URL copied!'); });
-
-      $('openReportModalBtn').addEventListener('click', function () { $('reportModal').classList.remove('hidden'); });
-
-      $('closeReportModalBtn').addEventListener('click', function () { $('reportModal').classList.add('hidden'); });
-
-      $('submitReportBtn').addEventListener('click', function () {
-
-        var mfr = $('repMfr').value.trim(), model = $('repModel').value.trim();
-
-        if (!mfr || !model) { toast('Manufacturer and model name are required'); return; }
-
-        var db = getDb();
-
-        db.unknownReports.unshift({ id: 'rep-' + Date.now(), manufacturer_name: mfr, model_name: model, model_number: $('repNum').value.trim() || 'Unknown', regional_variant: $('repVariant').value.trim() || 'Unknown', status: 'pending', created_at: new Date().toISOString() });
-
-        saveJson(LS_LOCAL_DB, db); $('reportModal').classList.add('hidden'); toast('Saved report to local verification queue');
-
-      });
-
-      function renderAdminQueues() {
-
-        var db = getDb(), pending = db.devices.filter(function (d) { return d.approval_status === 'pending'; });
-
-        $('adminQueues').innerHTML =
-
-          '<p class="muted-note">Pending Devices: ' + pending.length + ' | Unknown User Reports: ' + db.unknownReports.length + '</p>' +
-
-          pending.map(function (d) { return '<div class="search-item"><span>' + d.exact_model_name + ' (' + d.regional_variant + ')</span><button type="button" class="btn-outline" data-approve="' + d.id + '">Approve</button></div>'; }).join('') +
-
-          db.unknownReports.slice(0, 10).map(function (r) { return '<div class="search-item"><span>Report: ' + r.manufacturer_name + ' ' + r.model_name + ' (' + r.model_number + ')</span><span>' + r.status + '</span></div>'; }).join('');
-
-      }
-
-      $('adminQueues').addEventListener('click', function (e) {
-
-        var btn = e.target;
-
-        while (btn && btn !== $('adminQueues')) {
-
-          if (btn.getAttribute && btn.getAttribute('data-approve')) {
-
-            var id = btn.getAttribute('data-approve'), db = getDb();
-
-            for (var i = 0; i < db.devices.length; i++) if (db.devices[i].id === id) db.devices[i].approval_status = 'approved';
-
-            saveJson(LS_LOCAL_DB, db); toast('Device approved'); boot(); return;
-
-          }
-
-          btn = btn.parentNode;
-
-        }
-
-      });
-
-      $('runImportBtn').addEventListener('click', function () {
-
-        var format = $('importFormat').value, raw = $('importPayload').value, autoApprove = $('importAutoApprove').checked, parsed = raw;
-
-        if (format === 'json') { try { parsed = JSON.parse(raw); } catch (e) { toast('Invalid JSON format'); return; } }
-
-        var db = getDb(), job = importRecords(db, format, parsed, autoApprove);
-
-        saveJson(LS_LOCAL_DB, db);
-
-        var box = $('importResultBox'); box.textContent = JSON.stringify(job, null, 2); box.classList.remove('hidden');
-
-        boot(); toast('Import completed');
-
-      });
-
-      $('exportDbBtn').addEventListener('click', function () {
-
-        var blob = new Blob([JSON.stringify(getDb(), null, 2)], { type: 'application/json' });
-
-        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ff-optimizer-database.json'; a.click();
-
-      });
-
-      $('resetDbBtn').addEventListener('click', function () { MEMORY_DB = cloneSeedDb(); saveJson(LS_LOCAL_DB, MEMORY_DB); boot(); toast('Database reset to built-in seed'); });
-
-      boot();
-
+      renderCreators();
+      selectBrand('Apple');
     })();
-
   </script>
-
 </body>
-
 </html>
