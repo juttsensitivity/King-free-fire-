@@ -10,7 +10,7 @@ html
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
 
-  <title>KING FREE FIRE | 3D Esports Sensitivity &amp; Red-Number Hub (@ff_edit155)</title>
+  <title>KING FREE FIRE | 3D Space Pro Sensitivity &amp; Headshot Hub (@ff_edit155)</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
 
@@ -22,17 +22,15 @@ html
 
     :root {
 
-      --bg-black: #040308;
+      --bg-black: #030207;
 
-      --bg-panel: rgba(14, 9, 27, 0.88);
+      --bg-panel: rgba(12, 8, 24, 0.84);
 
-      --bg-card: rgba(21, 13, 39, 0.94);
+      --bg-card: rgba(19, 12, 36, 0.92);
 
       --purple: #a855f7;
 
       --purple-bright: #c084fc;
-
-      --purple-dark: #4c1d95;
 
       --pink: #ec4899;
 
@@ -74,7 +72,7 @@ html
 
     button, select, input { touch-action: manipulation; font-family: inherit; }
 
-    /* 3D Canvas + Carbon Micro-Texture + Watermark */
+    /* 3D Space, Black Hole & Spiral Galaxy Canvas + Carbon Texture */
 
     #bg3dCanvas {
 
@@ -92,13 +90,9 @@ html
 
       background-image:
 
-        radial-gradient(circle at 50% 8%, rgba(168, 85, 247, 0.2) 0%, transparent 50%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.012) 0px, rgba(255, 255, 255, 0.012) 1px, transparent 1px, transparent 6px),
 
-        radial-gradient(circle at 85% 80%, rgba(236, 72, 153, 0.14) 0%, transparent 45%),
-
-        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.014) 0px, rgba(255, 255, 255, 0.014) 1px, transparent 1px, transparent 5px),
-
-        repeating-linear-gradient(-45deg, rgba(168, 85, 247, 0.018) 0px, rgba(168, 85, 247, 0.018) 1px, transparent 1px, transparent 5px);
+        repeating-linear-gradient(-45deg, rgba(168, 85, 247, 0.015) 0px, rgba(168, 85, 247, 0.015) 1px, transparent 1px, transparent 6px);
 
     }
 
@@ -124,7 +118,7 @@ html
 
       font-size: clamp(4.8rem, 19vw, 18rem); letter-spacing: 0.04em;
 
-      color: rgba(168, 85, 247, 0.05); -webkit-text-stroke: 2px rgba(192, 132, 252, 0.14);
+      color: rgba(168, 85, 247, 0.045); -webkit-text-stroke: 2px rgba(192, 132, 252, 0.12);
 
       transform: rotate(-6deg) translateY(8px);
 
@@ -134,7 +128,7 @@ html
 
       font-size: clamp(3.8rem, 15vw, 14rem); letter-spacing: 0.15em;
 
-      color: transparent; -webkit-text-stroke: 2px rgba(236, 72, 153, 0.06);
+      color: transparent; -webkit-text-stroke: 2px rgba(236, 72, 153, 0.05);
 
       transform: rotate(-6deg);
 
@@ -142,7 +136,7 @@ html
 
     .container { position: relative; z-index: 10; max-width: 980px; margin: 0 auto; padding: 14px 15px 56px; }
 
-    /* Top Bar */
+    /* Top Utility */
 
     .top-utility {
 
@@ -152,15 +146,13 @@ html
 
     }
 
-    .lang-bar { display: flex; flex-wrap: wrap; gap: 5px; }
-
-    .right-toggles { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lang-bar, .right-toggles { display: flex; flex-wrap: wrap; gap: 5px; }
 
     .lang-btn, .sound-btn {
 
       padding: 6px 11px; border-radius: 6px; border: 1px solid rgba(192, 132, 252, 0.28);
 
-      background: rgba(18, 12, 32, 0.92); color: var(--muted); font-family: 'Orbitron', sans-serif;
+      background: rgba(16, 10, 28, 0.9); color: var(--muted); font-family: 'Orbitron', sans-serif;
 
       font-size: 0.72rem; font-weight: 700; cursor: pointer; -webkit-appearance: none; appearance: none;
 
@@ -170,47 +162,21 @@ html
 
     .sound-btn.on { border-color: var(--purple-bright); color: var(--purple-bright); background: rgba(168, 85, 247, 0.14); }
 
-    /* Music Hub */
+    /* Continuous Full-Length Music Player */
 
     .music-hub {
 
-      background: rgba(14, 9, 27, 0.9); border: 1px solid var(--border-strong);
+      background: rgba(12, 8, 24, 0.88); border: 1px solid var(--border-strong);
 
       border-radius: 14px; padding: 12px 14px; margin-bottom: 18px;
 
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 26px rgba(168, 85, 247, 0.16);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 24px rgba(168, 85, 247, 0.16);
 
       backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 
-    }
-
-    .music-tabs { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-
-    .music-tab-group { display: flex; gap: 6px; flex-wrap: wrap; }
-
-    .music-tab {
-
-      padding: 7px 12px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.14);
-
-      background: rgba(255, 255, 255, 0.04); color: var(--muted); font-family: 'Orbitron', sans-serif;
-
-      font-size: 0.72rem; font-weight: 700; cursor: pointer;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
 
     }
-
-    .music-tab.active {
-
-      background: linear-gradient(135deg, rgba(168, 85, 247, 0.35), rgba(236, 72, 153, 0.25));
-
-      border-color: var(--purple-bright); color: #fff;
-
-    }
-
-    .spotify-wrap iframe { border-radius: 12px; display: block; width: 100%; border: none; }
-
-    .chill-bar { display: none; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 6px; }
-
-    .chill-bar.active { display: flex; }
 
     .music-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
@@ -228,9 +194,9 @@ html
 
     .track-select {
 
-      height: 36px; padding: 0 10px; border-radius: 8px; background: #0c0816; color: #fff;
+      height: 36px; padding: 0 10px; border-radius: 8px; background: #090514; color: #fff;
 
-      border: 1px solid rgba(192, 132, 252, 0.3); font-size: 15px; font-weight: 600;
+      border: 1px solid rgba(192, 132, 252, 0.32); font-size: 15px; font-weight: 600;
 
     }
 
@@ -240,17 +206,15 @@ html
 
     .custom-mp3-label {
 
-      padding: 6px 10px; border-radius: 7px; border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 6px 11px; border-radius: 7px; border: 1px solid rgba(192, 132, 252, 0.35);
 
-      background: rgba(255, 255, 255, 0.06); color: #e9d5ff; font-family: 'Orbitron', sans-serif;
+      background: rgba(168, 85, 247, 0.14); color: #f3e8ff; font-family: 'Orbitron', sans-serif;
 
       font-size: 0.68rem; font-weight: 700; cursor: pointer;
 
     }
 
-    .auto-vibe-pill { font-size: 0.74rem; color: #f0abfc; font-weight: 700; }
-
-    /* Aggressive Esports Header */
+    /* Header */
 
     header { text-align: center; margin-bottom: 22px; }
 
@@ -300,8 +264,6 @@ html
 
     .subtitle { color: var(--muted); font-size: clamp(0.94rem, 2.5vw, 1.08rem); font-weight: 600; max-width: 660px; margin: 0 auto 14px; }
 
-    /* Owner TikTok Card */
-
     .owner-wrap { display: flex; justify-content: center; margin-bottom: 14px; }
 
     .owner-card {
@@ -310,7 +272,7 @@ html
 
       border-radius: 14px; border: 1.5px solid var(--purple-bright);
 
-      background: linear-gradient(135deg, rgba(147, 51, 234, 0.28), rgba(14, 10, 26, 0.96));
+      background: linear-gradient(135deg, rgba(147, 51, 234, 0.28), rgba(14, 10, 26, 0.95));
 
       color: #fff; text-decoration: none; text-align: left;
 
@@ -354,7 +316,7 @@ html
 
     .pill.purple { background: rgba(255, 46, 99, 0.16); border-color: rgba(255, 46, 99, 0.48); color: #ff85a6; }
 
-    /* Aggressive Chamfered Cyber Panels */
+    /* Glass Panels */
 
     .hud-panel {
 
@@ -404,43 +366,51 @@ html
 
     .hint-text { font-size: 0.84rem; color: #f0abfc; font-weight: 700; }
 
-    /* Fun Grid: Daily Spin + 15s Headshot Arena */
+    /* Interactive Fun Grid: 3-Swipe Calibrator + 15s Arena */
 
     .fun-grid { display: grid; grid-template-columns: 1fr; grid-gap: 14px; gap: 14px; margin-bottom: 20px; }
 
-    @media (min-width: 700px) { .fun-grid { grid-template-columns: 1fr 1.25fr; } }
+    @media (min-width: 720px) { .fun-grid { grid-template-columns: 1fr 1fr; } }
 
-    .spin-card, .arena-card {
+    .calib-card, .arena-card {
 
-      background: linear-gradient(145deg, rgba(46, 16, 86, 0.45), rgba(12, 8, 22, 0.95));
+      background: linear-gradient(145deg, rgba(46, 16, 86, 0.44), rgba(10, 6, 20, 0.92));
 
       border: 1px solid var(--border-strong); border-radius: 14px; padding: 18px;
 
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 
     }
 
-    .spin-card { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .swipe-pad {
 
-    .spin-result {
+      position: relative; height: 165px; border-radius: 12px;
 
-      background: rgba(8, 5, 16, 0.85); border: 1px solid rgba(192, 132, 252, 0.3);
+      background: radial-gradient(circle at 50% 80%, rgba(168, 85, 247, 0.25), rgba(7, 4, 15, 0.94));
 
-      border-radius: 10px; padding: 12px; min-height: 76px;
+      border: 1.5px dashed rgba(192, 132, 252, 0.5);
+
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+
+      text-align: center; padding: 12px; cursor: ns-resize; user-select: none; -webkit-user-select: none;
+
+      touch-action: none; margin: 10px 0;
 
     }
 
-    .spin-title { font-family: 'Orbitron', sans-serif; font-size: 0.94rem; color: #f0abfc; margin-bottom: 3px; }
+    .swipe-arrow { font-size: 1.8rem; color: #f0abfc; animation: arrowFloat 1.4s infinite ease-in-out; pointer-events: none; }
 
-    .spin-sub { font-size: 0.88rem; color: #d8b4fe; }
+    .swipe-status { font-family: 'Orbitron', sans-serif; font-size: 0.84rem; font-weight: 800; color: #fff; margin-top: 6px; pointer-events: none; }
 
-    .arena-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; font-family: 'Orbitron', sans-serif; font-size: 0.74rem; }
+    .swipe-sub { font-size: 0.84rem; color: #d8b4fe; pointer-events: none; }
 
-    .arena-stat { padding: 4px 10px; border-radius: 7px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(192, 132, 252, 0.25); }
+    .arena-stats { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; font-family: 'Orbitron', sans-serif; font-size: 0.72rem; }
+
+    .arena-stat { padding: 4px 9px; border-radius: 7px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(192, 132, 252, 0.25); }
 
     .arena-stage {
 
-      position: relative; height: 185px; border-radius: 12px; overflow: hidden;
+      position: relative; height: 175px; border-radius: 12px; overflow: hidden;
 
       background: radial-gradient(circle at 50% 45%, rgba(168, 85, 247, 0.18), #07050d 78%);
 
@@ -456,21 +426,9 @@ html
 
     }
 
-    .target-head {
+    .target-head { width: 24px; height: 24px; border-radius: 50%; background: #ff2e63; border: 2px solid #fff; box-shadow: 0 0 16px rgba(255, 46, 99, 0.95); }
 
-      width: 24px; height: 24px; border-radius: 50%; background: #ff2e63;
-
-      border: 2px solid #fff; box-shadow: 0 0 16px rgba(255, 46, 99, 0.95);
-
-    }
-
-    .target-body {
-
-      width: 30px; height: 34px; margin-top: 3px; border-radius: 8px 8px 4px 4px;
-
-      background: rgba(192, 132, 252, 0.45); border: 1.5px solid #e9d5ff;
-
-    }
+    .target-body { width: 30px; height: 34px; margin-top: 3px; border-radius: 8px 8px 4px 4px; background: rgba(192, 132, 252, 0.45); border: 1.5px solid #e9d5ff; }
 
     .hit-pop { position: absolute; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 1.05rem; pointer-events: none; animation: floatPop 0.65s ease-out forwards; }
 
@@ -622,7 +580,7 @@ html
 
     .btn-generate:active { transform: scale(0.98); }
 
-    /* Results & Sensitivity Bars */
+    /* Results */
 
     .results-box { display: none; animation: fadeSlideUp 0.35s ease-out; }
 
@@ -670,24 +628,6 @@ html
 
     .bar-fill { height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, #7e22ce, #c084fc, #ff2e63); transition: width 0.65s ease-out; }
 
-    /* 3-Step Instant Red-Number Secret Box */
-
-    .secret-box {
-
-      background: linear-gradient(135deg, rgba(88, 28, 135, 0.25), rgba(255, 46, 99, 0.12));
-
-      border: 1px solid rgba(255, 46, 99, 0.4); border-radius: 12px; padding: 14px; margin-bottom: 16px;
-
-    }
-
-    .secret-steps { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 8px; }
-
-    @media (min-width: 600px) { .secret-steps { grid-template-columns: repeat(3, 1fr); } }
-
-    .secret-step { background: rgba(8, 5, 16, 0.72); border-radius: 9px; padding: 10px 11px; font-size: 0.88rem; color: #e9d5ff; }
-
-    .secret-step strong { display: block; color: #ff85a6; font-family: 'Orbitron', sans-serif; font-size: 0.76rem; margin-bottom: 3px; }
-
     .fire-sim-box {
 
       display: grid; grid-template-columns: 1fr; grid-gap: 14px; gap: 14px;
@@ -710,13 +650,7 @@ html
 
     }
 
-    .hud-crosshair {
-
-      position: absolute; top: 32%; left: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px;
-
-      border: 1.5px solid rgba(255, 255, 255, 0.55); border-radius: 50%;
-
-    }
+    .hud-crosshair { position: absolute; top: 32%; left: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border: 1.5px solid rgba(255, 255, 255, 0.55); border-radius: 50%; }
 
     .hud-fire-btn {
 
@@ -740,9 +674,7 @@ html
 
     .btn-copy {
 
-      grid-column: span 2;
-
-      padding: 13px 14px; border: 1px solid var(--purple-bright); border-radius: 10px;
+      grid-column: span 2; padding: 13px 14px; border: 1px solid var(--purple-bright); border-radius: 10px;
 
       background: linear-gradient(135deg, #9333ea, #ff2e63); color: #fff;
 
@@ -800,15 +732,75 @@ html
 
     .drag-tip-box strong { color: var(--cyan); }
 
-    .saved-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); grid-gap: 10px; gap: 10px; }
+    /* Visual Pro Custom HUD Blueprint */
 
-    .saved-item {
+    .hud-blueprint-wrap {
 
-      background: var(--bg-card); border: 1px solid rgba(192, 132, 252, 0.16); border-radius: 10px;
-
-      padding: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      display: grid; grid-template-columns: 1fr; gap: 16px; align-items: center;
 
     }
+
+    @media (min-width: 680px) { .hud-blueprint-wrap { grid-template-columns: 1.2fr 1fr; } }
+
+    .phone-hud-frame {
+
+      position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px;
+
+      background: radial-gradient(circle at 50% 45%, rgba(168, 85, 247, 0.16), #07040e 80%);
+
+      border: 2px solid rgba(192, 132, 252, 0.4); overflow: hidden;
+
+    }
+
+    .hud-node {
+
+      position: absolute; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+
+      font-family: 'Orbitron', sans-serif; font-size: 0.62rem; font-weight: 800; color: #fff;
+
+      border: 1.5px solid rgba(255, 255, 255, 0.75); background: rgba(168, 85, 247, 0.35);
+
+      transition: all 0.25s ease;
+
+    }
+
+    .hud-runway {
+
+      position: absolute; right: 10%; bottom: 28%; width: 44px; height: 48%;
+
+      border: 1.5px dashed #ff2e63; border-radius: 10px; background: rgba(255, 46, 99, 0.08);
+
+      display: flex; align-items: flex-start; justify-content: center; padding-top: 4px;
+
+      font-size: 0.6rem; font-weight: 800; color: #ff85a6;
+
+    }
+
+    /* Distance Drag Guide */
+
+    .drag-guide-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+
+    @media (min-width: 640px) { .drag-guide-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .drag-card {
+
+      background: var(--bg-card); border: 1px solid rgba(192, 132, 252, 0.2);
+
+      border-radius: 12px; padding: 14px; text-align: center;
+
+    }
+
+    .drag-svg { width: 74px; height: 74px; margin: 0 auto 8px; display: block; }
+
+    .drag-card-title { font-family: 'Orbitron', sans-serif; font-size: 0.86rem; font-weight: 800; color: #f0abfc; margin-bottom: 4px; }
+
+    .drag-card-sub { font-size: 0.86rem; color: #ddd6fe; }
+
+    /* Saved, Creators & Tips */
+
+    .saved-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); grid-gap: 10px; gap: 10px; }
+
+    .saved-item { background: var(--bg-card); border: 1px solid rgba(192, 132, 252, 0.16); border-radius: 10px; padding: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
     .saved-info { cursor: pointer; flex: 1; }
 
@@ -816,13 +808,7 @@ html
 
     .saved-meta { font-size: 0.82rem; color: var(--muted); }
 
-    .del-btn {
-
-      padding: 5px 9px; border-radius: 6px; border: 1px solid rgba(236, 72, 153, 0.45);
-
-      background: rgba(236, 72, 153, 0.14); color: #f9a8d4; font-size: 0.76rem; font-weight: 700; cursor: pointer;
-
-    }
+    .del-btn { padding: 5px 9px; border-radius: 6px; border: 1px solid rgba(236, 72, 153, 0.45); background: rgba(236, 72, 153, 0.14); color: #f9a8d4; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
 
     .creators-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); grid-gap: 11px; gap: 11px; }
 
@@ -838,13 +824,7 @@ html
 
     .creator-card:hover { border-color: var(--purple-bright); transform: translateY(-2px); }
 
-    .creator-card.active {
-
-      border-color: var(--purple-bright); background: linear-gradient(145deg, rgba(168, 85, 247, 0.3), rgba(22, 15, 38, 0.96));
-
-      box-shadow: 0 0 18px rgba(168, 85, 247, 0.4);
-
-    }
+    .creator-card.active { border-color: var(--purple-bright); background: linear-gradient(145deg, rgba(168, 85, 247, 0.3), rgba(22, 15, 38, 0.96)); box-shadow: 0 0 18px rgba(168, 85, 247, 0.4); }
 
     .creator-card * { pointer-events: none; }
 
@@ -916,13 +896,15 @@ html
 
     @keyframes floatPop { 0% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-34px) scale(1.18); } }
 
+    @keyframes arrowFloat { 0%, 100% { transform: translateY(4px); } 50% { transform: translateY(-6px); } }
+
   </style>
 
 </head>
 
 <body>
 
-  <!-- Real-Time 3D Perspective Grid + Floating 3D Shards -->
+  <!-- 3D Black Hole, Spiral Galaxy & Deep Space Starfield -->
 
   <canvas id="bg3dCanvas" aria-hidden="true"></canvas>
 
@@ -958,7 +940,7 @@ html
 
       <div class="right-toggles">
 
-        <button type="button" id="autoVibeBtn" class="sound-btn on">AUTO-VIBE: ON</button>
+        <button type="button" id="autoVibeBtn" class="sound-btn on">AUTO-MUSIC: ON</button>
 
         <button type="button" id="soundToggleBtn" class="sound-btn on">SFX: ON</button>
 
@@ -966,67 +948,31 @@ html
 
     </div>
 
-    <!-- Music Hub: Official Billie Eilish Spotify Embed + Dark Aesthetic Chill / My MP3 -->
+    <!-- Full-Length Continuous Background Music Player (No 10-sec cutoffs) -->
 
     <div class="music-hub" id="musicHub">
 
-      <div class="music-tabs">
+      <div class="music-left">
 
-        <div class="music-tab-group" id="musicModeTabs">
+        <button type="button" id="bgmPlayBtn" class="btn-bgm">&#9654; Play Music</button>
 
-          <button type="button" class="music-tab active" data-mtab="spotify">Billie Eilish (Spotify)</button>
+        <select id="trackSelect" class="track-select" aria-label="Background Soundscape">
 
-          <button type="button" class="music-tab" data-mtab="chill">Dark Chill / My MP3</button>
+          <option value="0">Cosmic Desert Horizon (Continuous)</option>
 
-        </div>
+          <option value="1">Black Hole Ambient (Continuous)</option>
 
-        <span class="auto-vibe-pill" id="musicStatusHint">Tap Play on Spotify or tap page for Dark Chill</span>
+          <option value="2">Nebula Deep Echo (Continuous)</option>
 
-      </div>
-
-      <div id="spotifyPanel" class="spotify-wrap">
-
-        <iframe
-
-          title="Billie Eilish on Spotify"
-
-          src="https://open.spotify.com/embed/artist/6qqNVTkY8uBg9cP3Jd7DAH?utm_source=generator&theme=0"
-
-          height="152"
-
-          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-
-          loading="lazy">
-
-        </iframe>
+        </select>
 
       </div>
 
-      <div id="chillPanel" class="chill-bar">
+      <div class="music-right">
 
-        <div class="music-left">
+        <input type="range" id="bgmVolSlider" class="vol-slider" min="5" max="100" value="48" aria-label="Music Volume" />
 
-          <button type="button" id="bgmPlayBtn" class="btn-bgm">&#9654; Play Chill</button>
-
-          <select id="trackSelect" class="track-select" aria-label="Dark Aesthetic Track">
-
-            <option value="0">Midnight Velvet (86 BPM)</option>
-
-            <option value="1">Purple Ocean (92 BPM)</option>
-
-            <option value="2">Shadow Lobby (82 BPM)</option>
-
-          </select>
-
-        </div>
-
-        <div class="music-right">
-
-          <input type="range" id="bgmVolSlider" class="vol-slider" min="5" max="100" value="48" aria-label="Music Volume" />
-
-          <label class="custom-mp3-label">+ My MP3<input type="file" id="customAudioInput" accept="audio/*" style="display:none;" /></label>
-
-        </div>
+        <label class="custom-mp3-label">+ My MP3<input type="file" id="customAudioInput" accept="audio/*" style="display:none;" /></label>
 
       </div>
 
@@ -1064,7 +1010,7 @@ html
 
       <h1>KING FREE FIRE <span class="highlight" id="tHeadline">SENSITIVITY GENERATOR</span></h1>
 
-      <p class="subtitle" id="tSubtitle">3D Esports Edition: God-Tier Micro-Drag 0–200 sensitivity, 15s Red-Number Aim Trainer, Billie Eilish vibe, and White444 &amp; B2K presets.</p>
+      <p class="subtitle" id="tSubtitle">3D Galaxy Edition: 3-Swipe Thumb Auto-Calibrator, Pro HUD Blueprint, Distance Drag Guide, and 0–200 God-Tier Red sensitivity.</p>
 
       <div class="owner-wrap">
 
@@ -1112,45 +1058,47 @@ html
 
       <div class="badges-row">
 
-        <span class="pill purple">God-Tier Micro-Drag</span>
+        <span class="pill purple">3-Swipe Auto Calibrator</span>
 
-        <span class="pill">3D Esports Engine</span>
+        <span class="pill">Pro HUD Blueprint</span>
 
-        <span class="pill">15s Aim Arena</span>
+        <span class="pill">Distance Drag Guide</span>
 
       </div>
 
     </header>
 
-    <!-- FUN INTERACTIVE SECTION: DAILY SPIN + 15s HEADSHOT MINI-GAME -->
+    <!-- INTERACTIVE LAB: 3-SWIPE THUMB CALIBRATOR + 15s HEADSHOT MINI-GAME -->
 
     <div class="fun-grid">
 
-      <div class="spin-card">
+      <!-- 3-Swipe Thumb Speed Auto-Calibrator -->
 
-        <div>
+      <div class="calib-card">
 
-          <div class="section-title" style="margin-bottom:6px;"><span class="step-badge">&#127922;</span> <span id="tSpinTitle">Daily Pro Loadout Spin</span></div>
+        <div class="section-head" style="margin-bottom:4px;">
 
-          <p class="creator-mini" style="margin-bottom:10px;">Tap Spin for a random 1v1 challenge &amp; instant headshot boost!</p>
+          <div class="section-title"><span class="step-badge">&#9889;</span> <span id="tCalibTitle">3-Swipe Thumb Calibrator</span></div>
 
-          <div class="spin-result" id="spinResultBox">
-
-            <div class="spin-title">Ready to Spin</div>
-
-            <div class="spin-sub">Tap below to roll your match challenge.</div>
-
-          </div>
+          <button type="button" id="resetSwipeBtn" class="btn-secondary" style="padding:5px 10px;">Reset</button>
 
         </div>
 
-        <button type="button" id="spinBtn" class="btn-generate" style="padding:13px 16px;font-size:0.86rem;">
+        <p class="creator-mini">Swipe UP 3 times below just like shooting in Free Fire. We’ll tune sensitivity to your real thumb speed!</p>
 
-          <span>SPIN PRO CHALLENGE</span>
+        <div class="swipe-pad" id="swipePad">
 
-        </button>
+          <div class="swipe-arrow">&#8593;</div>
+
+          <div class="swipe-status" id="swipeStatus">SWIPE UP (0 / 3)</div>
+
+          <div class="swipe-sub" id="swipeSub">Touch inside this box &amp; flick upward</div>
+
+        </div>
 
       </div>
+
+      <!-- 15-Second One-Tap Headshot Mini-Game -->
 
       <div class="arena-card">
 
@@ -1392,24 +1340,6 @@ html
 
       <div class="sens-grid" id="sensGrid"></div>
 
-      <!-- 3-Step Instant Red-Number Secret -->
-
-      <div class="secret-box">
-
-        <div class="cal-title" style="margin-bottom:2px;">3-Step Micro-Drag Secret (Turn Beginners Into Red-Number Pros)</div>
-
-        <div class="secret-steps">
-
-          <div class="secret-step"><strong>1. Aim At Stomach First</strong>Keep your white crosshair at stomach/lower-chest height before pressing Fire—never start at the neck.</div>
-
-          <div class="secret-step"><strong>2. Tiny 1 cm Upward Flick</strong>With 195–200 sensitivity, swipe up only 1 cm quickly in a light J-curve—let aim-assist lock the head.</div>
-
-          <div class="secret-step"><strong>3. Small Fire Button (40–43%)</strong>Place Fire slightly lower in Custom HUD so your thumb has fast snap speed with zero screen resistance.</div>
-
-        </div>
-
-      </div>
-
       <div class="fire-sim-box">
 
         <div class="hud-screen">
@@ -1463,6 +1393,142 @@ html
       <div id="weaponTipBox" class="drag-tip-box"></div>
 
       <div id="androidDpiBox" class="dpi-box" style="display:none;"></div>
+
+    </section>
+
+    <!-- VISUAL PRO CUSTOM HUD BLUEPRINT -->
+
+    <section class="hud-panel">
+
+      <div class="section-head">
+
+        <div class="section-title"><span class="step-badge">&#128241;</span> <span id="tHudTitle">Visual Pro Custom HUD Blueprint</span></div>
+
+        <div style="display:flex;gap:6px;" id="hudFingerTabs">
+
+          <button type="button" class="music-tab active" data-hud="2f">2-Finger</button>
+
+          <button type="button" class="music-tab" data-hud="3f">3-Finger Claw</button>
+
+        </div>
+
+      </div>
+
+      <div class="hud-blueprint-wrap">
+
+        <div class="phone-hud-frame" id="phoneHudFrame">
+
+          <div class="hud-runway">DRAG ZONE</div>
+
+          <div class="hud-node" id="hudMove" style="left:9%;bottom:16%;width:52px;height:52px;">JOY</div>
+
+          <div class="hud-node" id="hudGloo" style="left:7%;bottom:54%;width:38px;height:38px;border-color:#38bdf8;">GLOO</div>
+
+          <div class="hud-node" id="hudQws" style="left:22%;top:14%;width:38px;height:38px;border-color:#f0abfc;">QWS</div>
+
+          <div class="hud-node" id="hudScope" style="right:26%;bottom:44%;width:36px;height:36px;">SCOPE</div>
+
+          <div class="hud-node" id="hudJump" style="right:22%;bottom:14%;width:38px;height:38px;">JUMP</div>
+
+          <div class="hud-node" id="hudCrouch" style="right:6%;bottom:44%;width:36px;height:36px;">CROUCH</div>
+
+          <div class="hud-node" id="hudFire" style="right:11%;bottom:10%;width:44px;height:44px;background:rgba(255,46,99,0.72);border-color:#fff;">FIRE</div>
+
+        </div>
+
+        <div>
+
+          <div class="cal-title" id="hudTitleLabel">2-Finger Pro Placement Rules</div>
+
+          <p class="creator-mini" id="hudDescText" style="margin-bottom:8px;">
+
+            Keep the Fire Button at <strong>40%–43%</strong> near the bottom-right so you have a huge empty <strong>DRAG ZONE</strong> above it. Most beginners miss headshots because they put Fire too high!
+
+          </p>
+
+          <p class="creator-mini">
+
+            &bull; Turn ON <strong>Quick Weapon Switch (QWS)</strong> for instant M1887 / Double AWM swaps.<br/>
+
+            &bull; Place <strong>Gloo Wall</strong> on the left side so your right thumb stays 100% free to drag.
+
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- DISTANCE DRAG GUIDE (CLOSE / MID / LONG) -->
+
+    <section class="hud-panel">
+
+      <div class="section-head">
+
+        <div class="section-title"><span class="step-badge">&#128207;</span> <span id="tDragGuideTitle">Distance Drag Guide (How to Aim &amp; Swipe)</span></div>
+
+        <span class="hint-text">Match your distance</span>
+
+      </div>
+
+      <div class="drag-guide-grid">
+
+        <div class="drag-card">
+
+          <svg class="drag-svg" viewBox="0 0 80 80" fill="none">
+
+            <circle cx="40" cy="40" r="34" stroke="rgba(192,132,252,0.25)" stroke-width="2"/>
+
+            <path d="M40 62 C20 56, 20 28, 42 18" stroke="#ff2e63" stroke-width="4" stroke-linecap="round"/>
+
+            <polyline points="35,14 44,18 39,27" stroke="#ff2e63" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+          </svg>
+
+          <div class="drag-card-title">Close Range (0–10m)</div>
+
+          <div class="drag-card-sub"><strong>C-Drag / Rotation Drag:</strong> For M1887 &amp; MP40. Start below enemy, curve slightly toward their moving side, then snap up fast.</div>
+
+        </div>
+
+        <div class="drag-card">
+
+          <svg class="drag-svg" viewBox="0 0 80 80" fill="none">
+
+            <circle cx="40" cy="40" r="34" stroke="rgba(192,132,252,0.25)" stroke-width="2"/>
+
+            <line x1="40" y1="62" x2="40" y2="18" stroke="#c084fc" stroke-width="4" stroke-linecap="round"/>
+
+            <polyline points="32,25 40,16 48,25" stroke="#c084fc" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+          </svg>
+
+          <div class="drag-card-title">Mid Range (10–30m)</div>
+
+          <div class="drag-card-sub"><strong>Straight-Up Drag:</strong> For UMP, SCAR &amp; AK. Keep white dot at chest height and pull straight up at steady speed.</div>
+
+        </div>
+
+        <div class="drag-card">
+
+          <svg class="drag-svg" viewBox="0 0 80 80" fill="none">
+
+            <circle cx="40" cy="40" r="34" stroke="rgba(192,132,252,0.25)" stroke-width="2"/>
+
+            <line x1="40" y1="50" x2="40" y2="28" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+
+            <polyline points="33,34 40,26 47,34" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+          </svg>
+
+          <div class="drag-card-title">Long Range (30m+)</div>
+
+          <div class="drag-card-sub"><strong>1 cm Micro-Flick:</strong> For Desert Eagle &amp; Woodpecker. Tap 1–2 shots with a tiny crisp upward flick—never over-drag.</div>
+
+        </div>
+
+      </div>
 
     </section>
 
@@ -1530,7 +1596,7 @@ html
 
     <footer>
 
-      Website Owner: <a href="https://www.tiktok.com/@ff_edit155?_r=1&_t=ZG-9CIXniXt8QT" target="_blank" rel="noopener noreferrer">Killers Gaming (@ff_edit155)</a> &bull; KING FREE FIRE 3D Esports Edition (0–200 Scale).
+      Website Owner: <a href="https://www.tiktok.com/@ff_edit155?_r=1&_t=ZG-9CIXniXt8QT" target="_blank" rel="noopener noreferrer">Killers Gaming (@ff_edit155)</a> &bull; KING FREE FIRE 3D Space Edition (0–200 Scale).
 
     </footer>
 
@@ -1544,11 +1610,11 @@ html
 
       /* ===========================================================
 
-         1. REAL-TIME 3D PERSPECTIVE GRID + FLOATING 3D SHARDS CANVAS
+         1. 3D OPEN-WORLD SPACE, BLACK HOLE & SPIRAL GALAXY ENGINE
 
          =========================================================== */
 
-      (function init3DBackground() {
+      (function initSpaceGalaxy3D() {
 
         var canvas = document.getElementById('bg3dCanvas');
 
@@ -1556,7 +1622,7 @@ html
 
         var ctx = canvas.getContext('2d');
 
-        var w = 0, h = 0, dpr = 1, gridOffset = 0;
+        var w = 0, h = 0, dpr = 1, angle = 0;
 
         function resize() {
 
@@ -1578,169 +1644,213 @@ html
 
         resize();
 
-        // 3D Floating Shards
+        // 3D Starfield
 
-        var shards = [];
+        var stars = [];
 
-        for (var i = 0; i < 34; i++) {
+        for (var i = 0; i < 150; i++) {
 
-          shards.push({
+          stars.push({
 
-            x: (Math.random() - 0.5) * 1600,
+            x: (Math.random() - 0.5) * 1800,
 
-            y: (Math.random() - 0.5) * 900,
+            y: (Math.random() - 0.5) * 1400,
 
-            z: Math.random() * 900 + 120,
+            z: Math.random() * 1000 + 50,
 
-            sz: Math.random() * 6 + 3,
+            vz: Math.random() * 1.1 + 0.35,
 
-            rot: Math.random() * Math.PI * 2,
-
-            vr: (Math.random() - 0.5) * 0.03,
-
-            vz: Math.random() * 1.6 + 0.6,
-
-            pink: i % 3 === 0
+            hue: i % 4 === 0 ? '#f0abfc' : (i % 5 === 0 ? '#38bdf8' : '#ffffff')
 
           });
 
         }
 
-        function drawFrame() {
+        // Orbiting Accretion Disk / Spiral Galaxy Particles
 
-          ctx.clearRect(0, 0, w, h);
+        var orbiters = [];
 
-          var horizonY = h * 0.44;
+        for (var j = 0; j < 110; j++) {
 
-          var cx = w * 0.5;
+          var arm = j % 3;
 
-          var fov = 340;
+          var dist = 52 + Math.pow(Math.random(), 0.85) * 210;
 
-          // Perspective 3D Grid Floor
+          orbiters.push({
 
-          ctx.lineWidth = 1;
+            dist: dist,
 
-          gridOffset = (gridOffset + 0.9) % 70;
+            theta: (arm * (Math.PI * 2 / 3)) + dist * 0.022 + (Math.random() - 0.5) * 0.65,
 
-          // Horizontal depth lines
+            speed: (0.012 / Math.sqrt(dist / 60)),
 
-          for (var z = 60; z < 980; z += 70) {
+            size: Math.random() * 2.2 + 0.8,
 
-            var dz = z - gridOffset;
+            color: j % 3 === 0 ? '#ff2e63' : (j % 2 === 0 ? '#c084fc' : '#38bdf8')
 
-            if (dz < 25) continue;
-
-            var scale = fov / dz;
-
-            var py = horizonY + 135 * scale;
-
-            if (py > h + 20) continue;
-
-            var alpha = Math.max(0.03, Math.min(0.28, (1 - dz / 980) * 0.34));
-
-            ctx.strokeStyle = 'rgba(168, 85, 247, ' + alpha + ')';
-
-            ctx.beginPath();
-
-            ctx.moveTo(0, py);
-
-            ctx.lineTo(w, py);
-
-            ctx.stroke();
-
-          }
-
-          // Vertical perspective lines
-
-          for (var gx = -9; gx <= 9; gx++) {
-
-            var xWorld = gx * 160;
-
-            var xNear = cx + (xWorld * fov) / 70;
-
-            var xFar = cx + (xWorld * fov) / 980;
-
-            ctx.strokeStyle = gx % 2 === 0 ? 'rgba(236, 72, 153, 0.16)' : 'rgba(168, 85, 247, 0.14)';
-
-            ctx.beginPath();
-
-            ctx.moveTo(xFar, horizonY + (135 * fov) / 980);
-
-            ctx.lineTo(xNear, h);
-
-            ctx.stroke();
-
-          }
-
-          // Floating 3D Diamonds
-
-          for (var j = 0; j < shards.length; j++) {
-
-            var s = shards[j];
-
-            s.z -= s.vz;
-
-            s.rot += s.vr;
-
-            if (s.z < 50) {
-
-              s.z = 950;
-
-              s.x = (Math.random() - 0.5) * 1600;
-
-              s.y = (Math.random() - 0.5) * 900;
-
-            }
-
-            var sc = fov / s.z;
-
-            var sx = cx + s.x * sc;
-
-            var sy = h * 0.42 + s.y * sc;
-
-            if (sx < -40 || sx > w + 40 || sy < -40 || sy > h + 40) continue;
-
-            var r = Math.max(1.2, s.sz * sc * 1.4);
-
-            var a = Math.max(0.08, Math.min(0.75, 1 - s.z / 950));
-
-            ctx.save();
-
-            ctx.translate(sx, sy);
-
-            ctx.rotate(s.rot);
-
-            ctx.strokeStyle = s.pink ? ('rgba(236, 72, 153, ' + a + ')') : ('rgba(192, 132, 252, ' + a + ')');
-
-            ctx.fillStyle = s.pink ? ('rgba(236, 72, 153, ' + (a * 0.25) + ')') : ('rgba(168, 85, 247, ' + (a * 0.22) + ')');
-
-            ctx.lineWidth = 1.2;
-
-            ctx.beginPath();
-
-            ctx.moveTo(0, -r);
-
-            ctx.lineTo(r * 0.85, 0);
-
-            ctx.lineTo(0, r);
-
-            ctx.lineTo(-r * 0.85, 0);
-
-            ctx.closePath();
-
-            ctx.fill();
-
-            ctx.stroke();
-
-            ctx.restore();
-
-          }
-
-          requestAnimationFrame(drawFrame);
+          });
 
         }
 
-        requestAnimationFrame(drawFrame);
+        function drawSpace() {
+
+          // Deep Space Gradient
+
+          var bg = ctx.createLinearGradient(0, 0, 0, h);
+
+          bg.addColorStop(0, '#070314');
+
+          bg.addColorStop(0.5, '#04020a');
+
+          bg.addColorStop(1, '#020105');
+
+          ctx.fillStyle = bg;
+
+          ctx.fillRect(0, 0, w, h);
+
+          var scrollShift = (window.scrollY || 0) * 0.08;
+
+          var cx = w * 0.5;
+
+          var bhY = Math.max(150, h * 0.32 - scrollShift * 0.35);
+
+          var fov = 360;
+
+          // 1. 3D Warp Stars
+
+          for (var i = 0; i < stars.length; i++) {
+
+            var st = stars[i];
+
+            st.z -= st.vz;
+
+            if (st.z < 20) {
+
+              st.z = 1000;
+
+              st.x = (Math.random() - 0.5) * 1800;
+
+              st.y = (Math.random() - 0.5) * 1400;
+
+            }
+
+            var sc = fov / st.z;
+
+            var sx = cx + st.x * sc;
+
+            var sy = h * 0.45 + (st.y - scrollShift * 0.6) * sc;
+
+            if (sx < -10 || sx > w + 10 || sy < -10 || sy > h + 10) continue;
+
+            var r = Math.max(0.6, 2.3 * sc);
+
+            var alpha = Math.max(0.15, Math.min(0.95, 1 - st.z / 1000));
+
+            ctx.globalAlpha = alpha;
+
+            ctx.fillStyle = st.hue;
+
+            ctx.beginPath();
+
+            ctx.arc(sx, sy, r, 0, Math.PI * 2);
+
+            ctx.fill();
+
+          }
+
+          ctx.globalAlpha = 1;
+
+          // 2. Nebula Halo Behind Black Hole
+
+          var neb = ctx.createRadialGradient(cx, bhY, 18, cx, bhY, Math.min(w, 420) * 0.72);
+
+          neb.addColorStop(0, 'rgba(236, 72, 153, 0.28)');
+
+          neb.addColorStop(0.35, 'rgba(168, 85, 247, 0.2)');
+
+          neb.addColorStop(0.7, 'rgba(56, 189, 248, 0.06)');
+
+          neb.addColorStop(1, 'rgba(0, 0, 0, 0)');
+
+          ctx.fillStyle = neb;
+
+          ctx.beginPath();
+
+          ctx.arc(cx, bhY, Math.min(w, 420) * 0.72, 0, Math.PI * 2);
+
+          ctx.fill();
+
+          // 3. Tilted 3D Accretion Disk & Spiral Galaxy Arms
+
+          angle += 0.004;
+
+          var tilt = 0.36; // 3D oblique perspective
+
+          for (var k = 0; k < orbiters.length; k++) {
+
+            var ob = orbiters[k];
+
+            ob.theta += ob.speed;
+
+            var ox = Math.cos(ob.theta) * ob.dist;
+
+            var oy = Math.sin(ob.theta) * ob.dist * tilt;
+
+            var px = cx + ox * Math.cos(-0.24) - oy * Math.sin(-0.24);
+
+            var py = bhY + ox * Math.sin(-0.24) + oy * Math.cos(-0.24);
+
+            ctx.globalAlpha = Math.max(0.18, 1 - ob.dist / 270);
+
+            ctx.fillStyle = ob.color;
+
+            ctx.beginPath();
+
+            ctx.arc(px, py, ob.size, 0, Math.PI * 2);
+
+            ctx.fill();
+
+          }
+
+          ctx.globalAlpha = 1;
+
+          // 4. Black Hole Event Horizon + Glowing Photon Ring
+
+          ctx.save();
+
+          ctx.translate(cx, bhY);
+
+          ctx.strokeStyle = 'rgba(240, 171, 252, 0.7)';
+
+          ctx.lineWidth = 2.5;
+
+          ctx.shadowColor = '#ec4899';
+
+          ctx.shadowBlur = 22;
+
+          ctx.beginPath();
+
+          ctx.arc(0, 0, 38, 0, Math.PI * 2);
+
+          ctx.stroke();
+
+          ctx.fillStyle = '#020105';
+
+          ctx.shadowBlur = 0;
+
+          ctx.beginPath();
+
+          ctx.arc(0, 0, 36, 0, Math.PI * 2);
+
+          ctx.fill();
+
+          ctx.restore();
+
+          requestAnimationFrame(drawSpace);
+
+        }
+
+        requestAnimationFrame(drawSpace);
 
       })();
 
@@ -1764,15 +1874,15 @@ html
 
       /* ===========================================================
 
-         2. MODERN SOFT UI AUDIO + FIRST-TAP AUTO-VIBE CHILL ENGINE
+         2. MODERN SOFT UI AUDIO + CONTINUOUS AMBIENT SOUNDSCAPES
 
          =========================================================== */
 
-      var soundEnabled = true, autoVibeEnabled = true, audioCtx = null, noiseBuf = null, bgmMaster = null;
+      var soundEnabled = true, autoMusicEnabled = true, audioCtx = null, noiseBuf = null, bgmMaster = null;
 
       var bgmPlaying = false, bgmTimer = null, bgmStep = 0, currentTrack = 0, bgmVol = 0.48;
 
-      var customAudioEl = null, usingCustomAudio = false, activeMusicTab = 'spotify', firstTapDone = false;
+      var customAudioEl = null, usingCustomAudio = false, firstTapDone = false;
 
       function ensureCtx(forceForMusic) {
 
@@ -1830,9 +1940,7 @@ html
 
           flt.type = 'lowpass'; flt.frequency.value = 1800;
 
-          g.gain.setValueAtTime(0.001, now);
-
-          g.gain.linearRampToValueAtTime(vol || 0.05, now + 0.004);
+          g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(vol || 0.05, now + 0.004);
 
           g.gain.exponentialRampToValueAtTime(0.0008, now + dur);
 
@@ -1856,9 +1964,7 @@ html
 
           var g = ctx.createGain();
 
-          g.gain.setValueAtTime(vol || 0.024, now);
-
-          g.gain.exponentialRampToValueAtTime(0.0008, now + 0.018);
+          g.gain.setValueAtTime(vol || 0.024, now); g.gain.exponentialRampToValueAtTime(0.0008, now + 0.018);
 
           src.connect(flt); flt.connect(g); g.connect(ctx.destination);
 
@@ -1874,17 +1980,7 @@ html
 
         tab: function () { softSine(240, 320, 0.045, 0.045, 0); softAirTick(0.015); },
 
-        generate: function () {
-
-          softSine(110, 55, 0.22, 0.075, 0);
-
-          softSine(523.25, 523.25, 0.22, 0.035, 0.04);
-
-          softSine(659.25, 659.25, 0.26, 0.035, 0.09);
-
-          softSine(783.99, 783.99, 0.30, 0.035, 0.14);
-
-        },
+        generate: function () { softSine(110, 55, 0.22, 0.075, 0); softSine(523.25, 523.25, 0.22, 0.035, 0.04); softSine(659.25, 659.25, 0.26, 0.035, 0.09); softSine(783.99, 783.99, 0.30, 0.035, 0.14); },
 
         creator: function () { softSine(440, 440, 0.14, 0.04, 0); softSine(659.25, 659.25, 0.22, 0.04, 0.05); },
 
@@ -1894,25 +1990,27 @@ html
 
       };
 
-      var CHILL_TRACKS = [
+      // Continuous Atmospheric Tracks (Hijaz Desert Scale + Space Harmonic Pads)
 
-        { bpm: 86, bass: [55,0,0,0, 0,0,49,0, 43.65,0,0,0, 0,0,49,0], chords: [[220,261.6,329.6],[196,246.9,293.7],[174.6,220,261.6],[196,246.9,293.7]] },
+      var AMBIENT_TRACKS = [
 
-        { bpm: 92, bass: [61.7,0,0,0, 55,0,0,0, 49,0,0,0, 43.65,0,49,0], chords: [[246.9,293.7,370],[220,261.6,329.6],[196,246.9,293.7],[174.6,220,261.6]] },
+        { bpm: 84, bass: [73.4,0,0,0, 73.4,0,65.4,0, 58.3,0,0,0, 65.4,0,73.4,0], melody: [293.7,0,311.1,0, 370,0,392,0, 440,0,392,0, 370,0,311.1,0] },
 
-        { bpm: 82, bass: [46.2,0,0,0, 0,0,41.2,0, 36.7,0,0,0, 41.2,0,0,0], chords: [[185,220,277.2],[164.8,196,246.9],[146.8,174.6,220],[164.8,196,246.9]] }
+        { bpm: 78, bass: [55,0,0,0, 0,0,49,0, 43.65,0,0,0, 0,0,49,0], melody: [220,0,261.6,0, 329.6,0,293.7,0, 261.6,0,220,0, 196,0,220,0] },
+
+        { bpm: 88, bass: [61.7,0,0,0, 55,0,0,0, 49,0,0,0, 43.65,0,49,0], melody: [246.9,0,293.7,0, 370,0,329.6,0, 293.7,0,246.9,0, 220,0,246.9,0] }
 
       ];
 
-      function padVoice(ctx, t, freq, dur, vol) {
+      function padVoice(ctx, t, freq, dur, vol, cut) {
 
         var osc = ctx.createOscillator(), flt = ctx.createBiquadFilter(), g = ctx.createGain();
 
-        osc.type = 'sine'; osc.frequency.setValueAtTime(freq, t);
+        osc.type = 'triangle'; osc.frequency.setValueAtTime(freq, t);
 
-        flt.type = 'lowpass'; flt.frequency.value = 950;
+        flt.type = 'lowpass'; flt.frequency.value = cut || 820;
 
-        g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(vol, t + 0.08);
+        g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(vol, t + 0.09);
 
         g.gain.exponentialRampToValueAtTime(0.001, t + dur);
 
@@ -1922,53 +2020,35 @@ html
 
       }
 
-      function stepChill() {
+      function stepAmbient() {
 
         if (!bgmPlaying || usingCustomAudio) return;
 
         var ctx = ensureCtx(true); if (!ctx) return;
 
-        var tr = CHILL_TRACKS[currentTrack] || CHILL_TRACKS[0], i = bgmStep % 16, t = ctx.currentTime + 0.02;
+        var tr = AMBIENT_TRACKS[currentTrack] || AMBIENT_TRACKS[0], i = bgmStep % 16, t = ctx.currentTime + 0.02;
 
-        if (i === 0 || i === 10) padVoice(ctx, t, 95, 0.18, 0.36);
+        if (i === 0 || i === 8) padVoice(ctx, t, 85, 0.22, 0.34, 420);
 
-        if (i === 4 || i === 12) {
+        if (tr.bass[i]) padVoice(ctx, t, tr.bass[i], 0.9, 0.28, 600);
 
-          var src = ctx.createBufferSource(); src.buffer = noiseBuf;
-
-          var flt = ctx.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.value = 1100;
-
-          var g = ctx.createGain(); g.gain.setValueAtTime(0.09, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
-
-          src.connect(flt); flt.connect(g); g.connect(bgmMaster); src.start(t); src.stop(t + 0.08);
-
-        }
-
-        if (tr.bass[i]) padVoice(ctx, t, tr.bass[i], 0.75, 0.34);
-
-        if (i % 4 === 0) {
-
-          var ch = tr.chords[Math.floor(i / 4) % tr.chords.length];
-
-          for (var k = 0; k < ch.length; k++) padVoice(ctx, t, ch[k], 0.9, 0.11);
-
-        }
+        if (tr.melody[i]) padVoice(ctx, t, tr.melody[i], 0.65, 0.14, 1100);
 
         bgmStep = (bgmStep + 1) % 16;
 
       }
 
-      function stopChillLoop() { if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; } }
+      function stopMusicLoop() { if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; } }
 
-      function startChillLoop() {
+      function startMusicLoop() {
 
-        stopChillLoop();
+        stopMusicLoop();
 
-        var tr = CHILL_TRACKS[currentTrack] || CHILL_TRACKS[0];
+        var tr = AMBIENT_TRACKS[currentTrack] || AMBIENT_TRACKS[0];
 
-        stepChill();
+        stepAmbient();
 
-        bgmTimer = setInterval(stepChill, Math.round((60 / tr.bpm / 4) * 1000));
+        bgmTimer = setInterval(stepAmbient, Math.round((60 / tr.bpm / 4) * 1000));
 
       }
 
@@ -1978,55 +2058,21 @@ html
 
         if (bgmPlaying) { btn.innerHTML = '&#10074;&#10074; Pause'; btn.classList.add('playing'); }
 
-        else { btn.innerHTML = '&#9654; Play Chill'; btn.classList.remove('playing'); }
+        else { btn.innerHTML = '&#9654; Play Music'; btn.classList.remove('playing'); }
 
       }
-
-      function switchMusicTab(tab) {
-
-        activeMusicTab = tab;
-
-        document.querySelectorAll('.music-tab').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-mtab') === tab); });
-
-        if (tab === 'spotify') {
-
-          document.getElementById('spotifyPanel').style.display = 'block';
-
-          document.getElementById('chillPanel').classList.remove('active');
-
-          if (bgmPlaying) { bgmPlaying = false; stopChillLoop(); if (customAudioEl) customAudioEl.pause(); updateMusicUi(); }
-
-        } else {
-
-          document.getElementById('spotifyPanel').style.display = 'none';
-
-          document.getElementById('chillPanel').classList.add('active');
-
-        }
-
-      }
-
-      document.getElementById('musicModeTabs').addEventListener('click', function (e) {
-
-        var tab = e.target.getAttribute('data-mtab'); if (!tab) return;
-
-        SFX.tab(); switchMusicTab(tab);
-
-      });
 
       document.getElementById('bgmPlayBtn').addEventListener('click', function () {
 
         ensureCtx(true);
 
-        if (bgmPlaying) { bgmPlaying = false; stopChillLoop(); if (customAudioEl) customAudioEl.pause(); }
+        if (bgmPlaying) { bgmPlaying = false; stopMusicLoop(); if (customAudioEl) customAudioEl.pause(); }
 
-        else { bgmPlaying = true; if (usingCustomAudio && customAudioEl) customAudioEl.play().catch(function () {}); else startChillLoop(); }
+        else { bgmPlaying = true; if (usingCustomAudio && customAudioEl) customAudioEl.play().catch(function () {}); else startMusicLoop(); }
 
         updateMusicUi();
 
       });
-
-      // Auto-start Dark Chill on visitor's very first tap if AUTO-VIBE is ON (respecting iOS/Chrome gesture rule)
 
       document.addEventListener('pointerdown', function (e) {
 
@@ -2034,19 +2080,15 @@ html
 
         firstTapDone = true;
 
-        if (!autoVibeEnabled || activeMusicTab !== 'chill' && e.target.closest('#musicHub')) return;
+        if (!autoMusicEnabled || e.target.id === 'autoVibeBtn' || e.target.id === 'bgmPlayBtn') return;
 
-        if (e.target.id === 'autoVibeBtn' || e.target.id === 'bgmPlayBtn') return;
+        if (!bgmPlaying) {
 
-        // Only auto-start Dark Chill if user is on Chill tab OR taps inside main page while Auto-Vibe is on
+          ensureCtx(true); bgmPlaying = true;
 
-        if (activeMusicTab === 'chill' && !bgmPlaying) {
+          if (usingCustomAudio && customAudioEl) customAudioEl.play().catch(function () {});
 
-          ensureCtx(true);
-
-          bgmPlaying = true;
-
-          startChillLoop();
+          else startMusicLoop();
 
           updateMusicUi();
 
@@ -2056,23 +2098,17 @@ html
 
       document.getElementById('autoVibeBtn').addEventListener('click', function () {
 
-        autoVibeEnabled = !autoVibeEnabled;
+        autoMusicEnabled = !autoMusicEnabled;
 
-        this.textContent = autoVibeEnabled ? 'AUTO-VIBE: ON' : 'AUTO-VIBE: OFF';
+        this.textContent = autoMusicEnabled ? 'AUTO-MUSIC: ON' : 'AUTO-MUSIC: OFF';
 
-        this.classList.toggle('on', autoVibeEnabled);
+        this.classList.toggle('on', autoMusicEnabled);
 
         SFX.click();
 
-        if (autoVibeEnabled && !bgmPlaying) {
+        if (!autoMusicEnabled && bgmPlaying) {
 
-          switchMusicTab('chill');
-
-          ensureCtx(true); bgmPlaying = true; startChillLoop(); updateMusicUi();
-
-        } else if (!autoVibeEnabled && bgmPlaying) {
-
-          bgmPlaying = false; stopChillLoop(); if (customAudioEl) customAudioEl.pause(); updateMusicUi();
+          bgmPlaying = false; stopMusicLoop(); if (customAudioEl) customAudioEl.pause(); updateMusicUi();
 
         }
 
@@ -2086,7 +2122,7 @@ html
 
         currentTrack = Number(this.value) || 0; bgmStep = 0;
 
-        if (bgmPlaying) startChillLoop();
+        if (bgmPlaying) startMusicLoop();
 
       });
 
@@ -2108,7 +2144,7 @@ html
 
         customAudioEl.src = URL.createObjectURL(file); customAudioEl.volume = bgmVol;
 
-        usingCustomAudio = true; stopChillLoop();
+        usingCustomAudio = true; stopMusicLoop();
 
         var sel = document.getElementById('trackSelect'), opt = sel.querySelector('option[value="custom"]');
 
@@ -2128,15 +2164,15 @@ html
 
       var LANG = {
 
-        en: { dir: 'ltr', brandTag: 'KING FREE FIRE • OWNER @FF_EDIT155', headline: 'SENSITIVITY GENERATOR', subtitle: '3D Esports Edition: God-Tier Micro-Drag 0–200 sensitivity, 15s Red-Number Aim Trainer, Billie Eilish vibe, and White444 & B2K presets.', spinTitle: 'Daily Pro Loadout Spin', arenaTitle: '15s Headshot Drag Trainer', step1: 'Select Your Phone Brand', step2: 'Choose Phone Model', searchLbl: 'Search Model', modelLbl: 'Phone Model', step3: 'Playstyle & Main Weapon', genBtn: 'GENERATE SENSITIVITY', copyBtn: 'COPY SETTINGS', saveImgBtn: 'Save Card (PNG)', shareBtn: 'Share', saveSetupBtn: 'Save Setup', retuneBtn: 'Re-Tune', calTitle: 'Quick Aim Fix (Tap if shots miss):', savedTitle: 'My Saved Setups', creatorsTitle: 'Famous Creators Sensitivity (0–200)', creatorsHint: 'Tap any creator to load', creatorsDesc: 'Signature 0–200 style presets inspired by legendary Free Fire players. Tap a creator to load their numbers above and download/copy them in one tap!', settingsTitle: 'Smooth FPS & Headshot Phone Settings', settingsHint: 'Turn ON / OFF in Settings App', sensLabels: ['General', 'Red Dot', '2X Scope', '4X Scope', 'Sniper Scope', 'Free Look'] },
+        en: { dir: 'ltr', brandTag: 'KING FREE FIRE • OWNER @FF_EDIT155', headline: 'SENSITIVITY GENERATOR', subtitle: '3D Galaxy Edition: 3-Swipe Thumb Auto-Calibrator, Pro HUD Blueprint, Distance Drag Guide, and 0–200 God-Tier Red sensitivity.', calibTitle: '3-Swipe Thumb Calibrator', arenaTitle: '15s Headshot Drag Trainer', step1: 'Select Your Phone Brand', step2: 'Choose Phone Model', searchLbl: 'Search Model', modelLbl: 'Phone Model', step3: 'Playstyle & Main Weapon', genBtn: 'GENERATE SENSITIVITY', copyBtn: 'COPY SETTINGS', saveImgBtn: 'Save Card (PNG)', shareBtn: 'Share', saveSetupBtn: 'Save Setup', retuneBtn: 'Re-Tune', calTitle: 'Quick Aim Fix (Tap if shots miss):', hudTitle: 'Visual Pro Custom HUD Blueprint', dragGuideTitle: 'Distance Drag Guide (How to Aim & Swipe)', savedTitle: 'My Saved Setups', creatorsTitle: 'Famous Creators Sensitivity (0–200)', creatorsHint: 'Tap any creator to load', creatorsDesc: 'Signature 0–200 style presets inspired by legendary Free Fire players. Tap a creator to load their numbers above and download/copy them in one tap!', settingsTitle: 'Smooth FPS & Headshot Phone Settings', settingsHint: 'Turn ON / OFF in Settings App', sensLabels: ['General', 'Red Dot', '2X Scope', '4X Scope', 'Sniper Scope', 'Free Look'] },
 
-        fr: { dir: 'ltr', brandTag: 'KING FREE FIRE • PROPRIÉTAIRE @FF_EDIT155', headline: 'GÉNÉRATEUR DE SENSIBILITÉ', subtitle: 'Édition Esports 3D : sensibilité Micro-Drag 0–200, Mini-Jeu Headshot 15s, Roue Pro et presets White444 & B2K.', spinTitle: 'Défi Pro du Jour', arenaTitle: 'Entraînement Drag 15s', step1: 'Choisissez la marque', step2: 'Modèle de téléphone', searchLbl: 'Rechercher un modèle', modelLbl: 'Modèle', step3: 'Style de jeu & Arme', genBtn: 'GÉNÉRER LA SENSIBILITÉ', copyBtn: 'COPIER RÉGLAGES', saveImgBtn: 'Image (PNG)', shareBtn: 'Partager', saveSetupBtn: 'Sauvegarder', retuneBtn: 'Réajuster', calTitle: 'Correction rapide de visée :', savedTitle: 'Mes Configurations Sauvegardées', creatorsTitle: 'Sensibilité des Créateurs (0–200)', creatorsHint: 'Appuyez pour charger', creatorsDesc: 'Préréglages 0–200 inspirés des joueurs célèbres de Free Fire. Touchez un créateur pour charger et copier ses réglages.', settingsTitle: 'Réglages Téléphone FPS Fluide & Headshot', settingsHint: 'Activer / Désactiver dans Réglages', sensLabels: ['Général', 'Point Rouge', 'Lunette x2', 'Lunette x4', 'Lunette Sniper', 'Œil Libre'] },
+        fr: { dir: 'ltr', brandTag: 'KING FREE FIRE • PROPRIÉTAIRE @FF_EDIT155', headline: 'GÉNÉRATEUR DE SENSIBILITÉ', subtitle: 'Édition Galaxie 3D : Calibration 3-Glissements, Plan HUD Pro, Guide de Drag par Distance et sensibilité 0–200.', calibTitle: 'Calibrateur 3 Glissements', arenaTitle: 'Entraînement Drag 15s', step1: 'Choisissez la marque', step2: 'Modèle de téléphone', searchLbl: 'Rechercher un modèle', modelLbl: 'Modèle', step3: 'Style de jeu & Arme', genBtn: 'GÉNÉRER LA SENSIBILITÉ', copyBtn: 'COPIER RÉGLAGES', saveImgBtn: 'Image (PNG)', shareBtn: 'Partager', saveSetupBtn: 'Sauvegarder', retuneBtn: 'Réajuster', calTitle: 'Correction rapide de visée :', hudTitle: 'Plan HUD Personnalisé Pro', dragGuideTitle: 'Guide de Drag selon la Distance', savedTitle: 'Mes Configurations Sauvegardées', creatorsTitle: 'Sensibilité des Créateurs (0–200)', creatorsHint: 'Appuyez pour charger', creatorsDesc: 'Préréglages 0–200 inspirés des joueurs célèbres de Free Fire.', settingsTitle: 'Réglages Téléphone FPS Fluide & Headshot', settingsHint: 'Activer / Désactiver dans Réglages', sensLabels: ['Général', 'Point Rouge', 'Lunette x2', 'Lunette x4', 'Lunette Sniper', 'Œil Libre'] },
 
-        es: { dir: 'ltr', brandTag: 'KING FREE FIRE • DUEÑO @FF_EDIT155', headline: 'GENERADOR DE SENSIBILIDAD', subtitle: 'Edición Esports 3D: sensibilidad Micro-Drag 0–200, Mini-Juego 15s, Ruleta Pro y presets de White444 y B2K.', spinTitle: 'Ruleta Pro Diaria', arenaTitle: 'Entrenador Drag 15s', step1: 'Selecciona tu Marca', step2: 'Elige tu Modelo', searchLbl: 'Buscar Modelo', modelLbl: 'Modelo de Teléfono', step3: 'Estilo y Arma Principal', genBtn: 'GENERAR SENSIBILIDAD', copyBtn: 'COPIAR AJUSTES', saveImgBtn: 'Guardar (PNG)', shareBtn: 'Compartir', saveSetupBtn: 'Guardar Setup', retuneBtn: 'Reajustar', calTitle: 'Ajuste rápido de mira:', savedTitle: 'Mis Configuraciones Guardadas', creatorsTitle: 'Sensibilidad de Creadores (0–200)', creatorsHint: 'Toca un creador', creatorsDesc: 'Configuraciones 0–200 inspiradas en jugadores legendarios de Free Fire. Toca cualquiera para cargarla y copiarla.', settingsTitle: 'Ajustes del Teléfono para FPS y Headshots', settingsHint: 'Activar / Desactivar en Ajustes', sensLabels: ['General', 'Mira Punto Rojo', 'Mira 2X', 'Mira 4X', 'Mira Francotirador', 'Cámara Libre'] },
+        es: { dir: 'ltr', brandTag: 'KING FREE FIRE • DUEÑO @FF_EDIT155', headline: 'GENERADOR DE SENSIBILIDAD', subtitle: 'Edición Galaxia 3D: Calibrador de 3 Deslizamientos, Plano HUD Pro, Guía de Drag por Distancia y sensibilidad 0–200.', calibTitle: 'Calibrador de 3 Toques', arenaTitle: 'Entrenador Drag 15s', step1: 'Selecciona tu Marca', step2: 'Elige tu Modelo', searchLbl: 'Buscar Modelo', modelLbl: 'Modelo de Teléfono', step3: 'Estilo y Arma Principal', genBtn: 'GENERAR SENSIBILIDAD', copyBtn: 'COPIAR AJUSTES', saveImgBtn: 'Guardar (PNG)', shareBtn: 'Compartir', saveSetupBtn: 'Guardar Setup', retuneBtn: 'Reajustar', calTitle: 'Ajuste rápido de mira:', hudTitle: 'Plano Visual HUD Pro', dragGuideTitle: 'Guía de Drag por Distancia', savedTitle: 'Mis Configuraciones Guardadas', creatorsTitle: 'Sensibilidad de Creadores (0–200)', creatorsHint: 'Toca un creador', creatorsDesc: 'Configuraciones 0–200 inspiradas en jugadores legendarios de Free Fire.', settingsTitle: 'Ajustes del Teléfono para FPS y Headshots', settingsHint: 'Activar / Desactivar en Ajustes', sensLabels: ['General', 'Mira Punto Rojo', 'Mira 2X', 'Mira 4X', 'Mira Francotirador', 'Cámara Libre'] },
 
-        pt: { dir: 'ltr', brandTag: 'KING FREE FIRE • DONO @FF_EDIT155', headline: 'GERADOR DE SENSIBILIDADE', subtitle: 'Edição Esports 3D: sensibilidade Micro-Drag 0–200, Mini-Game Capa 15s, Roleta Pro e presets White444 e B2K.', spinTitle: 'Roleta Pro Diária', arenaTitle: 'Treino de Capa 15s', step1: 'Escolha a Marca', step2: 'Escolha o Modelo', searchLbl: 'Buscar Modelo', modelLbl: 'Modelo do Celular', step3: 'Estilo e Arma Principal', genBtn: 'GERAR SENSIBILIDADE', copyBtn: 'COPIAR CONFIGS', saveImgBtn: 'Salvar (PNG)', shareBtn: 'Compartilhar', saveSetupBtn: 'Salvar Setup', retuneBtn: 'Reajustar', calTitle: 'Ajuste rápido de mira:', savedTitle: 'Minhas Configurações Salvas', creatorsTitle: 'Sensibilidade dos Criadores (0–200)', creatorsHint: 'Toque para carregar', creatorsDesc: 'Presets 0–200 inspirados em lendas do Free Fire. Toque em um criador para carregar e copiar.', settingsTitle: 'Configurações do Celular (FPS & Capa)', settingsHint: 'Ligar / Desligar nos Ajustes', sensLabels: ['Geral', 'Ponto Vermelho', 'Mira 2X', 'Mira 4X', 'Mira AWM', 'Olhadinha'] },
+        pt: { dir: 'ltr', brandTag: 'KING FREE FIRE • DONO @FF_EDIT155', headline: 'GERADOR DE SENSIBILIDADE', subtitle: 'Edição Galáxia 3D: Calibrador de 3 Toques, HUD Pro Visual, Guia de Puxada por Distância e sensibilidade 0–200.', calibTitle: 'Calibrador 3 Puxadas', arenaTitle: 'Treino de Capa 15s', step1: 'Escolha a Marca', step2: 'Escolha o Modelo', searchLbl: 'Buscar Modelo', modelLbl: 'Modelo do Celular', step3: 'Estilo e Arma Principal', genBtn: 'GERAR SENSIBILIDADE', copyBtn: 'COPIAR CONFIGS', saveImgBtn: 'Salvar (PNG)', shareBtn: 'Compartilhar', saveSetupBtn: 'Salvar Setup', retuneBtn: 'Reajustar', calTitle: 'Ajuste rápido de mira:', hudTitle: 'Blueprint Visual do HUD Pro', dragGuideTitle: 'Guia de Puxada por Distância', savedTitle: 'Minhas Configurações Salvas', creatorsTitle: 'Sensibilidade dos Criadores (0–200)', creatorsHint: 'Toque para carregar', creatorsDesc: 'Presets 0–200 inspirados em lendas do Free Fire.', settingsTitle: 'Configurações do Celular (FPS & Capa)', settingsHint: 'Ligar / Desligar nos Ajustes', sensLabels: ['Geral', 'Ponto Vermelho', 'Mira 2X', 'Mira 4X', 'Mira AWM', 'Olhadinha'] },
 
-        ar: { dir: 'rtl', brandTag: 'KING FREE FIRE • المالك @FF_EDIT155', headline: 'مولد حساسية فري فاير', subtitle: 'إصدار 3D الاحترافي: حساسية Micro-Drag 0–200، تحدي الهيدشوت 15 ثانية، وحساسية White444 و B2K.', spinTitle: 'عجلة التحدي اليومي', arenaTitle: 'تدريب الهيدشوت 15 ثانية', step1: 'اختر نوع الهاتف', step2: 'اختر الموديل', searchLbl: 'بحث عن الموديل', modelLbl: 'موديل الهاتف', step3: 'أسلوب اللعب والسلاح', genBtn: 'توليد الحساسية', copyBtn: 'نسخ الإعدادات', saveImgBtn: 'حفظ صورة PNG', shareBtn: 'مشاركة', saveSetupBtn: 'حفظ الإعداد', retuneBtn: 'إعادة ضبط', calTitle: 'تصحيح سريع للإيم:', savedTitle: 'الإعدادات المحفوظة', creatorsTitle: 'حساسية المشاهير (0–200)', creatorsHint: 'اضغط للتحميل', creatorsDesc: 'إعدادات 0–200 مستوحاة من أشهر لاعبي فري فاير. اضغط على أي لاعب لتحميل إعداداته ونسخها.', settingsTitle: 'إعدادات الهاتف لرفع الفريمات والهيدشوت', settingsHint: 'تشغيل / إيقاف في الإعدادات', sensLabels: ['عام', 'نقطة حمراء', 'عدسة 2X', 'عدسة 4X', 'عدسة القناص', 'نظرة حرة'] }
+        ar: { dir: 'rtl', brandTag: 'KING FREE FIRE • المالك @FF_EDIT155', headline: 'مولد حساسية فري فاير', subtitle: 'إصدار الفضاء 3D: معايرة سرعة الإصبع بـ 3 سحبات، مخطط الـ HUD الاحترافي، ودليل السحب حسب المسافة.', calibTitle: 'معايرة الإصبع (3 سحبات)', arenaTitle: 'تدريب الهيدشوت 15 ثانية', step1: 'اختر نوع الهاتف', step2: 'اختر الموديل', searchLbl: 'بحث عن الموديل', modelLbl: 'موديل الهاتف', step3: 'أسلوب اللعب والسلاح', genBtn: 'توليد الحساسية', copyBtn: 'نسخ الإعدادات', saveImgBtn: 'حفظ صورة PNG', shareBtn: 'مشاركة', saveSetupBtn: 'حفظ الإعداد', retuneBtn: 'إعادة ضبط', calTitle: 'تصحيح سريع للإيم:', hudTitle: 'مخطط التحكم الاحترافي HUD', dragGuideTitle: 'دليل السحب حسب المسافة', savedTitle: 'الإعدادات المحفوظة', creatorsTitle: 'حساسية المشاهير (0–200)', creatorsHint: 'اضغط للتحميل', creatorsDesc: 'إعدادات 0–200 مستوحاة من أشهر لاعبي فري فاير.', settingsTitle: 'إعدادات الهاتف لرفع الفريمات والهيدشوت', settingsHint: 'تشغيل / إيقاف في الإعدادات', sensLabels: ['عام', 'نقطة حمراء', 'عدسة 2X', 'عدسة 4X', 'عدسة القناص', 'نظرة حرة'] }
 
       };
 
@@ -2368,43 +2404,147 @@ html
 
       /* ===========================================================
 
-         4. DAILY PRO SPIN & 15s HEADSHOT MINI-GAME
+         4. 3-SWIPE THUMB-SPEED AUTO-CALIBRATOR
 
          =========================================================== */
 
-      var CHALLENGES = [
+      var swipes = [], swipeStart = null;
 
-        { title: 'God-Tier Desert Eagle King', sub: '199 General Micro-Drag! Hit 5 one-taps in Training.', mode: 'god', weapon: 'deagle' },
+      var swipePad = document.getElementById('swipePad'), swipeStatus = document.getElementById('swipeStatus'), swipeSub = document.getElementById('swipeSub');
 
-        { title: 'M1887 Jump-Shot Demon', sub: '41% Fire Button speed flicks in 1v1 Custom Room!', mode: 'god', weapon: 'deagle' },
+      var thumbOffset = 0; // Applied on top of generated sensitivity
 
-        { title: 'Double AWM Sniper God', sub: 'Switch fast! Precision 4X & Sniper Scope ready.', mode: 'sniper', weapon: 'awm' },
+      function resetSwipes() {
 
-        { title: 'MP40 Cobra Rush', sub: 'Lightning 360 gloo-wall spins & SMG drags!', mode: 'rush', weapon: 'mp40' },
+        swipes = []; swipeStart = null; thumbOffset = 0;
 
-        { title: 'Woodpecker Tap Master', sub: '2-tap headshots from long range in CS Ranked!', mode: 'balanced', weapon: 'woodpecker' }
+        swipeStatus.textContent = 'SWIPE UP (0 / 3)';
 
-      ];
+        swipeSub.textContent = 'Touch inside this box & flick upward';
 
-      document.getElementById('spinBtn').addEventListener('click', function () {
+      }
 
-        SFX.generate();
+      document.getElementById('resetSwipeBtn').addEventListener('click', function () { SFX.click(); resetSwipes(); });
 
-        var box = document.getElementById('spinResultBox');
+      function recordSwipe(endY, endTime) {
 
-        var pick = CHALLENGES[Math.floor(Math.random() * CHALLENGES.length)];
+        if (!swipeStart) return;
 
-        box.innerHTML = '<div class="spin-title">' + pick.title + '</div><div class="spin-sub">' + pick.sub + '</div>';
+        var dy = swipeStart.y - endY;
 
-        selectedMode = pick.mode; selectedWeapon = pick.weapon;
+        var dt = Math.max(20, endTime - swipeStart.t);
 
-        document.querySelectorAll('#modeGrid .mode-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-mode') === pick.mode); });
+        swipeStart = null;
 
-        document.querySelectorAll('#weaponGrid .weapon-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-weapon') === pick.weapon); });
+        if (dy < 16) return;
 
-        generateForDevice(); showToast('CHALLENGE APPLIED!');
+        swipes.push({ dy: dy, speed: dy / dt });
+
+        if (swipes.length < 3) {
+
+          SFX.click();
+
+          swipeStatus.textContent = 'SWIPE UP (' + swipes.length + ' / 3)';
+
+          swipeSub.textContent = 'Recorded flick #' + swipes.length + ' — swipe ' + (3 - swipes.length) + ' more!';
+
+        } else {
+
+          var avgDist = (swipes[0].dy + swipes[1].dy + swipes[2].dy) / 3;
+
+          var avgSpeed = (swipes[0].speed + swipes[1].speed + swipes[2].speed) / 3;
+
+          var profileName = '';
+
+          if (avgDist < 55 || avgSpeed < 0.35) {
+
+            thumbOffset = 7;
+
+            profileName = 'Short / Gentle Flick (+Drag Boost)';
+
+          } else if (avgDist > 110 || avgSpeed > 0.85) {
+
+            thumbOffset = -6;
+
+            profileName = 'Fast / Long Flick (Anti-Overaim)';
+
+          } else {
+
+            thumbOffset = 2;
+
+            profileName = 'Balanced Pro Flick (Precision Lock)';
+
+          }
+
+          swipeStatus.textContent = 'CALIBRATED: ' + profileName;
+
+          swipeSub.textContent = 'Avg ' + Math.round(avgDist) + 'px flick — sensitivity tuned to your thumb!';
+
+          SFX.generate();
+
+          generateForDevice();
+
+          showToast('TUNED TO YOUR THUMB SPEED!');
+
+          swipes = [];
+
+        }
+
+      }
+
+      swipePad.addEventListener('touchstart', function (e) { e.preventDefault(); swipeStart = { y: e.touches[0].clientY, t: Date.now() }; }, { passive: false });
+
+      swipePad.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
+
+      swipePad.addEventListener('touchend', function (e) { if (e.changedTouches.length) recordSwipe(e.changedTouches[0].clientY, Date.now()); });
+
+      swipePad.addEventListener('mousedown', function (e) { swipeStart = { y: e.clientY, t: Date.now() }; });
+
+      window.addEventListener('mouseup', function (e) { if (swipeStart) recordSwipe(e.clientY, Date.now()); });
+
+      /* ===========================================================
+
+         5. VISUAL PRO CUSTOM HUD BLUEPRINT SWITCHER
+
+         =========================================================== */
+
+      document.getElementById('hudFingerTabs').addEventListener('click', function (e) {
+
+        var mode = e.target.getAttribute('data-hud'); if (!mode) return;
+
+        SFX.tab();
+
+        document.querySelectorAll('#hudFingerTabs .music-tab').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-hud') === mode); });
+
+        if (mode === '3f') {
+
+          document.getElementById('hudGloo').style.left = '14%'; document.getElementById('hudGloo').style.bottom = 'auto'; document.getElementById('hudGloo').style.top = '12%';
+
+          document.getElementById('hudQws').style.left = '27%'; document.getElementById('hudQws').style.top = '12%';
+
+          document.getElementById('hudTitleLabel').textContent = '3-Finger Claw Placement Rules';
+
+          document.getElementById('hudDescText').innerHTML = 'Use your <strong>left index finger</strong> at top-left for <strong>GLOO &amp; QWS</strong>. Your right thumb stays 100% locked on the bottom-right <strong>FIRE + DRAG ZONE</strong> for non-stop red numbers!';
+
+        } else {
+
+          document.getElementById('hudGloo').style.top = 'auto'; document.getElementById('hudGloo').style.left = '7%'; document.getElementById('hudGloo').style.bottom = '54%';
+
+          document.getElementById('hudQws').style.left = '22%'; document.getElementById('hudQws').style.top = '14%';
+
+          document.getElementById('hudTitleLabel').textContent = '2-Finger Pro Placement Rules';
+
+          document.getElementById('hudDescText').innerHTML = 'Keep the Fire Button at <strong>40%–43%</strong> near the bottom-right so you have a huge empty <strong>DRAG ZONE</strong> above it. Most beginners miss headshots because they put Fire too high!';
+
+        }
 
       });
+
+      /* ===========================================================
+
+         6. 15-SECOND HEADSHOT MINI-GAME
+
+         =========================================================== */
 
       var LS_BEST = 'kff_arena_best_v1', MEM_BEST = 0;
 
@@ -2532,7 +2672,7 @@ html
 
       /* ===========================================================
 
-         5. GENERATOR & CORE UI
+         7. GENERATOR & CORE UI
 
          =========================================================== */
 
@@ -2608,7 +2748,7 @@ html
 
         $('tBrandTag').textContent = t.brandTag; $('tHeadline').textContent = t.headline; $('tSubtitle').textContent = t.subtitle;
 
-        $('tSpinTitle').textContent = t.spinTitle; $('tArenaTitle').textContent = t.arenaTitle;
+        $('tCalibTitle').textContent = t.calibTitle; $('tArenaTitle').textContent = t.arenaTitle;
 
         $('tStep1').textContent = t.step1; $('tStep2').textContent = t.step2; $('tSearchLbl').textContent = t.searchLbl;
 
@@ -2618,13 +2758,13 @@ html
 
         saveSetupBtn.textContent = t.saveSetupBtn; retuneBtn.textContent = t.retuneBtn;
 
-        $('tCalTitle').textContent = t.calTitle; $('tSavedTitle').textContent = t.savedTitle;
+        $('tCalTitle').textContent = t.calTitle; $('tHudTitle').textContent = t.hudTitle; $('tDragGuideTitle').textContent = t.dragGuideTitle;
 
-        $('tCreatorsTitle').textContent = t.creatorsTitle; $('tCreatorsHint').textContent = t.creatorsHint;
+        $('tSavedTitle').textContent = t.savedTitle; $('tCreatorsTitle').textContent = t.creatorsTitle;
 
-        $('tCreatorsDesc').textContent = t.creatorsDesc; $('tSettingsTitle').textContent = t.settingsTitle;
+        $('tCreatorsHint').textContent = t.creatorsHint; $('tCreatorsDesc').textContent = t.creatorsDesc;
 
-        $('tSettingsHint').textContent = t.settingsHint;
+        $('tSettingsTitle').textContent = t.settingsTitle; $('tSettingsHint').textContent = t.settingsHint;
 
         if (resultsBox.classList.contains('visible') && currentVals) renderSensCardsOnly();
 
@@ -2814,13 +2954,13 @@ html
 
         currentVals = [
 
-          clamp200(b.gen + m.gen + w.gen + rand(1, 5)),
+          clamp200(b.gen + m.gen + w.gen + thumbOffset + rand(1, 5)),
 
-          clamp200(b.red + m.red + w.red + rand(3, 5)),
+          clamp200(b.red + m.red + w.red + thumbOffset + rand(3, 5)),
 
-          clamp200(b.s2x + m.s2x + w.s2x + rand(5, 7)),
+          clamp200(b.s2x + m.s2x + w.s2x + Math.round(thumbOffset / 2) + rand(5, 7)),
 
-          clamp200(b.s4x + m.s4x + w.s4x + rand(7, 7)),
+          clamp200(b.s4x + m.s4x + w.s4x + Math.round(thumbOffset / 2) + rand(7, 7)),
 
           clamp200(b.awm + m.awm + w.awm + rand(9, 9)),
 
@@ -2832,7 +2972,7 @@ html
 
         currentGfx = b.gfx; currentIsAndroid = (selectedBrand !== 'Apple'); currentDpi = b.dpi;
 
-        renderResults('DEVICE SENSITIVITY (0–200)', m.label, w.tip);
+        renderResults(thumbOffset !== 0 ? 'THUMB-CALIBRATED SENSITIVITY (0–200)' : 'DEVICE SENSITIVITY (0–200)', m.label, w.tip);
 
       }
 
@@ -2996,7 +3136,7 @@ html
 
         var bg = ctx.createLinearGradient(0, 0, 900, 1040);
 
-        bg.addColorStop(0, '#16092b'); bg.addColorStop(1, '#040308');
+        bg.addColorStop(0, '#16092b'); bg.addColorStop(1, '#030207');
 
         ctx.fillStyle = bg; ctx.fillRect(0, 0, 900, 1040);
 
@@ -3010,7 +3150,7 @@ html
 
         ctx.fillStyle = '#c084fc'; ctx.font = 'bold 28px sans-serif';
 
-        ctx.fillText('KING FREE FIRE • 3D ESPORTS SENSITIVITY', 60, 88);
+        ctx.fillText('KING FREE FIRE • 3D SPACE SENSITIVITY', 60, 88);
 
         ctx.fillStyle = '#ffffff'; ctx.font = 'bold 40px sans-serif';
 
@@ -3269,5 +3409,3 @@ html
 </body>
 
 </html>
-
-```
