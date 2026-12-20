@@ -1,3 +1,5 @@
+html
+
 <!DOCTYPE html>
 
 <html lang="en">
@@ -8,7 +10,7 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
 
-  <title>KING FREE FIRE | Pro Sensitivity Generator by @ff_edit155</title>
+  <title>KING FREE FIRE | Aesthetic Pro Sensitivity &amp; Aim Arena (@ff_edit155)</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
 
@@ -20,27 +22,33 @@
 
     :root {
 
-      --bg-black: #060608;
+      --bg-black: #05040a;
 
-      --bg-panel: rgba(15, 15, 20, 0.94);
+      --bg-panel: rgba(16, 11, 29, 0.9);
 
-      --bg-card: rgba(23, 23, 30, 0.96);
+      --bg-card: rgba(24, 16, 42, 0.94);
 
-      --red: #ff1a1a;
+      --purple: #a855f7;
 
-      --red-dark: #8f0000;
+      --purple-bright: #c084fc;
 
-      --orange: #ff9f1c;
+      --purple-dark: #581c87;
 
-      --cyan: #00e5ff;
+      --pink: #ec4899;
+
+      --cyan: #38bdf8;
 
       --green: #22c55e;
 
-      --border: rgba(255, 26, 26, 0.28);
+      --red-num: #ff2e4c;
 
-      --text: #f5f5f7;
+      --border: rgba(168, 85, 247, 0.28);
 
-      --muted: #9ca3af;
+      --border-strong: rgba(192, 132, 252, 0.52);
+
+      --text: #f5f3ff;
+
+      --muted: #a199b8;
 
     }
 
@@ -66,19 +74,21 @@
 
     button, select, input { touch-action: manipulation; font-family: inherit; }
 
+    /* Dark Purple & Obsidian Aesthetic Background */
+
     .bg-layer {
 
       position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 0; pointer-events: none;
 
       background:
 
-        radial-gradient(circle at 50% 8%, rgba(255, 24, 24, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 20% 8%, rgba(168, 85, 247, 0.26) 0%, transparent 48%),
 
-        radial-gradient(circle at 85% 82%, rgba(170, 0, 0, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 84% 22%, rgba(236, 72, 153, 0.14) 0%, transparent 42%),
 
-        radial-gradient(circle at 12% 75%, rgba(255, 40, 40, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 50% 88%, rgba(88, 28, 135, 0.28) 0%, transparent 52%),
 
-        linear-gradient(180deg, #09090d 0%, #040406 100%);
+        linear-gradient(180deg, #090514 0%, #040308 100%);
 
     }
 
@@ -88,15 +98,15 @@
 
       background-image:
 
-        linear-gradient(rgba(255, 26, 26, 0.05) 1px, transparent 1px),
+        linear-gradient(rgba(168, 85, 247, 0.055) 1px, transparent 1px),
 
-        linear-gradient(90deg, rgba(255, 26, 26, 0.05) 1px, transparent 1px);
+        linear-gradient(90deg, rgba(168, 85, 247, 0.055) 1px, transparent 1px);
 
-      background-size: 36px 36px;
+      background-size: 38px 38px;
 
-      -webkit-mask-image: radial-gradient(circle at center, black 38%, transparent 95%);
+      -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 95%);
 
-      mask-image: radial-gradient(circle at center, black 38%, transparent 95%);
+      mask-image: radial-gradient(circle at center, black 35%, transparent 95%);
 
     }
 
@@ -122,7 +132,7 @@
 
       font-size: clamp(4.8rem, 19vw, 18rem); letter-spacing: 0.04em;
 
-      color: rgba(255, 26, 26, 0.06); -webkit-text-stroke: 2px rgba(255, 35, 35, 0.16);
+      color: rgba(168, 85, 247, 0.06); -webkit-text-stroke: 2px rgba(192, 132, 252, 0.14);
 
       transform: rotate(-6deg) translateY(8px);
 
@@ -132,7 +142,7 @@
 
       font-size: clamp(3.8rem, 15vw, 14rem); letter-spacing: 0.15em;
 
-      color: transparent; -webkit-text-stroke: 2px rgba(255, 255, 255, 0.055);
+      color: transparent; -webkit-text-stroke: 2px rgba(255, 255, 255, 0.045);
 
       transform: rotate(-6deg);
 
@@ -140,7 +150,7 @@
 
     .container { position: relative; z-index: 10; max-width: 980px; margin: 0 auto; padding: 14px 15px 56px; }
 
-    /* Top Control Bar (Language + Sound) */
+    /* Top Bar */
 
     .top-utility {
 
@@ -154,89 +164,105 @@
 
     .lang-btn, .sound-btn {
 
-      padding: 6px 11px; border-radius: 7px; border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 6px 11px; border-radius: 8px; border: 1px solid rgba(192, 132, 252, 0.22);
 
-      background: rgba(18, 18, 24, 0.92); color: var(--muted); font-family: 'Orbitron', sans-serif;
+      background: rgba(18, 12, 32, 0.92); color: var(--muted); font-family: 'Orbitron', sans-serif;
 
       font-size: 0.72rem; font-weight: 700; cursor: pointer; -webkit-appearance: none; appearance: none;
 
     }
 
-    .lang-btn.active { border-color: var(--red); background: rgba(255, 26, 26, 0.24); color: #fff; }
+    .lang-btn.active { border-color: var(--purple); background: rgba(168, 85, 247, 0.28); color: #fff; }
 
-    .sound-btn.on { border-color: var(--cyan); color: var(--cyan); background: rgba(0, 229, 255, 0.08); }
+    .sound-btn.on { border-color: var(--purple-bright); color: var(--purple-bright); background: rgba(168, 85, 247, 0.12); }
 
-    /* Built-in Gaming Music Player Bar */
+    /* Aesthetic Music Hub (Spotify Billie Eilish + Ambient Chill) */
 
-    .music-bar {
+    .music-hub {
 
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      background: rgba(16, 11, 29, 0.92); border: 1px solid var(--border-strong);
 
-      background: rgba(16, 16, 22, 0.95); border: 1px solid rgba(255, 26, 26, 0.35);
+      border-radius: 16px; padding: 12px 14px; margin-bottom: 18px;
 
-      border-radius: 12px; padding: 10px 14px; margin-bottom: 18px;
-
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 24px rgba(168, 85, 247, 0.12);
 
     }
+
+    .music-tabs { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+
+    .music-tab-group { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .music-tab {
+
+      padding: 7px 12px; border-radius: 9px; border: 1px solid rgba(255, 255, 255, 0.12);
+
+      background: rgba(255, 255, 255, 0.04); color: var(--muted); font-family: 'Orbitron', sans-serif;
+
+      font-size: 0.72rem; font-weight: 700; cursor: pointer;
+
+    }
+
+    .music-tab.active {
+
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.32), rgba(236, 72, 153, 0.22));
+
+      border-color: var(--purple-bright); color: #fff;
+
+    }
+
+    .spotify-wrap iframe { border-radius: 12px; display: block; width: 100%; border: none; }
+
+    .chill-bar { display: none; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 4px; }
+
+    .chill-bar.active { display: flex; }
 
     .music-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
     .btn-bgm {
 
-      padding: 8px 14px; border-radius: 8px; border: 1px solid var(--red);
+      padding: 8px 14px; border-radius: 9px; border: 1px solid var(--purple);
 
-      background: linear-gradient(135deg, #d90000, #8a0000); color: #fff;
+      background: linear-gradient(135deg, #9333ea, #db2777); color: #fff;
 
       font-family: 'Orbitron', sans-serif; font-size: 0.74rem; font-weight: 800; cursor: pointer;
 
-      -webkit-appearance: none; appearance: none;
-
     }
 
-    .btn-bgm.playing { background: linear-gradient(135deg, #16a34a, #15803d); border-color: #22c55e; box-shadow: 0 0 14px rgba(34, 197, 94, 0.4); }
+    .btn-bgm.playing { background: linear-gradient(135deg, #16a34a, #0d9488); border-color: #34d399; }
 
     .track-select {
 
-      height: 36px; padding: 0 10px; border-radius: 8px; background: #0a0b10; color: #fff;
+      height: 36px; padding: 0 10px; border-radius: 8px; background: #0c0816; color: #fff;
 
-      border: 1px solid rgba(255, 255, 255, 0.2); font-size: 15px; font-weight: 600;
+      border: 1px solid rgba(192, 132, 252, 0.3); font-size: 15px; font-weight: 600;
 
     }
 
     .music-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    .vol-slider { width: 82px; accent-color: #ff1a1a; cursor: pointer; }
+    .vol-slider { width: 82px; accent-color: #a855f7; cursor: pointer; }
 
     .custom-mp3-label {
 
       padding: 6px 10px; border-radius: 7px; border: 1px solid rgba(255, 255, 255, 0.2);
 
-      background: rgba(255, 255, 255, 0.05); color: #e5e7eb; font-family: 'Orbitron', sans-serif;
+      background: rgba(255, 255, 255, 0.05); color: #e9d5ff; font-family: 'Orbitron', sans-serif;
 
       font-size: 0.68rem; font-weight: 700; cursor: pointer;
 
     }
 
-    .eq-bars { display: inline-flex; align-items: flex-end; height: 14px; gap: 2px; }
-
-    .eq-bars span { width: 3px; height: 4px; background: var(--red); border-radius: 2px; }
-
-    .eq-bars.active span { animation: eqBounce 0.6s infinite ease-in-out alternate; }
-
-    .eq-bars.active span:nth-child(2) { animation-delay: 0.15s; }
-
-    .eq-bars.active span:nth-child(3) { animation-delay: 0.3s; }
+    /* Header */
 
     header { text-align: center; margin-bottom: 22px; }
 
     .brand-bar {
 
-      display: inline-flex; align-items: center; background: rgba(255, 20, 20, 0.12);
+      display: inline-flex; align-items: center; background: rgba(168, 85, 247, 0.14);
 
-      border: 1px solid var(--border); padding: 7px 17px; border-radius: 50px; margin-bottom: 12px;
+      border: 1px solid var(--border-strong); padding: 7px 17px; border-radius: 50px; margin-bottom: 12px;
 
-      box-shadow: 0 0 22px rgba(255, 26, 26, 0.22);
+      box-shadow: 0 0 24px rgba(168, 85, 247, 0.25);
 
     }
 
@@ -244,13 +270,13 @@
 
       width: 32px; height: 32px; margin-right: 10px;
 
-      filter: drop-shadow(0 0 10px rgba(255, 26, 26, 0.9));
+      filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.9));
 
-      animation: pulseGlow 2.4s infinite ease-in-out;
+      animation: pulseGlow 2.6s infinite ease-in-out;
 
     }
 
-    .brand-tag { font-family: 'Orbitron', sans-serif; font-size: 0.74rem; font-weight: 800; letter-spacing: 2px; color: #ff5252; text-transform: uppercase; }
+    .brand-tag { font-family: 'Orbitron', sans-serif; font-size: 0.74rem; font-weight: 800; letter-spacing: 2px; color: var(--purple-bright); text-transform: uppercase; }
 
     h1 {
 
@@ -264,17 +290,17 @@
 
       display: inline-block;
 
-      background: linear-gradient(90deg, #ff1a1a, #ff6b3d, #ff1a1a); background-size: 200% auto;
+      background: linear-gradient(90deg, #a855f7, #ec4899, #38bdf8, #a855f7); background-size: 200% auto;
 
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
 
-      animation: shineText 3.8s linear infinite;
+      animation: shineText 4.5s linear infinite;
 
     }
 
     .subtitle { color: var(--muted); font-size: clamp(0.94rem, 2.5vw, 1.08rem); font-weight: 600; max-width: 650px; margin: 0 auto 14px; }
 
-    /* Owner TikTok Card with Killers Gaming Logo */
+    /* Owner TikTok Card */
 
     .owner-wrap { display: flex; justify-content: center; margin-bottom: 14px; }
 
@@ -282,37 +308,37 @@
 
       display: inline-flex; align-items: center; gap: 13px; padding: 10px 18px 10px 12px;
 
-      border-radius: 14px; border: 1.5px solid #ff9f1c;
+      border-radius: 16px; border: 1.5px solid var(--purple-bright);
 
-      background: linear-gradient(135deg, rgba(255, 26, 26, 0.2), rgba(18, 18, 25, 0.96));
+      background: linear-gradient(135deg, rgba(147, 51, 234, 0.24), rgba(17, 12, 30, 0.96));
 
       color: #fff; text-decoration: none; text-align: left;
 
-      box-shadow: 0 0 24px rgba(255, 36, 36, 0.35), 0 0 12px rgba(255, 159, 28, 0.2);
+      box-shadow: 0 0 26px rgba(168, 85, 247, 0.35);
 
       transition: transform 0.18s ease, box-shadow 0.2s ease;
 
     }
 
-    .owner-card:hover { transform: translateY(-2px); box-shadow: 0 0 32px rgba(255, 36, 36, 0.55); }
+    .owner-card:hover { transform: translateY(-2px); box-shadow: 0 0 34px rgba(236, 72, 153, 0.5); }
 
     .owner-avatar {
 
-      width: 54px; height: 54px; border-radius: 12px; object-fit: cover; flex-shrink: 0;
+      width: 54px; height: 54px; border-radius: 13px; object-fit: cover; flex-shrink: 0;
 
-      border: 2px solid #ff9f1c; background: #141418;
+      border: 2px solid var(--purple-bright); background: #141020;
 
-      box-shadow: 0 0 14px rgba(255, 46, 46, 0.65);
+      box-shadow: 0 0 14px rgba(168, 85, 247, 0.65);
 
     }
 
     .owner-meta { display: flex; flex-direction: column; }
 
-    .owner-kicker { font-size: 0.72rem; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: #ffcf4d; }
+    .owner-kicker { font-size: 0.72rem; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: #f0abfc; }
 
     .owner-title { font-family: 'Orbitron', sans-serif; font-size: 0.96rem; font-weight: 900; color: #fff; }
 
-    .owner-handle { display: inline-flex; align-items: center; gap: 5px; font-size: 0.88rem; font-weight: 700; color: #00f2ea; }
+    .owner-handle { display: inline-flex; align-items: center; gap: 5px; font-size: 0.88rem; font-weight: 700; color: #38bdf8; }
 
     .badges-row { display: flex; justify-content: center; flex-wrap: wrap; }
 
@@ -320,29 +346,27 @@
 
       font-size: 0.75rem; font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase;
 
-      padding: 4px 11px; margin: 3px; border-radius: 4px;
+      padding: 4px 11px; margin: 3px; border-radius: 6px;
 
-      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14); color: #d1d5db;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14); color: #ddd6fe;
 
     }
 
-    .pill.red { background: rgba(255, 26, 26, 0.16); border-color: rgba(255, 26, 26, 0.45); color: #ff7a7a; }
+    .pill.purple { background: rgba(168, 85, 247, 0.18); border-color: rgba(192, 132, 252, 0.45); color: #e9d5ff; }
+
+    /* Aesthetic Glass Panels */
 
     .hud-panel {
 
       position: relative; background: var(--bg-panel); border: 1px solid var(--border);
 
-      border-radius: 14px; padding: 20px 16px; margin-bottom: 20px;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
 
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      border-radius: 16px; padding: 20px 16px; margin-bottom: 20px;
+
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 
     }
-
-    .hud-panel::before, .hud-panel::after { content: ''; position: absolute; width: 18px; height: 18px; border: 2px solid var(--red); pointer-events: none; }
-
-    .hud-panel::before { top: 0; left: 0; border-right: none; border-bottom: none; border-top-left-radius: 14px; }
-
-    .hud-panel::after { bottom: 0; right: 0; border-left: none; border-top: none; border-bottom-right-radius: 14px; }
 
     @media (min-width: 640px) { .hud-panel { padding: 26px 24px; } }
 
@@ -358,17 +382,121 @@
 
     .step-badge {
 
-      display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px;
+      display: inline-flex; align-items: center; justify-content: center; width: 25px; height: 25px;
 
-      margin-right: 9px; margin-left: 0; background: linear-gradient(135deg, var(--red), var(--red-dark));
+      margin-right: 9px; background: linear-gradient(135deg, var(--purple), var(--pink));
 
-      border-radius: 6px; font-size: 0.8rem; box-shadow: 0 0 10px rgba(255, 26, 26, 0.45);
+      border-radius: 7px; font-size: 0.8rem; box-shadow: 0 0 12px rgba(168, 85, 247, 0.5);
 
     }
 
     [dir="rtl"] .step-badge { margin-right: 0; margin-left: 9px; }
 
-    .hint-text { font-size: 0.84rem; color: #ff7a7a; font-weight: 700; }
+    .hint-text { font-size: 0.84rem; color: var(--purple-bright); font-weight: 700; }
+
+    /* Fun Features Row: Daily Spin & 15s Headshot Challenge */
+
+    .fun-grid { display: grid; grid-template-columns: 1fr; grid-gap: 14px; gap: 14px; margin-bottom: 20px; }
+
+    @media (min-width: 700px) { .fun-grid { grid-template-columns: 1fr 1.25fr; } }
+
+    .spin-card {
+
+      background: linear-gradient(145deg, rgba(88, 28, 135, 0.35), rgba(17, 12, 30, 0.95));
+
+      border: 1px solid var(--border-strong); border-radius: 16px; padding: 18px;
+
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+
+    }
+
+    .spin-result {
+
+      background: rgba(8, 5, 16, 0.8); border: 1px solid rgba(192, 132, 252, 0.25);
+
+      border-radius: 12px; padding: 12px; min-height: 76px;
+
+    }
+
+    .spin-title { font-family: 'Orbitron', sans-serif; font-size: 0.94rem; color: #f0abfc; margin-bottom: 3px; }
+
+    .spin-sub { font-size: 0.88rem; color: #d8b4fe; }
+
+    /* 15-Second Drag Headshot Mini-Game */
+
+    .arena-card {
+
+      background: linear-gradient(145deg, rgba(24, 15, 45, 0.94), rgba(10, 7, 18, 0.96));
+
+      border: 1px solid var(--border-strong); border-radius: 16px; padding: 18px;
+
+    }
+
+    .arena-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; font-family: 'Orbitron', sans-serif; font-size: 0.74rem; }
+
+    .arena-stat { padding: 4px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(192, 132, 252, 0.22); }
+
+    .arena-stage {
+
+      position: relative; height: 185px; border-radius: 12px; overflow: hidden;
+
+      background: radial-gradient(circle at 50% 45%, rgba(168, 85, 247, 0.16), #07050d 78%);
+
+      border: 1px solid rgba(192, 132, 252, 0.3); margin-bottom: 10px; user-select: none; -webkit-user-select: none;
+
+    }
+
+    .target-bot {
+
+      position: absolute; width: 46px; height: 68px; display: none; flex-direction: column; align-items: center;
+
+      transition: left 0.12s ease, top 0.12s ease; pointer-events: none;
+
+    }
+
+    .target-head {
+
+      width: 24px; height: 24px; border-radius: 50%; background: #ff2e4c;
+
+      border: 2px solid #fff; box-shadow: 0 0 14px rgba(255, 46, 76, 0.9);
+
+    }
+
+    .target-body {
+
+      width: 30px; height: 34px; margin-top: 3px; border-radius: 8px 8px 4px 4px;
+
+      background: rgba(192, 132, 252, 0.45); border: 1.5px solid #e9d5ff;
+
+    }
+
+    .hit-pop {
+
+      position: absolute; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 1.05rem;
+
+      pointer-events: none; animation: floatPop 0.65s ease-out forwards;
+
+    }
+
+    .arena-fire-pad {
+
+      position: absolute; right: 16px; bottom: 14px; width: 64px; height: 64px; border-radius: 50%;
+
+      background: radial-gradient(circle, #c084fc, #7e22ce); border: 2px solid #fff;
+
+      box-shadow: 0 0 22px rgba(168, 85, 247, 0.85); color: #fff;
+
+      font-family: 'Orbitron', sans-serif; font-size: 0.7rem; font-weight: 900;
+
+      display: flex; align-items: center; justify-content: center; cursor: grab; touch-action: none;
+
+    }
+
+    .arena-fire-pad:active { transform: scale(0.92); }
+
+    .arena-hint { position: absolute; left: 12px; bottom: 12px; font-size: 0.78rem; color: #d8b4fe; pointer-events: none; max-width: 58%; }
+
+    /* Brand Grid & Inputs */
 
     .brand-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-gap: 9px; gap: 9px; margin-bottom: 20px; }
 
@@ -380,7 +508,7 @@
 
       padding: 11px 6px; min-height: 62px; background: rgba(255, 255, 255, 0.04);
 
-      border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; color: #e5e7eb;
+      border: 1px solid rgba(192, 132, 252, 0.16); border-radius: 11px; color: #e9d5ff;
 
       font-size: 0.94rem; font-weight: 700; cursor: pointer; -webkit-appearance: none; appearance: none;
 
@@ -394,9 +522,9 @@
 
     .brand-btn.active {
 
-      background: linear-gradient(145deg, rgba(255, 26, 26, 0.3), rgba(140, 0, 0, 0.42));
+      background: linear-gradient(145deg, rgba(168, 85, 247, 0.34), rgba(236, 72, 153, 0.24));
 
-      border-color: var(--red); color: #fff; box-shadow: 0 0 16px rgba(255, 26, 26, 0.4);
+      border-color: var(--purple-bright); color: #fff; box-shadow: 0 0 18px rgba(168, 85, 247, 0.42);
 
     }
 
@@ -410,9 +538,9 @@
 
     .gaming-input, .gaming-select {
 
-      width: 100%; height: 48px; padding: 0 14px; background: #0c0d12;
+      width: 100%; height: 48px; padding: 0 14px; background: #0a0714;
 
-      border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 9px; color: #fff;
+      border: 1px solid rgba(192, 132, 252, 0.25); border-radius: 10px; color: #fff;
 
       font-size: 16px; font-weight: 600; outline: none; -webkit-appearance: none; appearance: none;
 
@@ -424,7 +552,7 @@
 
       content: ''; position: absolute; right: 15px; top: 50%; width: 10px; height: 10px; margin-top: -7px;
 
-      border-right: 2.5px solid #ff3b30; border-bottom: 2.5px solid #ff3b30; transform: rotate(45deg); pointer-events: none;
+      border-right: 2.5px solid var(--purple-bright); border-bottom: 2.5px solid var(--purple-bright); transform: rotate(45deg); pointer-events: none;
 
     }
 
@@ -432,9 +560,9 @@
 
     .gaming-select { padding-right: 38px; cursor: pointer; }
 
-    .gaming-select option { background: #111218; color: #fff; }
+    .gaming-select option { background: #110b22; color: #fff; }
 
-    .gaming-input:focus, .gaming-select:focus { border-color: var(--red); }
+    .gaming-input:focus, .gaming-select:focus { border-color: var(--purple-bright); }
 
     .mode-grid { display: grid; grid-template-columns: repeat(2, 1fr); grid-gap: 8px; gap: 8px; margin-bottom: 14px; }
 
@@ -444,31 +572,31 @@
 
     .mode-btn, .weapon-btn {
 
-      padding: 10px 10px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 10px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(192, 132, 252, 0.16);
 
-      border-radius: 8px; color: var(--muted); font-size: 0.86rem; font-weight: 700; text-transform: uppercase;
+      border-radius: 9px; color: var(--muted); font-size: 0.86rem; font-weight: 700; text-transform: uppercase;
 
       cursor: pointer; -webkit-appearance: none; appearance: none;
 
     }
 
-    .mode-btn.active { background: rgba(255, 26, 26, 0.24); border-color: var(--red); color: #fff; box-shadow: 0 0 12px rgba(255, 26, 26, 0.3); }
+    .mode-btn.active { background: rgba(168, 85, 247, 0.28); border-color: var(--purple-bright); color: #fff; box-shadow: 0 0 14px rgba(168, 85, 247, 0.35); }
 
-    .weapon-btn.active { background: rgba(255, 159, 28, 0.22); border-color: var(--orange); color: #fff; box-shadow: 0 0 12px rgba(255, 159, 28, 0.28); }
+    .weapon-btn.active { background: rgba(236, 72, 153, 0.24); border-color: var(--pink); color: #fff; box-shadow: 0 0 12px rgba(236, 72, 153, 0.3); }
 
     .btn-generate {
 
-      position: relative; width: 100%; padding: 17px 20px; border: none; border-radius: 10px;
+      position: relative; width: 100%; padding: 17px 20px; border: none; border-radius: 12px;
 
-      background: linear-gradient(90deg, #b80000 0%, #ff1a1a 50%, #b80000 100%); background-size: 200% auto;
+      background: linear-gradient(90deg, #7e22ce 0%, #a855f7 45%, #ec4899 100%); background-size: 200% auto;
 
-      color: #fff; font-family: 'Orbitron', sans-serif; font-size: clamp(0.95rem, 3.2vw, 1.16rem);
+      color: #fff; font-family: 'Orbitron', sans-serif; font-size: clamp(0.95rem, 3.2vw, 1.15rem);
 
       font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; cursor: pointer;
 
       -webkit-appearance: none; appearance: none; overflow: hidden;
 
-      box-shadow: 0 0 28px rgba(255, 26, 26, 0.6), 0 8px 20px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 0 28px rgba(168, 85, 247, 0.55), 0 8px 20px rgba(0, 0, 0, 0.6);
 
       display: flex; align-items: center; justify-content: center;
 
@@ -484,11 +612,13 @@
 
       background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
 
-      transform: skewX(-25deg); animation: sweep 3s infinite ease-in-out; pointer-events: none;
+      transform: skewX(-25deg); animation: sweep 3.2s infinite ease-in-out; pointer-events: none;
 
     }
 
     .btn-generate:active { transform: scale(0.98); }
+
+    /* Results & Sensitivity Bars */
 
     .results-box { display: none; animation: fadeSlideUp 0.35s ease-out; }
 
@@ -500,35 +630,47 @@
 
     .spec-chips { display: flex; flex-wrap: wrap; }
 
-    .spec-chip { padding: 4px 10px; margin: 3px 6px 3px 0; background: rgba(255, 26, 26, 0.16); border: 1px solid rgba(255, 26, 26, 0.42); border-radius: 6px; font-size: 0.82rem; font-weight: 700; color: #ffd4d4; }
+    .spec-chip { padding: 4px 10px; margin: 3px 6px 3px 0; background: rgba(168, 85, 247, 0.18); border: 1px solid rgba(192, 132, 252, 0.42); border-radius: 6px; font-size: 0.82rem; font-weight: 700; color: #f3e8ff; }
 
-    .spec-chip.cyan { background: rgba(0, 229, 255, 0.12); border-color: rgba(0, 229, 255, 0.4); color: var(--cyan); }
+    .spec-chip.pink { background: rgba(236, 72, 153, 0.16); border-color: rgba(236, 72, 153, 0.45); color: #fbcfe8; }
+
+    .power-meter {
+
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+
+      background: rgba(168, 85, 247, 0.12); border: 1px solid rgba(192, 132, 252, 0.32);
+
+      border-radius: 10px; padding: 10px 14px; margin-bottom: 14px;
+
+    }
+
+    .power-score { font-family: 'Orbitron', sans-serif; font-size: 1.05rem; font-weight: 900; color: #f0abfc; }
 
     .sens-grid { display: grid; grid-template-columns: 1fr; grid-gap: 12px; gap: 12px; margin-bottom: 16px; }
 
     @media (min-width: 600px) { .sens-grid { grid-template-columns: repeat(2, 1fr); } }
 
-    .sens-card { background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 13px 15px; }
+    .sens-card { background: var(--bg-card); border: 1px solid rgba(192, 132, 252, 0.14); border-radius: 12px; padding: 13px 15px; }
 
     .sens-top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
 
     .sens-label { font-family: 'Orbitron', sans-serif; font-size: 0.88rem; font-weight: 700; text-transform: uppercase; display: flex; align-items: center; }
 
-    .sens-dot { width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 8px var(--red); }
+    .sens-dot { width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--purple-bright); box-shadow: 0 0 8px var(--purple); }
 
-    .sens-val { font-family: 'Orbitron', sans-serif; font-size: 1.48rem; font-weight: 900; color: #ff3b30; }
+    .sens-val { font-family: 'Orbitron', sans-serif; font-size: 1.48rem; font-weight: 900; color: #e879f9; }
 
     .sens-max { font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-left: 3px; }
 
     .bar-track { width: 100%; height: 9px; background: rgba(255, 255, 255, 0.08); border-radius: 99px; overflow: hidden; }
 
-    .bar-fill { height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, #990000, #ff1a1a, #ff7a3d); transition: width 0.65s ease-out; }
+    .bar-fill { height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, #7e22ce, #c084fc, #ec4899); transition: width 0.65s ease-out; }
 
     .fire-sim-box {
 
       display: grid; grid-template-columns: 1fr; grid-gap: 14px; gap: 14px;
 
-      background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px;
+      background: var(--bg-card); border: 1px solid rgba(192, 132, 252, 0.14); border-radius: 12px;
 
       padding: 14px; margin-bottom: 16px; align-items: center;
 
@@ -540,9 +682,9 @@
 
       position: relative; width: 100%; height: 132px; border-radius: 10px; overflow: hidden;
 
-      background: radial-gradient(circle at 65% 65%, rgba(255, 26, 26, 0.2), #090a10 70%);
+      background: radial-gradient(circle at 65% 65%, rgba(168, 85, 247, 0.25), #090612 72%);
 
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(192, 132, 252, 0.22);
 
     }
 
@@ -558,9 +700,9 @@
 
       position: absolute; bottom: 16px; right: 20px; width: 54px; height: 54px; border-radius: 50%;
 
-      background: radial-gradient(circle, rgba(255, 50, 50, 0.9), rgba(160, 0, 0, 0.75));
+      background: radial-gradient(circle, rgba(192, 132, 252, 0.92), rgba(107, 33, 168, 0.85));
 
-      border: 2px solid #fff; box-shadow: 0 0 18px rgba(255, 26, 26, 0.85);
+      border: 2px solid #fff; box-shadow: 0 0 18px rgba(168, 85, 247, 0.85);
 
       display: flex; align-items: center; justify-content: center; font-family: 'Orbitron', sans-serif;
 
@@ -568,7 +710,7 @@
 
     }
 
-    .fire-slider { width: 100%; accent-color: #ff1a1a; cursor: pointer; margin: 8px 0; }
+    .fire-slider { width: 100%; accent-color: #a855f7; cursor: pointer; margin: 8px 0; }
 
     .actions-grid { display: grid; grid-template-columns: repeat(2, 1fr); grid-gap: 9px; gap: 9px; margin-bottom: 16px; }
 
@@ -578,25 +720,25 @@
 
       grid-column: span 2;
 
-      padding: 13px 14px; border: 1px solid #ff3b30; border-radius: 10px;
+      padding: 13px 14px; border: 1px solid var(--purple-bright); border-radius: 10px;
 
-      background: linear-gradient(135deg, #ff1a1a, #b30000); color: #fff;
+      background: linear-gradient(135deg, #9333ea, #db2777); color: #fff;
 
       font-family: 'Orbitron', sans-serif; font-size: 0.86rem; font-weight: 800; letter-spacing: 1px;
 
       text-transform: uppercase; cursor: pointer; -webkit-appearance: none; appearance: none;
 
-      box-shadow: 0 0 20px rgba(255, 26, 26, 0.45);
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.45);
 
     }
 
     @media (min-width: 640px) { .btn-copy { grid-column: span 1; } }
 
-    .btn-copy.copied { background: linear-gradient(135deg, #16a34a, #15803d); border-color: #22c55e; }
+    .btn-copy.copied { background: linear-gradient(135deg, #16a34a, #0d9488); border-color: #34d399; }
 
     .btn-secondary {
 
-      padding: 12px 10px; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 10px;
+      padding: 12px 10px; border: 1px solid rgba(192, 132, 252, 0.25); border-radius: 10px;
 
       background: rgba(255, 255, 255, 0.05); color: #fff;
 
@@ -604,9 +746,9 @@
 
     }
 
-    .btn-secondary.accent { border-color: var(--orange); color: var(--orange); }
+    .btn-secondary.accent { border-color: var(--pink); color: #f9a8d4; }
 
-    .cal-title { font-family: 'Orbitron', sans-serif; font-size: 0.82rem; color: var(--orange); text-transform: uppercase; margin-bottom: 8px; }
+    .cal-title { font-family: 'Orbitron', sans-serif; font-size: 0.82rem; color: #f0abfc; text-transform: uppercase; margin-bottom: 8px; }
 
     .cal-row { display: flex; flex-wrap: wrap; margin-bottom: 12px; }
 
@@ -614,25 +756,25 @@
 
       padding: 7px 12px; margin: 3px 6px 3px 0; border-radius: 99px;
 
-      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(192, 132, 252, 0.22);
 
-      color: #e5e7eb; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+      color: #ede9fe; font-size: 0.84rem; font-weight: 700; cursor: pointer;
 
     }
 
-    .cal-btn:hover { border-color: var(--orange); color: var(--orange); }
+    .cal-btn:hover { border-color: var(--pink); color: #f9a8d4; }
 
     .dpi-box, .drag-tip-box {
 
       padding: 12px 14px; border-radius: 10px; margin-top: 10px; font-size: 0.92rem;
 
-      background: rgba(255, 159, 28, 0.08); border: 1px solid rgba(255, 159, 28, 0.35);
+      background: rgba(236, 72, 153, 0.08); border: 1px solid rgba(236, 72, 153, 0.32);
 
     }
 
-    .drag-tip-box { background: rgba(0, 229, 255, 0.07); border-color: rgba(0, 229, 255, 0.3); }
+    .drag-tip-box { background: rgba(56, 189, 248, 0.08); border-color: rgba(56, 189, 248, 0.3); }
 
-    .dpi-box strong { color: var(--orange); }
+    .dpi-box strong { color: #f9a8d4; }
 
     .drag-tip-box strong { color: var(--cyan); }
 
@@ -640,7 +782,7 @@
 
     .saved-item {
 
-      background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 10px;
+      background: var(--bg-card); border: 1px solid rgba(192, 132, 252, 0.16); border-radius: 10px;
 
       padding: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
 
@@ -654,9 +796,9 @@
 
     .del-btn {
 
-      padding: 5px 9px; border-radius: 6px; border: 1px solid rgba(255, 36, 36, 0.45);
+      padding: 5px 9px; border-radius: 6px; border: 1px solid rgba(236, 72, 153, 0.45);
 
-      background: rgba(255, 36, 36, 0.14); color: #ff8585; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+      background: rgba(236, 72, 153, 0.14); color: #f9a8d4; font-size: 0.76rem; font-weight: 700; cursor: pointer;
 
     }
 
@@ -664,7 +806,7 @@
 
     .creator-card {
 
-      background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 11px;
+      background: var(--bg-card); border: 1px solid rgba(192, 132, 252, 0.16); border-radius: 12px;
 
       padding: 14px; cursor: pointer; text-align: left; color: #fff;
 
@@ -672,13 +814,13 @@
 
     }
 
-    .creator-card:hover { border-color: var(--red); transform: translateY(-2px); }
+    .creator-card:hover { border-color: var(--purple-bright); transform: translateY(-2px); }
 
     .creator-card.active {
 
-      border-color: var(--red); background: linear-gradient(145deg, rgba(255, 26, 26, 0.24), rgba(20, 20, 28, 0.96));
+      border-color: var(--purple-bright); background: linear-gradient(145deg, rgba(168, 85, 247, 0.28), rgba(22, 15, 38, 0.96));
 
-      box-shadow: 0 0 18px rgba(255, 26, 26, 0.35);
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.38);
 
     }
 
@@ -686,7 +828,7 @@
 
     .creator-name { font-family: 'Orbitron', sans-serif; font-size: 0.98rem; font-weight: 800; color: #fff; margin-bottom: 3px; }
 
-    .creator-role { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: #ff6b6b; letter-spacing: 0.8px; margin-bottom: 6px; }
+    .creator-role { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: #f0abfc; letter-spacing: 0.8px; margin-bottom: 6px; }
 
     .creator-mini { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
 
@@ -696,19 +838,19 @@
 
       padding: 11px 10px; border-radius: 9px; background: rgba(255, 255, 255, 0.04);
 
-      border: 1px solid rgba(255, 255, 255, 0.14); color: var(--muted);
+      border: 1px solid rgba(192, 132, 252, 0.18); color: var(--muted);
 
       font-family: 'Orbitron', sans-serif; font-size: 0.82rem; font-weight: 700; cursor: pointer;
 
     }
 
-    .os-btn.active { background: rgba(255, 26, 26, 0.22); border-color: var(--red); color: #fff; }
+    .os-btn.active { background: rgba(168, 85, 247, 0.24); border-color: var(--purple-bright); color: #fff; }
 
     .tips-grid { display: grid; grid-template-columns: 1fr; grid-gap: 10px; gap: 10px; }
 
     @media (min-width: 640px) { .tips-grid { grid-template-columns: repeat(2, 1fr); } }
 
-    .tip-card { background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 10px; padding: 13px 14px; }
+    .tip-card { background: var(--bg-card); border: 1px solid rgba(192, 132, 252, 0.12); border-radius: 10px; padding: 13px 14px; }
 
     .tip-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
 
@@ -716,25 +858,25 @@
 
     .toggle-badge { padding: 2px 9px; border-radius: 99px; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; }
 
-    .toggle-badge.off { background: rgba(255, 36, 36, 0.18); border: 1px solid #ff3b30; color: #ff7a7a; }
+    .toggle-badge.off { background: rgba(236, 72, 153, 0.18); border: 1px solid #ec4899; color: #f9a8d4; }
 
     .toggle-badge.on { background: rgba(34, 197, 94, 0.18); border: 1px solid #22c55e; color: #4ade80; }
 
-    .toggle-badge.set { background: rgba(255, 159, 28, 0.18); border: 1px solid #ff9f1c; color: #ffbf69; }
+    .toggle-badge.set { background: rgba(168, 85, 247, 0.2); border: 1px solid #c084fc; color: #e9d5ff; }
 
-    .tip-path { font-size: 0.82rem; color: #ff8585; font-weight: 700; margin-bottom: 4px; }
+    .tip-path { font-size: 0.82rem; color: #d8b4fe; font-weight: 700; margin-bottom: 4px; }
 
-    .tip-desc { font-size: 0.9rem; color: #d1d5db; }
+    .tip-desc { font-size: 0.9rem; color: #ddd6fe; }
 
     footer { text-align: center; color: #9ca3af; font-size: 0.88rem; margin-top: 16px; }
 
-    footer a { color: #ff5252; font-weight: 700; text-decoration: none; }
+    footer a { color: var(--purple-bright); font-weight: 700; text-decoration: none; }
 
     .toast {
 
       position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(90px);
 
-      background: #121218; border: 1px solid #22c55e; color: #fff; padding: 11px 22px; border-radius: 50px;
+      background: #140d24; border: 1px solid var(--purple-bright); color: #fff; padding: 11px 22px; border-radius: 50px;
 
       font-family: 'Orbitron', sans-serif; font-size: 0.78rem; font-weight: 700; opacity: 0; transition: 0.25s; z-index: 200; pointer-events: none;
 
@@ -742,7 +884,7 @@
 
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    @keyframes pulseGlow { 0%, 100% { filter: drop-shadow(0 0 8px rgba(255, 26, 26, 0.75)); } 50% { filter: drop-shadow(0 0 18px rgba(255, 60, 40, 1)); } }
+    @keyframes pulseGlow { 0%, 100% { filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.75)); } 50% { filter: drop-shadow(0 0 18px rgba(236, 72, 153, 0.95)); } }
 
     @keyframes shineText { to { background-position: 200% center; } }
 
@@ -750,7 +892,7 @@
 
     @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 
-    @keyframes eqBounce { from { height: 4px; } to { height: 14px; } }
+    @keyframes floatPop { 0% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-34px) scale(1.18); } }
 
   </style>
 
@@ -770,7 +912,7 @@
 
   <main class="container" id="mainContainer">
 
-    <!-- Top Language & Sound Effects Bar -->
+    <!-- Top Language & Sound Controls -->
 
     <div class="top-utility">
 
@@ -792,33 +934,67 @@
 
     </div>
 
-    <!-- Built-In Pro Gaming Background Music Player -->
+    <!-- Aesthetic Music Hub: Official Billie Eilish Spotify Embed + Dark Chill / My MP3 -->
 
-    <div class="music-bar">
+    <div class="music-hub">
 
-      <div class="music-left">
+      <div class="music-tabs">
 
-        <button type="button" id="bgmPlayBtn" class="btn-bgm">&#9654; Play Music</button>
+        <div class="music-tab-group" id="musicModeTabs">
 
-        <div class="eq-bars" id="eqBars"><span></span><span></span><span></span></div>
+          <button type="button" class="music-tab active" data-mtab="spotify">Billie Eilish (Spotify)</button>
 
-        <select id="trackSelect" class="track-select" aria-label="Background Music Track">
+          <button type="button" class="music-tab" data-mtab="chill">Dark Aesthetic Beats / My MP3</button>
 
-          <option value="0">Neon Phonk (128 BPM)</option>
+        </div>
 
-          <option value="1">Cyber Lobby (110 BPM)</option>
-
-          <option value="2">Booyah Rush (138 BPM)</option>
-
-        </select>
+        <span class="hint-text" style="font-size:0.74rem;">Vibe Mode</span>
 
       </div>
 
-      <div class="music-right">
+      <div id="spotifyPanel" class="spotify-wrap">
 
-        <input type="range" id="bgmVolSlider" class="vol-slider" min="5" max="100" value="45" aria-label="Music Volume" />
+        <iframe
 
-        <label class="custom-mp3-label">+ My MP3<input type="file" id="customAudioInput" accept="audio/*" style="display:none;" /></label>
+          title="Billie Eilish on Spotify"
+
+          src="https://open.spotify.com/embed/artist/6qqNVTkY8uBg9cP3Jd7DAH?utm_source=generator&theme=0"
+
+          height="152"
+
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+
+          loading="lazy">
+
+        </iframe>
+
+      </div>
+
+      <div id="chillPanel" class="chill-bar">
+
+        <div class="music-left">
+
+          <button type="button" id="bgmPlayBtn" class="btn-bgm">&#9654; Play Chill</button>
+
+          <select id="trackSelect" class="track-select" aria-label="Dark Aesthetic Track">
+
+            <option value="0">Midnight Velvet (86 BPM)</option>
+
+            <option value="1">Purple Ocean (92 BPM)</option>
+
+            <option value="2">Shadow Lobby (82 BPM)</option>
+
+          </select>
+
+        </div>
+
+        <div class="music-right">
+
+          <input type="range" id="bgmVolSlider" class="vol-slider" min="5" max="100" value="48" aria-label="Music Volume" />
+
+          <label class="custom-mp3-label">+ My MP3<input type="file" id="customAudioInput" accept="audio/*" style="display:none;" /></label>
+
+        </div>
 
       </div>
 
@@ -830,19 +1006,19 @@
 
         <svg class="garena-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="King Free Fire Emblem">
 
-          <path d="M32 4L56 15V33C56 46.8 45.8 56.9 32 60C18.2 56.9 8 46.8 8 33V15L32 4Z" fill="url(#gGrad)" stroke="#FF5E5E" stroke-width="2.5"/>
+          <path d="M32 4L56 15V33C56 46.8 45.8 56.9 32 60C18.2 56.9 8 46.8 8 33V15L32 4Z" fill="url(#pGrad)" stroke="#E9D5FF" stroke-width="2.5"/>
 
           <path d="M32 14C23.5 14 17 20.6 17 29.5C17 38.7 23.8 45 32.8 45C40.4 45 45.8 40.2 46.6 33H33.5V27.8H51.5C51.8 29.3 52 30.8 52 32.5C52 44 43.8 51.5 32.6 51.5C20.5 51.5 11.5 42.3 11.5 29.6C11.5 17.5 20.4 8.5 32.2 8.5C38.8 8.5 44.3 11.1 48 15.6L42.8 20.1C40.1 16.5 36.4 14 32 14Z" fill="#FFFFFF"/>
 
-          <path d="M29 22L36 16L34 25L41 26L30 37L32 28L25 27L29 22Z" fill="#FFD166"/>
+          <path d="M29 22L36 16L34 25L41 26L30 37L32 28L25 27L29 22Z" fill="#F0ABFC"/>
 
           <defs>
 
-            <linearGradient id="gGrad" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+            <linearGradient id="pGrad" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
 
-              <stop stop-color="#FF2E2E"/>
+              <stop stop-color="#A855F7"/>
 
-              <stop offset="1" stop-color="#8A0000"/>
+              <stop offset="1" stop-color="#581C87"/>
 
             </linearGradient>
 
@@ -856,9 +1032,9 @@
 
       <h1>KING FREE FIRE <span class="highlight" id="tHeadline">SENSITIVITY GENERATOR</span></h1>
 
-      <p class="subtitle" id="tSubtitle">Best 0–200 headshot sensitivity for iPhone &amp; Android, weapon drag modes, White444 &amp; B2K presets, and smooth FPS phone settings.</p>
+      <p class="subtitle" id="tSubtitle">Aesthetic 0–200 headshot sensitivity, 15s Red-Number Aim Trainer, Daily Pro Spin, White444 &amp; B2K presets, and iPhone/Android FPS tips.</p>
 
-      <!-- Owner TikTok Card with Killers Gaming Logo (auto-uses uploaded tiktok-logo.jpg/png or built-in shield fallback) -->
+      <!-- Owner TikTok Card -->
 
       <div class="owner-wrap">
 
@@ -868,19 +1044,19 @@
 
           <svg id="ownerLogoSvg" class="owner-avatar" style="display:none;padding:3px;" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 
-            <path d="M40 8L66 19V42C66 57 54 68 40 73C26 68 14 57 14 42V19L40 8Z" fill="#0d0d12" stroke="#d91e41" stroke-width="4"/>
+            <path d="M40 8L66 19V42C66 57 54 68 40 73C26 68 14 57 14 42V19L40 8Z" fill="#0d0816" stroke="#c084fc" stroke-width="4"/>
 
-            <path d="M40 12L61 21V41C61 53 51 63 40 67V12Z" fill="rgba(247,209,71,0.18)"/>
+            <path d="M40 12L61 21V41C61 53 51 63 40 67V12Z" fill="rgba(236,72,153,0.2)"/>
 
-            <path d="M31 20C27 12 37 6 42 15C47 10 54 16 49 25C54 30 52 40 46 43L44 48H35L33 43C26 40 25 27 31 20Z" fill="#f7d147" stroke="#d91e41" stroke-width="2"/>
+            <path d="M31 20C27 12 37 6 42 15C47 10 54 16 49 25C54 30 52 40 46 43L44 48H35L33 43C26 40 25 27 31 20Z" fill="#f0abfc" stroke="#a855f7" stroke-width="2"/>
 
             <circle cx="35" cy="30" r="3" fill="#ffffff"/>
 
-            <circle cx="44" cy="30" r="2.2" fill="#0d0d12"/>
+            <circle cx="44" cy="30" r="2.2" fill="#0d0816"/>
 
-            <rect x="11" y="45" width="58" height="16" rx="4" fill="#141418" stroke="#f7d147" stroke-width="1.5"/>
+            <rect x="11" y="45" width="58" height="16" rx="4" fill="#140d24" stroke="#c084fc" stroke-width="1.5"/>
 
-            <text x="40" y="56" text-anchor="middle" fill="#f7d147" font-family="sans-serif" font-size="9.5" font-weight="900">KILLERS</text>
+            <text x="40" y="56" text-anchor="middle" fill="#f0abfc" font-family="sans-serif" font-size="9.5" font-weight="900">KILLERS</text>
 
           </svg>
 
@@ -906,15 +1082,91 @@
 
       <div class="badges-row">
 
-        <span class="pill red">0–200 Scale</span>
+        <span class="pill purple">0–200 Scale</span>
+
+        <span class="pill">15s Aim Trainer</span>
 
         <span class="pill">White444 &amp; B2K</span>
-
-        <span class="pill">Pro BGM &amp; SFX</span>
 
       </div>
 
     </header>
+
+    <!-- FUN INTERACTIVE SECTION: DAILY SPIN + 15s HEADSHOT MINI-GAME -->
+
+    <div class="fun-grid">
+
+      <!-- Daily Pro Spin -->
+
+      <div class="spin-card">
+
+        <div>
+
+          <div class="section-title" style="margin-bottom:6px;"><span class="step-badge">&#127922;</span> <span id="tSpinTitle">Daily Pro Loadout Spin</span></div>
+
+          <p class="creator-mini" style="margin-bottom:10px;">Tap Spin for a random 1v1 weapon challenge &amp; instant sensitivity boost!</p>
+
+          <div class="spin-result" id="spinResultBox">
+
+            <div class="spin-title">Ready to Spin</div>
+
+            <div class="spin-sub">Tap below to roll your match challenge.</div>
+
+          </div>
+
+        </div>
+
+        <button type="button" id="spinBtn" class="btn-generate" style="padding:13px 16px;font-size:0.86rem;">
+
+          <span>SPIN PRO CHALLENGE</span>
+
+        </button>
+
+      </div>
+
+      <!-- 15-Second One-Tap Headshot Mini-Game -->
+
+      <div class="arena-card">
+
+        <div class="section-head" style="margin-bottom:8px;">
+
+          <div class="section-title"><span class="step-badge">&#127919;</span> <span id="tArenaTitle">15s Headshot Drag Trainer</span></div>
+
+          <button type="button" id="arenaStartBtn" class="btn-secondary" style="padding:6px 12px;">Start Game</button>
+
+        </div>
+
+        <div class="arena-stats">
+
+          <span class="arena-stat">Time: <strong id="arenaTime">15s</strong></span>
+
+          <span class="arena-stat">Score: <strong id="arenaScore">0</strong></span>
+
+          <span class="arena-stat">HS: <strong id="arenaHs">0</strong></span>
+
+          <span class="arena-stat">Best: <strong id="arenaBest">0</strong></span>
+
+        </div>
+
+        <div class="arena-stage" id="arenaStage">
+
+          <div class="target-bot" id="arenaTarget">
+
+            <div class="target-head"></div>
+
+            <div class="target-body"></div>
+
+          </div>
+
+          <div class="arena-hint" id="arenaHint">Tap <strong>Start Game</strong>, then swipe UP on the purple FIRE button to land red headshots!</div>
+
+          <div class="arena-fire-pad" id="arenaFirePad">FIRE</div>
+
+        </div>
+
+      </div>
+
+    </div>
 
     <!-- SECTION 1: PHONE SENSITIVITY GENERATOR -->
 
@@ -1096,9 +1348,17 @@
 
           <span class="spec-chip" id="resFireBtn">Fire Button: 45%</span>
 
-          <span class="spec-chip cyan" id="resGraphicsChip">Smooth + High FPS</span>
+          <span class="spec-chip pink" id="resGraphicsChip">Smooth + High FPS</span>
 
         </div>
+
+      </div>
+
+      <div class="power-meter">
+
+        <span class="creator-mini" style="color:#e9d5ff;">Headshot Drag Potential</span>
+
+        <span class="power-score" id="resPowerScore">96% RED NUMBER RATING</span>
 
       </div>
 
@@ -1176,7 +1436,7 @@
 
     </section>
 
-    <!-- SECTION 2: FAMOUS CREATORS SENSITIVITY PRESETS -->
+    <!-- FAMOUS CREATORS SENSITIVITY PRESETS -->
 
     <section class="hud-panel">
 
@@ -1198,7 +1458,7 @@
 
     </section>
 
-    <!-- SECTION 3: IPHONE & ANDROID SETTINGS TOGGLES -->
+    <!-- IPHONE & ANDROID SETTINGS TOGGLES -->
 
     <section class="hud-panel">
 
@@ -1224,7 +1484,7 @@
 
     <footer>
 
-      Website Owner: <a href="https://www.tiktok.com/@ff_edit155?_r=1&_t=ZG-9CIXniXt8QT" target="_blank" rel="noopener noreferrer">Killers Gaming (@ff_edit155)</a> &bull; KING FREE FIRE Sensitivity &amp; FPS Hub (0–200 Scale).
+      Website Owner: <a href="https://www.tiktok.com/@ff_edit155?_r=1&_t=ZG-9CIXniXt8QT" target="_blank" rel="noopener noreferrer">Killers Gaming (@ff_edit155)</a> &bull; KING FREE FIRE Aesthetic Edition (0–200 Scale).
 
     </footer>
 
@@ -1236,17 +1496,11 @@
 
     (function () {
 
-      // Load Owner TikTok Logo (tries uploaded tiktok-logo.jpg/png/jpeg/webp, falls back to built-in Killers Gaming SVG)
+      // Load Owner TikTok Logo
 
       var logoCandidates = ['./tiktok-logo.jpg', './tiktok-logo.png', './tiktok-logo.jpeg', './tiktok-logo.webp'];
 
-      var logoTry = 0;
-
-      var ownerImg = document.getElementById('ownerLogoImg');
-
-      var ownerSvg = document.getElementById('ownerLogoSvg');
-
-      var ownerImgReady = false;
+      var logoTry = 0, ownerImg = document.getElementById('ownerLogoImg'), ownerSvg = document.getElementById('ownerLogoSvg'), ownerImgReady = false;
 
       ownerImg.onload = function () { ownerImgReady = true; };
 
@@ -1254,29 +1508,21 @@
 
         logoTry += 1;
 
-        if (logoTry < logoCandidates.length) {
+        if (logoTry < logoCandidates.length) ownerImg.src = logoCandidates[logoTry];
 
-          ownerImg.src = logoCandidates[logoTry];
-
-        } else {
-
-          ownerImg.style.display = 'none';
-
-          ownerSvg.style.display = 'inline-block';
-
-        }
+        else { ownerImg.style.display = 'none'; ownerSvg.style.display = 'inline-block'; }
 
       };
 
       /* ===========================================================
 
-         WEB AUDIO SFX + 3 PRO BUILT-IN GAMING INSTRUMENTAL TRACKS
+         MODERN SOFT UI AUDIO ENGINE (APPLE / AAA TACTILE FEEL)
 
          =========================================================== */
 
       var soundEnabled = true, audioCtx = null, noiseBuf = null, bgmMaster = null;
 
-      var bgmPlaying = false, bgmTimer = null, bgmStep = 0, currentTrack = 0, bgmVol = 0.45;
+      var bgmPlaying = false, bgmTimer = null, bgmStep = 0, currentTrack = 0, bgmVol = 0.48;
 
       var customAudioEl = null, usingCustomAudio = false;
 
@@ -1300,7 +1546,7 @@
 
           bgmMaster = audioCtx.createGain();
 
-          bgmMaster.gain.value = bgmVol * 0.42;
+          bgmMaster.gain.value = bgmVol * 0.36;
 
           bgmMaster.connect(audioCtx.destination);
 
@@ -1308,7 +1554,7 @@
 
         if (!noiseBuf) {
 
-          noiseBuf = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * 0.3), audioCtx.sampleRate);
+          noiseBuf = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * 0.25), audioCtx.sampleRate);
 
           var data = noiseBuf.getChannelData(0);
 
@@ -1320,29 +1566,59 @@
 
       }
 
-      function playTone(freq, endFreq, dur, type, vol, delay) {
+      function softSine(freq, endFreq, dur, vol, delay) {
 
-        var ctx = ensureCtx(false);
-
-        if (!ctx) return;
+        var ctx = ensureCtx(false); if (!ctx) return;
 
         try {
 
-          var now = ctx.currentTime + (delay || 0), osc = ctx.createOscillator(), gain = ctx.createGain();
+          var now = ctx.currentTime + (delay || 0);
 
-          osc.type = type || 'triangle';
+          var osc = ctx.createOscillator(), flt = ctx.createBiquadFilter(), g = ctx.createGain();
+
+          osc.type = 'sine';
 
           osc.frequency.setValueAtTime(freq, now);
 
-          if (endFreq && endFreq !== freq) osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + dur);
+          if (endFreq && endFreq !== freq) osc.frequency.exponentialRampToValueAtTime(Math.max(30, endFreq), now + dur);
 
-          gain.gain.setValueAtTime(vol || 0.08, now);
+          flt.type = 'lowpass'; flt.frequency.value = 1800;
 
-          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          g.gain.setValueAtTime(0.001, now);
 
-          osc.connect(gain); gain.connect(ctx.destination);
+          g.gain.linearRampToValueAtTime(vol || 0.05, now + 0.004);
 
-          osc.start(now); osc.stop(now + dur);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+
+          osc.connect(flt); flt.connect(g); g.connect(ctx.destination);
+
+          osc.start(now); osc.stop(now + dur + 0.01);
+
+        } catch (e) {}
+
+      }
+
+      function softAirTick(vol) {
+
+        var ctx = ensureCtx(false); if (!ctx || !noiseBuf) return;
+
+        try {
+
+          var now = ctx.currentTime, src = ctx.createBufferSource();
+
+          src.buffer = noiseBuf;
+
+          var flt = ctx.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.value = 2600; flt.Q.value = 1.8;
+
+          var g = ctx.createGain();
+
+          g.gain.setValueAtTime(vol || 0.025, now);
+
+          g.gain.exponentialRampToValueAtTime(0.0008, now + 0.018);
+
+          src.connect(flt); flt.connect(g); g.connect(ctx.destination);
+
+          src.start(now); src.stop(now + 0.02);
 
         } catch (e) {}
 
@@ -1350,193 +1626,179 @@
 
       var SFX = {
 
-        click: function () { playTone(680, 420, 0.055, 'triangle', 0.07, 0); },
+        // Modern damped iOS haptic/glass click (zero 2008 arcade beep!)
 
-        tab: function () { playTone(520, 740, 0.07, 'sine', 0.06, 0); },
+        click: function () { softSine(175, 72, 0.028, 0.06, 0); softAirTick(0.022); },
 
-        generate: function () { playTone(280, 880, 0.16, 'sawtooth', 0.06, 0); playTone(880, 1240, 0.14, 'triangle', 0.07, 0.1); },
+        tab: function () { softSine(240, 320, 0.045, 0.045, 0); softAirTick(0.015); },
 
-        creator: function () { playTone(440, 660, 0.08, 'triangle', 0.07, 0); playTone(660, 990, 0.11, 'sine', 0.07, 0.07); },
+        generate: function () {
 
-        success: function () { playTone(760, 760, 0.07, 'sine', 0.07, 0); playTone(1040, 1180, 0.11, 'triangle', 0.08, 0.065); }
+          softSine(110, 55, 0.22, 0.075, 0);
 
-      };
+          softSine(523.25, 523.25, 0.22, 0.035, 0.04);
 
-      var TRACKS = [
+          softSine(659.25, 659.25, 0.26, 0.035, 0.09);
 
-        {
-
-          name: 'Neon Phonk (128 BPM)', bpm: 128,
-
-          kick:  [1,0,0,0, 0,0,1,0, 0,0,1,0, 0,0,0,0],
-
-          snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
-
-          hat:   [1,0,1,1, 1,0,1,0, 1,1,1,0, 1,0,1,1],
-
-          bass:  [73.4,0,0,73.4, 0,0,87.3,0, 65.4,0,0,65.4, 0,82.4,0,0],
-
-          lead:  [293.7,0,349.2,0, 329.6,0,261.6,0, 293.7,0,440,0, 392,0,349.2,0],
-
-          leadType: 'triangle'
+          softSine(783.99, 783.99, 0.30, 0.035, 0.14);
 
         },
 
-        {
+        creator: function () {
 
-          name: 'Cyber Lobby (110 BPM)', bpm: 110,
+          softSine(440, 440, 0.14, 0.04, 0);
 
-          kick:  [1,0,0,1, 0,0,0,0, 1,0,1,0, 0,0,0,0],
-
-          snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1],
-
-          hat:   [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,1,1,0],
-
-          bass:  [82.4,0,0,0, 82.4,0,98,0, 73.4,0,0,0, 65.4,0,73.4,0],
-
-          lead:  [329.6,493.9,392,493.9, 329.6,493.9,392,493.9, 293.7,440,349.2,440, 261.6,392,329.6,392],
-
-          leadType: 'sine'
+          softSine(659.25, 659.25, 0.22, 0.04, 0.05);
 
         },
 
-        {
+        headshot: function () {
 
-          name: 'Booyah Rush (138 BPM)', bpm: 138,
+          softSine(140, 52, 0.09, 0.08, 0);
 
-          kick:  [1,0,0,0, 1,0,0,0, 1,0,1,0, 1,0,0,0],
+          softSine(880, 1174, 0.12, 0.045, 0.02);
 
-          snare: [0,0,0,0, 1,0,0,1, 0,0,0,0, 1,0,1,0],
+        },
 
-          hat:   [1,1,1,1, 1,0,1,1, 1,1,1,1, 1,1,1,0],
+        success: function () {
 
-          bass:  [92.5,0,92.5,0, 110,0,0,92.5, 82.4,0,82.4,0, 123.5,0,110,0],
+          softSine(587.33, 587.33, 0.12, 0.04, 0);
 
-          lead:  [370,440,554.4,440, 370,440,554.4,659.3, 329.6,440,493.9,440, 370,554.4,493.9,440],
-
-          leadType: 'sawtooth'
+          softSine(880, 880, 0.22, 0.045, 0.06);
 
         }
 
+      };
+
+      /* ===========================================================
+
+         DARK AESTHETIC LO-FI / CHILL AMBIENT TRACKS (NO 8-BIT BUZZ)
+
+         =========================================================== */
+
+      var CHILL_TRACKS = [
+
+        { bpm: 86, bass: [55,0,0,0, 0,0,49,0, 43.65,0,0,0, 0,0,49,0], chords: [[220,261.6,329.6],[196,246.9,293.7],[174.6,220,261.6],[196,246.9,293.7]] },
+
+        { bpm: 92, bass: [61.7,0,0,0, 55,0,0,0, 49,0,0,0, 43.65,0,49,0], chords: [[246.9,293.7,370],[220,261.6,329.6],[196,246.9,293.7],[174.6,220,261.6]] },
+
+        { bpm: 82, bass: [46.2,0,0,0, 0,0,41.2,0, 36.7,0,0,0, 41.2,0,0,0], chords: [[185,220,277.2],[164.8,196,246.9],[146.8,174.6,220],[164.8,196,246.9]] }
+
       ];
 
-      function trigKick(ctx, t) {
-
-        var osc = ctx.createOscillator(), g = ctx.createGain();
-
-        osc.type = 'sine'; osc.frequency.setValueAtTime(145, t);
-
-        osc.frequency.exponentialRampToValueAtTime(42, t + 0.14);
-
-        g.gain.setValueAtTime(0.75, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
-
-        osc.connect(g); g.connect(bgmMaster); osc.start(t); osc.stop(t + 0.23);
-
-      }
-
-      function trigSnare(ctx, t) {
-
-        var src = ctx.createBufferSource(); src.buffer = noiseBuf;
-
-        var flt = ctx.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.value = 1800;
-
-        var g = ctx.createGain(); g.gain.setValueAtTime(0.32, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
-
-        src.connect(flt); flt.connect(g); g.connect(bgmMaster); src.start(t); src.stop(t + 0.14);
-
-      }
-
-      function trigHat(ctx, t) {
-
-        var src = ctx.createBufferSource(); src.buffer = noiseBuf;
-
-        var flt = ctx.createBiquadFilter(); flt.type = 'highpass'; flt.frequency.value = 7000;
-
-        var g = ctx.createGain(); g.gain.setValueAtTime(0.14, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
-
-        src.connect(flt); flt.connect(g); g.connect(bgmMaster); src.start(t); src.stop(t + 0.05);
-
-      }
-
-      function trigSynth(ctx, t, freq, dur, type, vol) {
+      function padVoice(ctx, t, freq, dur, vol) {
 
         var osc = ctx.createOscillator(), flt = ctx.createBiquadFilter(), g = ctx.createGain();
 
-        osc.type = type; osc.frequency.setValueAtTime(freq, t);
+        osc.type = 'sine'; osc.frequency.setValueAtTime(freq, t);
 
-        flt.type = 'lowpass'; flt.frequency.value = type === 'sawtooth' ? 1700 : 2800;
+        flt.type = 'lowpass'; flt.frequency.value = 950;
 
-        g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        g.gain.setValueAtTime(0.001, t);
 
-        osc.connect(flt); flt.connect(g); g.connect(bgmMaster); osc.start(t); osc.stop(t + dur + 0.02);
+        g.gain.linearRampToValueAtTime(vol, t + 0.08);
+
+        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+
+        osc.connect(flt); flt.connect(g); g.connect(bgmMaster);
+
+        osc.start(t); osc.stop(t + dur + 0.05);
 
       }
 
-      function stepBgm() {
+      function stepChill() {
 
         if (!bgmPlaying || usingCustomAudio) return;
 
         var ctx = ensureCtx(true); if (!ctx) return;
 
-        var tr = TRACKS[currentTrack] || TRACKS[0], i = bgmStep % 16, t = ctx.currentTime + 0.02;
+        var tr = CHILL_TRACKS[currentTrack] || CHILL_TRACKS[0], i = bgmStep % 16, t = ctx.currentTime + 0.02;
 
-        if (tr.kick[i]) trigKick(ctx, t);
+        if (i === 0 || i === 10) padVoice(ctx, t, 95, 0.18, 0.36);
 
-        if (tr.snare[i]) trigSnare(ctx, t);
+        if (i === 4 || i === 12) {
 
-        if (tr.hat[i]) trigHat(ctx, t);
+          var src = ctx.createBufferSource(); src.buffer = noiseBuf;
 
-        if (tr.bass[i]) trigSynth(ctx, t, tr.bass[i], 0.22, 'sawtooth', 0.24);
+          var flt = ctx.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.value = 1100;
 
-        if (tr.lead[i]) trigSynth(ctx, t, tr.lead[i], 0.16, tr.leadType, 0.14);
+          var g = ctx.createGain(); g.gain.setValueAtTime(0.09, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
+
+          src.connect(flt); flt.connect(g); g.connect(bgmMaster); src.start(t); src.stop(t + 0.08);
+
+        }
+
+        if (tr.bass[i]) padVoice(ctx, t, tr.bass[i], 0.75, 0.34);
+
+        if (i % 4 === 0) {
+
+          var ch = tr.chords[Math.floor(i / 4) % tr.chords.length];
+
+          for (var k = 0; k < ch.length; k++) padVoice(ctx, t, ch[k], 0.9, 0.11);
+
+        }
 
         bgmStep = (bgmStep + 1) % 16;
 
       }
 
-      function stopSynthLoop() { if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; } }
+      function stopChillLoop() { if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; } }
 
-      function startSynthLoop() {
+      function startChillLoop() {
 
-        stopSynthLoop();
+        stopChillLoop();
 
-        var tr = TRACKS[currentTrack] || TRACKS[0];
+        var tr = CHILL_TRACKS[currentTrack] || CHILL_TRACKS[0];
 
-        stepBgm();
+        stepChill();
 
-        bgmTimer = setInterval(stepBgm, Math.round((60 / tr.bpm / 4) * 1000));
+        bgmTimer = setInterval(stepChill, Math.round((60 / tr.bpm / 4) * 1000));
 
       }
 
       function updateMusicUi() {
 
-        var btn = document.getElementById('bgmPlayBtn'), eq = document.getElementById('eqBars');
+        var btn = document.getElementById('bgmPlayBtn');
 
-        if (bgmPlaying) { btn.innerHTML = '&#10074;&#10074; Pause Music'; btn.classList.add('playing'); eq.classList.add('active'); }
+        if (bgmPlaying) { btn.innerHTML = '&#10074;&#10074; Pause'; btn.classList.add('playing'); }
 
-        else { btn.innerHTML = '&#9654; Play Music'; btn.classList.remove('playing'); eq.classList.remove('active'); }
+        else { btn.innerHTML = '&#9654; Play Chill'; btn.classList.remove('playing'); }
 
       }
+
+      document.getElementById('musicModeTabs').addEventListener('click', function (e) {
+
+        var tab = e.target.getAttribute('data-mtab');
+
+        if (!tab) return;
+
+        SFX.tab();
+
+        document.querySelectorAll('.music-tab').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-mtab') === tab); });
+
+        if (tab === 'spotify') {
+
+          document.getElementById('spotifyPanel').style.display = 'block';
+
+          document.getElementById('chillPanel').classList.remove('active');
+
+        } else {
+
+          document.getElementById('spotifyPanel').style.display = 'none';
+
+          document.getElementById('chillPanel').classList.add('active');
+
+        }
+
+      });
 
       document.getElementById('bgmPlayBtn').addEventListener('click', function () {
 
         ensureCtx(true);
 
-        if (bgmPlaying) {
+        if (bgmPlaying) { bgmPlaying = false; stopChillLoop(); if (customAudioEl) customAudioEl.pause(); }
 
-          bgmPlaying = false; stopSynthLoop();
-
-          if (customAudioEl) customAudioEl.pause();
-
-        } else {
-
-          bgmPlaying = true;
-
-          if (usingCustomAudio && customAudioEl) customAudioEl.play().catch(function () {});
-
-          else startSynthLoop();
-
-        }
+        else { bgmPlaying = true; if (usingCustomAudio && customAudioEl) customAudioEl.play().catch(function () {}); else startChillLoop(); }
 
         updateMusicUi();
 
@@ -1546,13 +1808,11 @@
 
         if (this.value === 'custom') return;
 
-        usingCustomAudio = false;
-
-        if (customAudioEl) customAudioEl.pause();
+        usingCustomAudio = false; if (customAudioEl) customAudioEl.pause();
 
         currentTrack = Number(this.value) || 0; bgmStep = 0;
 
-        if (bgmPlaying) startSynthLoop();
+        if (bgmPlaying) startChillLoop();
 
       });
 
@@ -1560,7 +1820,7 @@
 
         bgmVol = Number(this.value) / 100;
 
-        if (bgmMaster) bgmMaster.gain.value = bgmVol * 0.42;
+        if (bgmMaster) bgmMaster.gain.value = bgmVol * 0.36;
 
         if (customAudioEl) customAudioEl.volume = bgmVol;
 
@@ -1574,7 +1834,7 @@
 
         customAudioEl.src = URL.createObjectURL(file); customAudioEl.volume = bgmVol;
 
-        usingCustomAudio = true; stopSynthLoop();
+        usingCustomAudio = true; stopChillLoop();
 
         var sel = document.getElementById('trackSelect'), opt = sel.querySelector('option[value="custom"]');
 
@@ -1594,15 +1854,15 @@
 
       var LANG = {
 
-        en: { dir: 'ltr', brandTag: 'KING FREE FIRE • OWNER @FF_EDIT155', headline: 'SENSITIVITY GENERATOR', subtitle: 'Best 0–200 headshot sensitivity for iPhone & Android, weapon drag modes, White444 & B2K presets, and smooth FPS phone settings.', step1: 'Select Your Phone Brand', step2: 'Choose Phone Model', searchLbl: 'Search Model', modelLbl: 'Phone Model', step3: 'Playstyle & Main Weapon', genBtn: 'GENERATE SENSITIVITY', copyBtn: 'COPY SETTINGS', saveImgBtn: 'Save Card (PNG)', shareBtn: 'Share', saveSetupBtn: 'Save Setup', retuneBtn: 'Re-Tune', calTitle: 'Quick Aim Fix (Tap if shots miss):', savedTitle: 'My Saved Setups', creatorsTitle: 'Famous Creators Sensitivity (0–200)', creatorsHint: 'Tap any creator to load', creatorsDesc: 'Signature 0–200 style presets inspired by legendary Free Fire players. Tap a creator to load their numbers above and download/copy them in one tap!', settingsTitle: 'Smooth FPS & Headshot Phone Settings', settingsHint: 'Turn ON / OFF in Settings App', sensLabels: ['General', 'Red Dot', '2X Scope', '4X Scope', 'Sniper Scope', 'Free Look'] },
+        en: { dir: 'ltr', brandTag: 'KING FREE FIRE • OWNER @FF_EDIT155', headline: 'SENSITIVITY GENERATOR', subtitle: 'Aesthetic 0–200 headshot sensitivity, 15s Red-Number Aim Trainer, Daily Pro Spin, White444 & B2K presets, and iPhone/Android FPS tips.', spinTitle: 'Daily Pro Loadout Spin', arenaTitle: '15s Headshot Drag Trainer', step1: 'Select Your Phone Brand', step2: 'Choose Phone Model', searchLbl: 'Search Model', modelLbl: 'Phone Model', step3: 'Playstyle & Main Weapon', genBtn: 'GENERATE SENSITIVITY', copyBtn: 'COPY SETTINGS', saveImgBtn: 'Save Card (PNG)', shareBtn: 'Share', saveSetupBtn: 'Save Setup', retuneBtn: 'Re-Tune', calTitle: 'Quick Aim Fix (Tap if shots miss):', savedTitle: 'My Saved Setups', creatorsTitle: 'Famous Creators Sensitivity (0–200)', creatorsHint: 'Tap any creator to load', creatorsDesc: 'Signature 0–200 style presets inspired by legendary Free Fire players. Tap a creator to load their numbers above and download/copy them in one tap!', settingsTitle: 'Smooth FPS & Headshot Phone Settings', settingsHint: 'Turn ON / OFF in Settings App', sensLabels: ['General', 'Red Dot', '2X Scope', '4X Scope', 'Sniper Scope', 'Free Look'] },
 
-        fr: { dir: 'ltr', brandTag: 'KING FREE FIRE • PROPRIÉTAIRE @FF_EDIT155', headline: 'GÉNÉRATEUR DE SENSIBILITÉ', subtitle: 'Meilleure sensibilité 0–200 pour iPhone & Android, modes d’armes, presets White444 & B2K et réglages FPS fluides.', step1: 'Choisissez la marque', step2: 'Modèle de téléphone', searchLbl: 'Rechercher un modèle', modelLbl: 'Modèle', step3: 'Style de jeu & Arme', genBtn: 'GÉNÉRER LA SENSIBILITÉ', copyBtn: 'COPIER RÉGLAGES', saveImgBtn: 'Image (PNG)', shareBtn: 'Partager', saveSetupBtn: 'Sauvegarder', retuneBtn: 'Réajuster', calTitle: 'Correction rapide de visée :', savedTitle: 'Mes Configurations Sauvegardées', creatorsTitle: 'Sensibilité des Créateurs (0–200)', creatorsHint: 'Appuyez pour charger', creatorsDesc: 'Préréglages 0–200 inspirés des joueurs célèbres de Free Fire. Touchez un créateur pour charger et copier ses réglages.', settingsTitle: 'Réglages Téléphone FPS Fluide & Headshot', settingsHint: 'Activer / Désactiver dans Réglages', sensLabels: ['Général', 'Point Rouge', 'Lunette x2', 'Lunette x4', 'Lunette Sniper', 'Œil Libre'] },
+        fr: { dir: 'ltr', brandTag: 'KING FREE FIRE • PROPRIÉTAIRE @FF_EDIT155', headline: 'GÉNÉRATEUR DE SENSIBILITÉ', subtitle: 'Sensibilité 0–200 esthétique, Mini-Jeu Headshot 15s, Roue Pro, presets White444 & B2K et réglages FPS.', spinTitle: 'Défi Pro du Jour', arenaTitle: 'Entraînement Drag 15s', step1: 'Choisissez la marque', step2: 'Modèle de téléphone', searchLbl: 'Rechercher un modèle', modelLbl: 'Modèle', step3: 'Style de jeu & Arme', genBtn: 'GÉNÉRER LA SENSIBILITÉ', copyBtn: 'COPIER RÉGLAGES', saveImgBtn: 'Image (PNG)', shareBtn: 'Partager', saveSetupBtn: 'Sauvegarder', retuneBtn: 'Réajuster', calTitle: 'Correction rapide de visée :', savedTitle: 'Mes Configurations Sauvegardées', creatorsTitle: 'Sensibilité des Créateurs (0–200)', creatorsHint: 'Appuyez pour charger', creatorsDesc: 'Préréglages 0–200 inspirés des joueurs célèbres de Free Fire. Touchez un créateur pour charger et copier ses réglages.', settingsTitle: 'Réglages Téléphone FPS Fluide & Headshot', settingsHint: 'Activer / Désactiver dans Réglages', sensLabels: ['Général', 'Point Rouge', 'Lunette x2', 'Lunette x4', 'Lunette Sniper', 'Œil Libre'] },
 
-        es: { dir: 'ltr', brandTag: 'KING FREE FIRE • DUEÑO @FF_EDIT155', headline: 'GENERADOR DE SENSIBILIDAD', subtitle: 'La mejor sensibilidad 0–200 para iPhone y Android, modos por arma, presets de White444 y B2K, y ajustes FPS fluidos.', step1: 'Selecciona tu Marca', step2: 'Elige tu Modelo', searchLbl: 'Buscar Modelo', modelLbl: 'Modelo de Teléfono', step3: 'Estilo y Arma Principal', genBtn: 'GENERAR SENSIBILIDAD', copyBtn: 'COPIAR AJUSTES', saveImgBtn: 'Guardar (PNG)', shareBtn: 'Compartir', saveSetupBtn: 'Guardar Setup', retuneBtn: 'Reajustar', calTitle: 'Ajuste rápido de mira:', savedTitle: 'Mis Configuraciones Guardadas', creatorsTitle: 'Sensibilidad de Creadores (0–200)', creatorsHint: 'Toca un creador', creatorsDesc: 'Configuraciones 0–200 inspiradas en jugadores legendarios de Free Fire. Toca cualquiera para cargarla y copiarla.', settingsTitle: 'Ajustes del Teléfono para FPS y Headshots', settingsHint: 'Activar / Desactivar en Ajustes', sensLabels: ['General', 'Mira Punto Rojo', 'Mira 2X', 'Mira 4X', 'Mira Francotirador', 'Cámara Libre'] },
+        es: { dir: 'ltr', brandTag: 'KING FREE FIRE • DUEÑO @FF_EDIT155', headline: 'GENERADOR DE SENSIBILIDAD', subtitle: 'Sensibilidad 0–200, Mini-Juego Headshot 15s, Ruleta Pro, presets de White444 y B2K, y ajustes FPS fluidos.', spinTitle: 'Ruleta Pro Diaria', arenaTitle: 'Entrenador Drag 15s', step1: 'Selecciona tu Marca', step2: 'Elige tu Modelo', searchLbl: 'Buscar Modelo', modelLbl: 'Modelo de Teléfono', step3: 'Estilo y Arma Principal', genBtn: 'GENERAR SENSIBILIDAD', copyBtn: 'COPIAR AJUSTES', saveImgBtn: 'Guardar (PNG)', shareBtn: 'Compartir', saveSetupBtn: 'Guardar Setup', retuneBtn: 'Reajustar', calTitle: 'Ajuste rápido de mira:', savedTitle: 'Mis Configuraciones Guardadas', creatorsTitle: 'Sensibilidad de Creadores (0–200)', creatorsHint: 'Toca un creador', creatorsDesc: 'Configuraciones 0–200 inspiradas en jugadores legendarios de Free Fire. Toca cualquiera para cargarla y copiarla.', settingsTitle: 'Ajustes del Teléfono para FPS y Headshots', settingsHint: 'Activar / Desactivar en Ajustes', sensLabels: ['General', 'Mira Punto Rojo', 'Mira 2X', 'Mira 4X', 'Mira Francotirador', 'Cámara Libre'] },
 
-        pt: { dir: 'ltr', brandTag: 'KING FREE FIRE • DONO @FF_EDIT155', headline: 'GERADOR DE SENSIBILIDADE', subtitle: 'Melhor sensibilidade 0–200 para iPhone e Android, modos por arma, presets White444 e B2K e configurações de FPS.', step1: 'Escolha a Marca', step2: 'Escolha o Modelo', searchLbl: 'Buscar Modelo', modelLbl: 'Modelo do Celular', step3: 'Estilo e Arma Principal', genBtn: 'GERAR SENSIBILIDADE', copyBtn: 'COPIAR CONFIGS', saveImgBtn: 'Salvar (PNG)', shareBtn: 'Compartilhar', saveSetupBtn: 'Salvar Setup', retuneBtn: 'Reajustar', calTitle: 'Ajuste rápido de mira:', savedTitle: 'Minhas Configurações Salvas', creatorsTitle: 'Sensibilidade dos Criadores (0–200)', creatorsHint: 'Toque para carregar', creatorsDesc: 'Presets 0–200 inspirados em lendas do Free Fire. Toque em um criador para carregar e copiar.', settingsTitle: 'Configurações do Celular (FPS & Capa)', settingsHint: 'Ligar / Desligar nos Ajustes', sensLabels: ['Geral', 'Ponto Vermelho', 'Mira 2X', 'Mira 4X', 'Mira AWM', 'Olhadinha'] },
+        pt: { dir: 'ltr', brandTag: 'KING FREE FIRE • DONO @FF_EDIT155', headline: 'GERADOR DE SENSIBILIDADE', subtitle: 'Sensibilidade 0–200, Mini-Game Capa 15s, Roleta Pro, presets White444 e B2K e configurações de FPS.', spinTitle: 'Roleta Pro Diária', arenaTitle: 'Treino de Capa 15s', step1: 'Escolha a Marca', step2: 'Escolha o Modelo', searchLbl: 'Buscar Modelo', modelLbl: 'Modelo do Celular', step3: 'Estilo e Arma Principal', genBtn: 'GERAR SENSIBILIDADE', copyBtn: 'COPIAR CONFIGS', saveImgBtn: 'Salvar (PNG)', shareBtn: 'Compartilhar', saveSetupBtn: 'Salvar Setup', retuneBtn: 'Reajustar', calTitle: 'Ajuste rápido de mira:', savedTitle: 'Minhas Configurações Salvas', creatorsTitle: 'Sensibilidade dos Criadores (0–200)', creatorsHint: 'Toque para carregar', creatorsDesc: 'Presets 0–200 inspirados em lendas do Free Fire. Toque em um criador para carregar e copiar.', settingsTitle: 'Configurações do Celular (FPS & Capa)', settingsHint: 'Ligar / Desligar nos Ajustes', sensLabels: ['Geral', 'Ponto Vermelho', 'Mira 2X', 'Mira 4X', 'Mira AWM', 'Olhadinha'] },
 
-        ar: { dir: 'rtl', brandTag: 'KING FREE FIRE • المالك @FF_EDIT155', headline: 'مولد حساسية فري فاير', subtitle: 'أفضل حساسية 0–200 للآيفون والأندرويد، إعدادات الأسلحة، وحساسية White444 و B2K وإعدادات الهاتف لسلاسة اللعب.', step1: 'اختر نوع الهاتف', step2: 'اختر الموديل', searchLbl: 'بحث عن الموديل', modelLbl: 'موديل الهاتف', step3: 'أسلوب اللعب والسلاح', genBtn: 'توليد الحساسية', copyBtn: 'نسخ الإعدادات', saveImgBtn: 'حفظ صورة PNG', shareBtn: 'مشاركة', saveSetupBtn: 'حفظ الإعداد', retuneBtn: 'إعادة ضبط', calTitle: 'تصحيح سريع للإيم:', savedTitle: 'الإعدادات المحفوظة', creatorsTitle: 'حساسية المشاهير (0–200)', creatorsHint: 'اضغط للتحميل', creatorsDesc: 'إعدادات 0–200 مستوحاة من أشهر لاعبي فري فاير. اضغط على أي لاعب لتحميل إعداداته ونسخها.', settingsTitle: 'إعدادات الهاتف لرفع الفريمات والهيدشوت', settingsHint: 'تشغيل / إيقاف في الإعدادات', sensLabels: ['عام', 'نقطة حمراء', 'عدسة 2X', 'عدسة 4X', 'عدسة القناص', 'نظرة حرة'] }
+        ar: { dir: 'rtl', brandTag: 'KING FREE FIRE • المالك @FF_EDIT155', headline: 'مولد حساسية فري فاير', subtitle: 'حساسية 0–200، تحدي الهيدشوت 15 ثانية، عجلة التحدي، حساسية White444 و B2K وإعدادات الهاتف.', spinTitle: 'عجلة التحدي اليومي', arenaTitle: 'تدريب الهيدشوت 15 ثانية', step1: 'اختر نوع الهاتف', step2: 'اختر الموديل', searchLbl: 'بحث عن الموديل', modelLbl: 'موديل الهاتف', step3: 'أسلوب اللعب والسلاح', genBtn: 'توليد الحساسية', copyBtn: 'نسخ الإعدادات', saveImgBtn: 'حفظ صورة PNG', shareBtn: 'مشاركة', saveSetupBtn: 'حفظ الإعداد', retuneBtn: 'إعادة ضبط', calTitle: 'تصحيح سريع للإيم:', savedTitle: 'الإعدادات المحفوظة', creatorsTitle: 'حساسية المشاهير (0–200)', creatorsHint: 'اضغط للتحميل', creatorsDesc: 'إعدادات 0–200 مستوحاة من أشهر لاعبي فري فاير. اضغط على أي لاعب لتحميل إعداداته ونسخها.', settingsTitle: 'إعدادات الهاتف لرفع الفريمات والهيدشوت', settingsHint: 'تشغيل / إيقاف في الإعدادات', sensLabels: ['عام', 'نقطة حمراء', 'عدسة 2X', 'عدسة 4X', 'عدسة القناص', 'نظرة حرة'] }
 
       };
 
@@ -1832,6 +2092,236 @@
 
       };
 
+      /* ===========================================================
+
+         DAILY PRO SPIN CHALLENGE
+
+         =========================================================== */
+
+      var CHALLENGES = [
+
+        { title: 'Desert Eagle One-Tap King', sub: 'Apply deagle boost & hit 5 headshots in Training!', mode: 'headshot', weapon: 'deagle' },
+
+        { title: 'M1887 Jump-Shot Demon', sub: 'Close-range rush challenge with 42% Fire Button!', mode: 'rush', weapon: 'deagle' },
+
+        { title: 'Double AWM Sniper God', sub: 'Switch fast! Precision 4X & Sniper Scope ready.', mode: 'sniper', weapon: 'awm' },
+
+        { title: 'MP40 Cobra Rush', sub: 'High General speed for fast 360 gloo-wall spins!', mode: 'rush', weapon: 'mp40' },
+
+        { title: 'Woodpecker Tap Master', sub: '2-tap headshots from long range in CS Ranked!', mode: 'balanced', weapon: 'woodpecker' }
+
+      ];
+
+      document.getElementById('spinBtn').addEventListener('click', function () {
+
+        SFX.generate();
+
+        var box = document.getElementById('spinResultBox');
+
+        var pick = CHALLENGES[Math.floor(Math.random() * CHALLENGES.length)];
+
+        box.innerHTML = '<div class="spin-title">' + pick.title + '</div><div class="spin-sub">' + pick.sub + '</div>';
+
+        selectedMode = pick.mode;
+
+        selectedWeapon = pick.weapon;
+
+        document.querySelectorAll('#modeGrid .mode-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-mode') === pick.mode); });
+
+        document.querySelectorAll('#weaponGrid .weapon-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-weapon') === pick.weapon); });
+
+        generateForDevice();
+
+        showToast('CHALLENGE APPLIED!');
+
+      });
+
+      /* ===========================================================
+
+         15-SECOND HEADSHOT DRAG MINI-GAME
+
+         =========================================================== */
+
+      var LS_BEST = 'kff_arena_best_v1', MEM_BEST = 0;
+
+      var arenaActive = false, arenaSecs = 15, arenaScore = 0, arenaHsCount = 0, arenaTimer = null;
+
+      var arenaStage = document.getElementById('arenaStage'), arenaTarget = document.getElementById('arenaTarget');
+
+      var arenaFirePad = document.getElementById('arenaFirePad'), arenaHint = document.getElementById('arenaHint');
+
+      var dragStartY = null;
+
+      function getBestScore() {
+
+        try { var v = Number(localStorage.getItem(LS_BEST)); if (v) return v; } catch (e) {}
+
+        return MEM_BEST;
+
+      }
+
+      function setBestScore(v) { MEM_BEST = v; try { localStorage.setItem(LS_BEST, String(v)); } catch (e) {} }
+
+      document.getElementById('arenaBest').textContent = String(getBestScore());
+
+      function placeTarget() {
+
+        var maxX = Math.max(40, arenaStage.clientWidth - 135);
+
+        var maxY = Math.max(20, arenaStage.clientHeight - 85);
+
+        arenaTarget.style.left = Math.round(18 + Math.random() * maxX) + 'px';
+
+        arenaTarget.style.top = Math.round(12 + Math.random() * maxY) + 'px';
+
+      }
+
+      function spawnHitText(text, color) {
+
+        var pop = document.createElement('div');
+
+        pop.className = 'hit-pop';
+
+        pop.textContent = text;
+
+        pop.style.color = color;
+
+        pop.style.left = arenaTarget.style.left;
+
+        pop.style.top = arenaTarget.style.top;
+
+        arenaStage.appendChild(pop);
+
+        setTimeout(function () { if (pop.parentNode) pop.parentNode.removeChild(pop); }, 650);
+
+      }
+
+      function endArenaGame() {
+
+        arenaActive = false;
+
+        if (arenaTimer) { clearInterval(arenaTimer); arenaTimer = null; }
+
+        arenaTarget.style.display = 'none';
+
+        arenaHint.style.display = 'block';
+
+        var best = getBestScore();
+
+        if (arenaScore > best) { setBestScore(arenaScore); best = arenaScore; document.getElementById('arenaBest').textContent = String(best); }
+
+        arenaHint.innerHTML = 'Time up! Score: <strong>' + arenaScore + '</strong> (' + arenaHsCount + ' Headshots). Tap Start Game to beat ' + best + '!';
+
+        document.getElementById('arenaStartBtn').textContent = 'Play Again';
+
+        SFX.success();
+
+      }
+
+      document.getElementById('arenaStartBtn').addEventListener('click', function () {
+
+        SFX.click();
+
+        if (arenaTimer) clearInterval(arenaTimer);
+
+        arenaActive = true; arenaSecs = 15; arenaScore = 0; arenaHsCount = 0;
+
+        document.getElementById('arenaTime').textContent = '15s';
+
+        document.getElementById('arenaScore').textContent = '0';
+
+        document.getElementById('arenaHs').textContent = '0';
+
+        this.textContent = 'Playing...';
+
+        arenaHint.style.display = 'none';
+
+        arenaTarget.style.display = 'flex';
+
+        placeTarget();
+
+        arenaTimer = setInterval(function () {
+
+          arenaSecs -= 1;
+
+          document.getElementById('arenaTime').textContent = arenaSecs + 's';
+
+          if (arenaSecs <= 0) endArenaGame();
+
+        }, 1000);
+
+      });
+
+      function handleSwipeEnd(endY) {
+
+        if (!arenaActive || dragStartY === null) return;
+
+        var delta = dragStartY - endY;
+
+        dragStartY = null;
+
+        if (delta >= 28 && delta <= 135) {
+
+          arenaScore += 150; arenaHsCount += 1;
+
+          SFX.headshot();
+
+          spawnHitText('-495 HEADSHOT!', '#ff2e4c');
+
+          placeTarget();
+
+        } else if (delta > 6) {
+
+          arenaScore += 35;
+
+          SFX.click();
+
+          spawnHitText('-38 BODY', '#e9d5ff');
+
+          placeTarget();
+
+        }
+
+        document.getElementById('arenaScore').textContent = String(arenaScore);
+
+        document.getElementById('arenaHs').textContent = String(arenaHsCount);
+
+      }
+
+      arenaFirePad.addEventListener('touchstart', function (e) {
+
+        if (!arenaActive) return;
+
+        e.preventDefault();
+
+        dragStartY = e.touches[0].clientY;
+
+      }, { passive: false });
+
+      arenaFirePad.addEventListener('touchmove', function (e) {
+
+        if (arenaActive) e.preventDefault();
+
+      }, { passive: false });
+
+      arenaFirePad.addEventListener('touchend', function (e) {
+
+        if (!arenaActive || !e.changedTouches.length) return;
+
+        handleSwipeEnd(e.changedTouches[0].clientY);
+
+      });
+
+      arenaFirePad.addEventListener('mousedown', function (e) { if (arenaActive) dragStartY = e.clientY; });
+
+      window.addEventListener('mouseup', function (e) { if (arenaActive && dragStartY !== null) handleSwipeEnd(e.clientY); });
+
+      /* ===========================================================
+
+         GENERATOR & APP STATE
+
+         =========================================================== */
+
       var LS_SAVED = 'kff_saved_setups_v1', MEM_SAVED = [];
 
       var currentLang = 'en', selectedBrand = 'Apple', selectedMode = 'headshot', selectedWeapon = 'all', jitter = 0;
@@ -1905,6 +2395,8 @@
         document.documentElement.dir = t.dir;
 
         $('tBrandTag').textContent = t.brandTag; $('tHeadline').textContent = t.headline; $('tSubtitle').textContent = t.subtitle;
+
+        $('tSpinTitle').textContent = t.spinTitle; $('tArenaTitle').textContent = t.arenaTitle;
 
         $('tStep1').textContent = t.step1; $('tStep2').textContent = t.step2; $('tSearchLbl').textContent = t.searchLbl;
 
@@ -2162,6 +2654,10 @@
 
         $('resModeChip').textContent = chipText; $('resGraphicsChip').textContent = currentGfx;
 
+        var power = Math.min(99, Math.max(88, Math.round(78 + ((currentVals[0] + currentVals[1]) / 400) * 21)));
+
+        $('resPowerScore').textContent = power + '% RED NUMBER RATING';
+
         updateFirePreview(currentFireNum); renderSensCardsOnly();
 
         weaponTipBox.innerHTML = tipHtml || WEAPONS.all.tip;
@@ -2280,6 +2776,8 @@
 
       });
 
+      // Dark Purple & Black Aesthetic PNG Card Export
+
       saveImgBtn.addEventListener('click', function () {
 
         if (!currentVals) return;
@@ -2290,13 +2788,13 @@
 
         var ctx = c.getContext('2d');
 
-        var bg = ctx.createLinearGradient(0, 0, 0, 1040);
+        var bg = ctx.createLinearGradient(0, 0, 900, 1040);
 
-        bg.addColorStop(0, '#130508'); bg.addColorStop(1, '#060609');
+        bg.addColorStop(0, '#16092b'); bg.addColorStop(1, '#05040a');
 
         ctx.fillStyle = bg; ctx.fillRect(0, 0, 900, 1040);
 
-        ctx.strokeStyle = '#ff2424'; ctx.lineWidth = 6; ctx.strokeRect(24, 24, 852, 992);
+        ctx.strokeStyle = '#a855f7'; ctx.lineWidth = 6; ctx.strokeRect(24, 24, 852, 992);
 
         if (ownerImgReady && ownerImg.naturalWidth > 0) {
 
@@ -2304,15 +2802,15 @@
 
         }
 
-        ctx.fillStyle = '#ff3b30'; ctx.font = 'bold 28px sans-serif';
+        ctx.fillStyle = '#c084fc'; ctx.font = 'bold 28px sans-serif';
 
-        ctx.fillText('KING FREE FIRE • PRO SENSITIVITY (0-200)', 60, 88);
+        ctx.fillText('KING FREE FIRE • AESTHETIC SENSITIVITY (0-200)', 60, 88);
 
         ctx.fillStyle = '#ffffff'; ctx.font = 'bold 40px sans-serif';
 
         ctx.fillText(currentLabel.slice(0, 28), 60, 146);
 
-        ctx.fillStyle = '#ff9f1c'; ctx.font = 'bold 24px sans-serif';
+        ctx.fillStyle = '#f9a8d4'; ctx.font = 'bold 24px sans-serif';
 
         ctx.fillText('Fire Button: ' + currentFireNum + '%   |   ' + currentGfx, 60, 192);
 
@@ -2320,19 +2818,19 @@
 
         for (var i = 0; i < currentVals.length; i++) {
 
-          ctx.fillStyle = '#191a24'; ctx.fillRect(60, y, 780, 92);
+          ctx.fillStyle = '#18102a'; ctx.fillRect(60, y, 780, 92);
 
-          ctx.strokeStyle = 'rgba(255,36,36,0.4)'; ctx.lineWidth = 2; ctx.strokeRect(60, y, 780, 92);
+          ctx.strokeStyle = 'rgba(192,132,252,0.4)'; ctx.lineWidth = 2; ctx.strokeRect(60, y, 780, 92);
 
-          ctx.fillStyle = '#f3f4f6'; ctx.font = 'bold 28px sans-serif'; ctx.fillText(labels[i].toUpperCase(), 86, y + 42);
+          ctx.fillStyle = '#f5f3ff'; ctx.font = 'bold 28px sans-serif'; ctx.fillText(labels[i].toUpperCase(), 86, y + 42);
 
-          ctx.fillStyle = '#ff3b30'; ctx.font = 'bold 38px sans-serif'; ctx.fillText(String(currentVals[i]) + ' / 200', 670, y + 44);
+          ctx.fillStyle = '#e879f9'; ctx.font = 'bold 38px sans-serif'; ctx.fillText(String(currentVals[i]) + ' / 200', 670, y + 44);
 
           ctx.fillStyle = 'rgba(255,255,255,0.1)'; ctx.fillRect(86, y + 60, 728, 14);
 
           var barGrad = ctx.createLinearGradient(86, 0, 814, 0);
 
-          barGrad.addColorStop(0, '#a80000'); barGrad.addColorStop(1, '#ff6b3d');
+          barGrad.addColorStop(0, '#7e22ce'); barGrad.addColorStop(1, '#ec4899');
 
           ctx.fillStyle = barGrad; ctx.fillRect(86, y + 60, Math.round(728 * (currentVals[i] / 200)), 14);
 
@@ -2342,13 +2840,13 @@
 
         if (currentIsAndroid && currentDpi) {
 
-          ctx.fillStyle = '#ff9f1c'; ctx.font = 'bold 24px sans-serif';
+          ctx.fillStyle = '#f9a8d4'; ctx.font = 'bold 24px sans-serif';
 
           ctx.fillText('Android DPI: ' + currentDpi, 60, 945);
 
         }
 
-        ctx.fillStyle = '#00f2ea'; ctx.font = 'bold 22px sans-serif';
+        ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 22px sans-serif';
 
         ctx.fillText('Killers Gaming • TikTok @ff_edit155', 60, 988);
 
@@ -2540,7 +3038,13 @@
 
           copyBtn.classList.add('copied'); copyBtn.textContent = 'COPIED!';
 
-          setTimeout(function () { copyBtn.classList.remove('copied'); copyBtn.textContent = (LANG[currentLang] || LANG.en).copyBtn; }, 2000);
+          setTimeout(function () {
+
+            copyBtn.classList.remove('copied');
+
+            copyBtn.textContent = (LANG[currentLang] || LANG.en).copyBtn;
+
+          }, 2000);
 
         });
 
@@ -2559,3 +3063,5 @@
 </body>
 
 </html>
+
+```
