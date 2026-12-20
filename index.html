@@ -10,7 +10,7 @@ html
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
 
-  <title>KING FREE FIRE | Aesthetic Pro Sensitivity &amp; Aim Arena (@ff_edit155)</title>
+  <title>KING FREE FIRE | 3D Esports Sensitivity &amp; Red-Number Hub (@ff_edit155)</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
 
@@ -22,29 +22,29 @@ html
 
     :root {
 
-      --bg-black: #05040a;
+      --bg-black: #040308;
 
-      --bg-panel: rgba(16, 11, 29, 0.9);
+      --bg-panel: rgba(14, 9, 27, 0.88);
 
-      --bg-card: rgba(24, 16, 42, 0.94);
+      --bg-card: rgba(21, 13, 39, 0.94);
 
       --purple: #a855f7;
 
       --purple-bright: #c084fc;
 
-      --purple-dark: #581c87;
+      --purple-dark: #4c1d95;
 
       --pink: #ec4899;
+
+      --crimson: #ff2e63;
 
       --cyan: #38bdf8;
 
       --green: #22c55e;
 
-      --red-num: #ff2e4c;
+      --border: rgba(168, 85, 247, 0.34);
 
-      --border: rgba(168, 85, 247, 0.28);
-
-      --border-strong: rgba(192, 132, 252, 0.52);
+      --border-strong: rgba(236, 72, 153, 0.55);
 
       --text: #f5f3ff;
 
@@ -74,45 +74,37 @@ html
 
     button, select, input { touch-action: manipulation; font-family: inherit; }
 
-    /* Dark Purple & Obsidian Aesthetic Background */
+    /* 3D Canvas + Carbon Micro-Texture + Watermark */
 
-    .bg-layer {
+    #bg3dCanvas {
 
-      position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 0; pointer-events: none;
+      position: fixed; top: 0; right: 0; bottom: 0; left: 0;
 
-      background:
+      width: 100%; height: 100%;
 
-        radial-gradient(circle at 20% 8%, rgba(168, 85, 247, 0.26) 0%, transparent 48%),
-
-        radial-gradient(circle at 84% 22%, rgba(236, 72, 153, 0.14) 0%, transparent 42%),
-
-        radial-gradient(circle at 50% 88%, rgba(88, 28, 135, 0.28) 0%, transparent 52%),
-
-        linear-gradient(180deg, #090514 0%, #040308 100%);
+      z-index: 0; pointer-events: none;
 
     }
 
-    .bg-grid {
+    .bg-carbon {
 
-      position: absolute; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none;
+      position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; pointer-events: none;
 
       background-image:
 
-        linear-gradient(rgba(168, 85, 247, 0.055) 1px, transparent 1px),
+        radial-gradient(circle at 50% 8%, rgba(168, 85, 247, 0.2) 0%, transparent 50%),
 
-        linear-gradient(90deg, rgba(168, 85, 247, 0.055) 1px, transparent 1px);
+        radial-gradient(circle at 85% 80%, rgba(236, 72, 153, 0.14) 0%, transparent 45%),
 
-      background-size: 38px 38px;
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.014) 0px, rgba(255, 255, 255, 0.014) 1px, transparent 1px, transparent 5px),
 
-      -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 95%);
-
-      mask-image: radial-gradient(circle at center, black 35%, transparent 95%);
+        repeating-linear-gradient(-45deg, rgba(168, 85, 247, 0.018) 0px, rgba(168, 85, 247, 0.018) 1px, transparent 1px, transparent 5px);
 
     }
 
     .bg-watermark {
 
-      position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; pointer-events: none;
+      position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 2; pointer-events: none;
 
       display: flex; flex-direction: column; align-items: center; justify-content: center;
 
@@ -132,7 +124,7 @@ html
 
       font-size: clamp(4.8rem, 19vw, 18rem); letter-spacing: 0.04em;
 
-      color: rgba(168, 85, 247, 0.06); -webkit-text-stroke: 2px rgba(192, 132, 252, 0.14);
+      color: rgba(168, 85, 247, 0.05); -webkit-text-stroke: 2px rgba(192, 132, 252, 0.14);
 
       transform: rotate(-6deg) translateY(8px);
 
@@ -142,7 +134,7 @@ html
 
       font-size: clamp(3.8rem, 15vw, 14rem); letter-spacing: 0.15em;
 
-      color: transparent; -webkit-text-stroke: 2px rgba(255, 255, 255, 0.045);
+      color: transparent; -webkit-text-stroke: 2px rgba(236, 72, 153, 0.06);
 
       transform: rotate(-6deg);
 
@@ -162,9 +154,11 @@ html
 
     .lang-bar { display: flex; flex-wrap: wrap; gap: 5px; }
 
+    .right-toggles { display: flex; flex-wrap: wrap; gap: 6px; }
+
     .lang-btn, .sound-btn {
 
-      padding: 6px 11px; border-radius: 8px; border: 1px solid rgba(192, 132, 252, 0.22);
+      padding: 6px 11px; border-radius: 6px; border: 1px solid rgba(192, 132, 252, 0.28);
 
       background: rgba(18, 12, 32, 0.92); color: var(--muted); font-family: 'Orbitron', sans-serif;
 
@@ -172,19 +166,21 @@ html
 
     }
 
-    .lang-btn.active { border-color: var(--purple); background: rgba(168, 85, 247, 0.28); color: #fff; }
+    .lang-btn.active { border-color: var(--purple-bright); background: linear-gradient(135deg, rgba(168, 85, 247, 0.35), rgba(236, 72, 153, 0.25)); color: #fff; }
 
-    .sound-btn.on { border-color: var(--purple-bright); color: var(--purple-bright); background: rgba(168, 85, 247, 0.12); }
+    .sound-btn.on { border-color: var(--purple-bright); color: var(--purple-bright); background: rgba(168, 85, 247, 0.14); }
 
-    /* Aesthetic Music Hub (Spotify Billie Eilish + Ambient Chill) */
+    /* Music Hub */
 
     .music-hub {
 
-      background: rgba(16, 11, 29, 0.92); border: 1px solid var(--border-strong);
+      background: rgba(14, 9, 27, 0.9); border: 1px solid var(--border-strong);
 
-      border-radius: 16px; padding: 12px 14px; margin-bottom: 18px;
+      border-radius: 14px; padding: 12px 14px; margin-bottom: 18px;
 
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 24px rgba(168, 85, 247, 0.12);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 26px rgba(168, 85, 247, 0.16);
+
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 
     }
 
@@ -194,7 +190,7 @@ html
 
     .music-tab {
 
-      padding: 7px 12px; border-radius: 9px; border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 7px 12px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.14);
 
       background: rgba(255, 255, 255, 0.04); color: var(--muted); font-family: 'Orbitron', sans-serif;
 
@@ -204,7 +200,7 @@ html
 
     .music-tab.active {
 
-      background: linear-gradient(135deg, rgba(168, 85, 247, 0.32), rgba(236, 72, 153, 0.22));
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.35), rgba(236, 72, 153, 0.25));
 
       border-color: var(--purple-bright); color: #fff;
 
@@ -212,7 +208,7 @@ html
 
     .spotify-wrap iframe { border-radius: 12px; display: block; width: 100%; border: none; }
 
-    .chill-bar { display: none; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 4px; }
+    .chill-bar { display: none; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 6px; }
 
     .chill-bar.active { display: flex; }
 
@@ -220,7 +216,7 @@ html
 
     .btn-bgm {
 
-      padding: 8px 14px; border-radius: 9px; border: 1px solid var(--purple);
+      padding: 8px 14px; border-radius: 8px; border: 1px solid var(--purple-bright);
 
       background: linear-gradient(135deg, #9333ea, #db2777); color: #fff;
 
@@ -244,25 +240,27 @@ html
 
     .custom-mp3-label {
 
-      padding: 6px 10px; border-radius: 7px; border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 10px; border-radius: 7px; border: 1px solid rgba(255, 255, 255, 0.22);
 
-      background: rgba(255, 255, 255, 0.05); color: #e9d5ff; font-family: 'Orbitron', sans-serif;
+      background: rgba(255, 255, 255, 0.06); color: #e9d5ff; font-family: 'Orbitron', sans-serif;
 
       font-size: 0.68rem; font-weight: 700; cursor: pointer;
 
     }
 
-    /* Header */
+    .auto-vibe-pill { font-size: 0.74rem; color: #f0abfc; font-weight: 700; }
+
+    /* Aggressive Esports Header */
 
     header { text-align: center; margin-bottom: 22px; }
 
     .brand-bar {
 
-      display: inline-flex; align-items: center; background: rgba(168, 85, 247, 0.14);
+      display: inline-flex; align-items: center; background: rgba(168, 85, 247, 0.16);
 
       border: 1px solid var(--border-strong); padding: 7px 17px; border-radius: 50px; margin-bottom: 12px;
 
-      box-shadow: 0 0 24px rgba(168, 85, 247, 0.25);
+      box-shadow: 0 0 26px rgba(168, 85, 247, 0.3);
 
     }
 
@@ -270,19 +268,21 @@ html
 
       width: 32px; height: 32px; margin-right: 10px;
 
-      filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.9));
+      filter: drop-shadow(0 0 12px rgba(236, 72, 153, 0.9));
 
-      animation: pulseGlow 2.6s infinite ease-in-out;
+      animation: pulseGlow 2.4s infinite ease-in-out;
 
     }
 
-    .brand-tag { font-family: 'Orbitron', sans-serif; font-size: 0.74rem; font-weight: 800; letter-spacing: 2px; color: var(--purple-bright); text-transform: uppercase; }
+    .brand-tag { font-family: 'Orbitron', sans-serif; font-size: 0.74rem; font-weight: 800; letter-spacing: 2px; color: #f0abfc; text-transform: uppercase; }
 
     h1 {
 
-      font-family: 'Orbitron', sans-serif; font-size: clamp(1.6rem, 5vw, 2.9rem); font-weight: 900;
+      font-family: 'Orbitron', sans-serif; font-size: clamp(1.62rem, 5.2vw, 3rem); font-weight: 900;
 
-      letter-spacing: 1.4px; line-height: 1.12; text-transform: uppercase; margin-bottom: 8px;
+      letter-spacing: 1.5px; line-height: 1.1; text-transform: uppercase; margin-bottom: 8px;
+
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.95);
 
     }
 
@@ -290,15 +290,15 @@ html
 
       display: inline-block;
 
-      background: linear-gradient(90deg, #a855f7, #ec4899, #38bdf8, #a855f7); background-size: 200% auto;
+      background: linear-gradient(90deg, #c084fc, #ff2e63, #38bdf8, #c084fc); background-size: 200% auto;
 
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
 
-      animation: shineText 4.5s linear infinite;
+      animation: shineText 4s linear infinite;
 
     }
 
-    .subtitle { color: var(--muted); font-size: clamp(0.94rem, 2.5vw, 1.08rem); font-weight: 600; max-width: 650px; margin: 0 auto 14px; }
+    .subtitle { color: var(--muted); font-size: clamp(0.94rem, 2.5vw, 1.08rem); font-weight: 600; max-width: 660px; margin: 0 auto 14px; }
 
     /* Owner TikTok Card */
 
@@ -308,27 +308,27 @@ html
 
       display: inline-flex; align-items: center; gap: 13px; padding: 10px 18px 10px 12px;
 
-      border-radius: 16px; border: 1.5px solid var(--purple-bright);
+      border-radius: 14px; border: 1.5px solid var(--purple-bright);
 
-      background: linear-gradient(135deg, rgba(147, 51, 234, 0.24), rgba(17, 12, 30, 0.96));
+      background: linear-gradient(135deg, rgba(147, 51, 234, 0.28), rgba(14, 10, 26, 0.96));
 
       color: #fff; text-decoration: none; text-align: left;
 
-      box-shadow: 0 0 26px rgba(168, 85, 247, 0.35);
+      box-shadow: 0 0 28px rgba(168, 85, 247, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 
       transition: transform 0.18s ease, box-shadow 0.2s ease;
 
     }
 
-    .owner-card:hover { transform: translateY(-2px); box-shadow: 0 0 34px rgba(236, 72, 153, 0.5); }
+    .owner-card:hover { transform: translateY(-2px); box-shadow: 0 0 36px rgba(236, 72, 153, 0.55); }
 
     .owner-avatar {
 
-      width: 54px; height: 54px; border-radius: 13px; object-fit: cover; flex-shrink: 0;
+      width: 54px; height: 54px; border-radius: 12px; object-fit: cover; flex-shrink: 0;
 
       border: 2px solid var(--purple-bright); background: #141020;
 
-      box-shadow: 0 0 14px rgba(168, 85, 247, 0.65);
+      box-shadow: 0 0 16px rgba(168, 85, 247, 0.7);
 
     }
 
@@ -344,17 +344,17 @@ html
 
     .pill {
 
-      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase;
+      font-size: 0.74rem; font-weight: 800; letter-spacing: 0.9px; text-transform: uppercase;
 
-      padding: 4px 11px; margin: 3px; border-radius: 6px;
+      padding: 4px 11px; margin: 3px; border-radius: 5px;
 
       background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14); color: #ddd6fe;
 
     }
 
-    .pill.purple { background: rgba(168, 85, 247, 0.18); border-color: rgba(192, 132, 252, 0.45); color: #e9d5ff; }
+    .pill.purple { background: rgba(255, 46, 99, 0.16); border-color: rgba(255, 46, 99, 0.48); color: #ff85a6; }
 
-    /* Aesthetic Glass Panels */
+    /* Aggressive Chamfered Cyber Panels */
 
     .hud-panel {
 
@@ -362,11 +362,21 @@ html
 
       backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
 
-      border-radius: 16px; padding: 20px 16px; margin-bottom: 20px;
+      border-radius: 14px; padding: 20px 16px; margin-bottom: 20px;
 
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.07);
 
     }
+
+    .hud-panel::before, .hud-panel::after {
+
+      content: ''; position: absolute; width: 20px; height: 20px; border: 2px solid var(--pink); pointer-events: none;
+
+    }
+
+    .hud-panel::before { top: 0; left: 0; border-right: none; border-bottom: none; border-top-left-radius: 14px; }
+
+    .hud-panel::after { bottom: 0; right: 0; border-left: none; border-top: none; border-bottom-right-radius: 14px; }
 
     @media (min-width: 640px) { .hud-panel { padding: 26px 24px; } }
 
@@ -384,37 +394,39 @@ html
 
       display: inline-flex; align-items: center; justify-content: center; width: 25px; height: 25px;
 
-      margin-right: 9px; background: linear-gradient(135deg, var(--purple), var(--pink));
+      margin-right: 9px; background: linear-gradient(135deg, var(--purple), var(--crimson));
 
-      border-radius: 7px; font-size: 0.8rem; box-shadow: 0 0 12px rgba(168, 85, 247, 0.5);
+      border-radius: 6px; font-size: 0.8rem; box-shadow: 0 0 12px rgba(236, 72, 153, 0.5);
 
     }
 
     [dir="rtl"] .step-badge { margin-right: 0; margin-left: 9px; }
 
-    .hint-text { font-size: 0.84rem; color: var(--purple-bright); font-weight: 700; }
+    .hint-text { font-size: 0.84rem; color: #f0abfc; font-weight: 700; }
 
-    /* Fun Features Row: Daily Spin & 15s Headshot Challenge */
+    /* Fun Grid: Daily Spin + 15s Headshot Arena */
 
     .fun-grid { display: grid; grid-template-columns: 1fr; grid-gap: 14px; gap: 14px; margin-bottom: 20px; }
 
     @media (min-width: 700px) { .fun-grid { grid-template-columns: 1fr 1.25fr; } }
 
-    .spin-card {
+    .spin-card, .arena-card {
 
-      background: linear-gradient(145deg, rgba(88, 28, 135, 0.35), rgba(17, 12, 30, 0.95));
+      background: linear-gradient(145deg, rgba(46, 16, 86, 0.45), rgba(12, 8, 22, 0.95));
 
-      border: 1px solid var(--border-strong); border-radius: 16px; padding: 18px;
+      border: 1px solid var(--border-strong); border-radius: 14px; padding: 18px;
 
-      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
 
     }
 
+    .spin-card { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+
     .spin-result {
 
-      background: rgba(8, 5, 16, 0.8); border: 1px solid rgba(192, 132, 252, 0.25);
+      background: rgba(8, 5, 16, 0.85); border: 1px solid rgba(192, 132, 252, 0.3);
 
-      border-radius: 12px; padding: 12px; min-height: 76px;
+      border-radius: 10px; padding: 12px; min-height: 76px;
 
     }
 
@@ -422,27 +434,17 @@ html
 
     .spin-sub { font-size: 0.88rem; color: #d8b4fe; }
 
-    /* 15-Second Drag Headshot Mini-Game */
-
-    .arena-card {
-
-      background: linear-gradient(145deg, rgba(24, 15, 45, 0.94), rgba(10, 7, 18, 0.96));
-
-      border: 1px solid var(--border-strong); border-radius: 16px; padding: 18px;
-
-    }
-
     .arena-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; font-family: 'Orbitron', sans-serif; font-size: 0.74rem; }
 
-    .arena-stat { padding: 4px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(192, 132, 252, 0.22); }
+    .arena-stat { padding: 4px 10px; border-radius: 7px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(192, 132, 252, 0.25); }
 
     .arena-stage {
 
       position: relative; height: 185px; border-radius: 12px; overflow: hidden;
 
-      background: radial-gradient(circle at 50% 45%, rgba(168, 85, 247, 0.16), #07050d 78%);
+      background: radial-gradient(circle at 50% 45%, rgba(168, 85, 247, 0.18), #07050d 78%);
 
-      border: 1px solid rgba(192, 132, 252, 0.3); margin-bottom: 10px; user-select: none; -webkit-user-select: none;
+      border: 1px solid rgba(192, 132, 252, 0.35); margin-bottom: 10px; user-select: none; -webkit-user-select: none;
 
     }
 
@@ -456,9 +458,9 @@ html
 
     .target-head {
 
-      width: 24px; height: 24px; border-radius: 50%; background: #ff2e4c;
+      width: 24px; height: 24px; border-radius: 50%; background: #ff2e63;
 
-      border: 2px solid #fff; box-shadow: 0 0 14px rgba(255, 46, 76, 0.9);
+      border: 2px solid #fff; box-shadow: 0 0 16px rgba(255, 46, 99, 0.95);
 
     }
 
@@ -470,13 +472,7 @@ html
 
     }
 
-    .hit-pop {
-
-      position: absolute; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 1.05rem;
-
-      pointer-events: none; animation: floatPop 0.65s ease-out forwards;
-
-    }
+    .hit-pop { position: absolute; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 1.05rem; pointer-events: none; animation: floatPop 0.65s ease-out forwards; }
 
     .arena-fire-pad {
 
@@ -508,7 +504,7 @@ html
 
       padding: 11px 6px; min-height: 62px; background: rgba(255, 255, 255, 0.04);
 
-      border: 1px solid rgba(192, 132, 252, 0.16); border-radius: 11px; color: #e9d5ff;
+      border: 1px solid rgba(192, 132, 252, 0.18); border-radius: 10px; color: #e9d5ff;
 
       font-size: 0.94rem; font-weight: 700; cursor: pointer; -webkit-appearance: none; appearance: none;
 
@@ -522,9 +518,9 @@ html
 
     .brand-btn.active {
 
-      background: linear-gradient(145deg, rgba(168, 85, 247, 0.34), rgba(236, 72, 153, 0.24));
+      background: linear-gradient(145deg, rgba(168, 85, 247, 0.36), rgba(255, 46, 99, 0.26));
 
-      border-color: var(--purple-bright); color: #fff; box-shadow: 0 0 18px rgba(168, 85, 247, 0.42);
+      border-color: var(--purple-bright); color: #fff; box-shadow: 0 0 18px rgba(168, 85, 247, 0.45);
 
     }
 
@@ -540,7 +536,7 @@ html
 
       width: 100%; height: 48px; padding: 0 14px; background: #0a0714;
 
-      border: 1px solid rgba(192, 132, 252, 0.25); border-radius: 10px; color: #fff;
+      border: 1px solid rgba(192, 132, 252, 0.28); border-radius: 10px; color: #fff;
 
       font-size: 16px; font-weight: 600; outline: none; -webkit-appearance: none; appearance: none;
 
@@ -566,29 +562,37 @@ html
 
     .mode-grid { display: grid; grid-template-columns: repeat(2, 1fr); grid-gap: 8px; gap: 8px; margin-bottom: 14px; }
 
-    @media (min-width: 560px) { .mode-grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 620px) { .mode-grid { grid-template-columns: repeat(5, 1fr); } }
 
     .weapon-grid { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 20px; }
 
     .mode-btn, .weapon-btn {
 
-      padding: 10px 10px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(192, 132, 252, 0.16);
+      padding: 10px 8px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(192, 132, 252, 0.18);
 
-      border-radius: 9px; color: var(--muted); font-size: 0.86rem; font-weight: 700; text-transform: uppercase;
+      border-radius: 8px; color: var(--muted); font-size: 0.82rem; font-weight: 700; text-transform: uppercase;
 
       cursor: pointer; -webkit-appearance: none; appearance: none;
 
     }
 
-    .mode-btn.active { background: rgba(168, 85, 247, 0.28); border-color: var(--purple-bright); color: #fff; box-shadow: 0 0 14px rgba(168, 85, 247, 0.35); }
+    .mode-btn.god { border-color: rgba(255, 46, 99, 0.45); color: #fda4af; }
 
-    .weapon-btn.active { background: rgba(236, 72, 153, 0.24); border-color: var(--pink); color: #fff; box-shadow: 0 0 12px rgba(236, 72, 153, 0.3); }
+    .mode-btn.active {
+
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.34), rgba(255, 46, 99, 0.25));
+
+      border-color: var(--purple-bright); color: #fff; box-shadow: 0 0 14px rgba(168, 85, 247, 0.4);
+
+    }
+
+    .weapon-btn.active { background: rgba(236, 72, 153, 0.24); border-color: var(--pink); color: #fff; }
 
     .btn-generate {
 
-      position: relative; width: 100%; padding: 17px 20px; border: none; border-radius: 12px;
+      position: relative; width: 100%; padding: 17px 20px; border: none; border-radius: 10px;
 
-      background: linear-gradient(90deg, #7e22ce 0%, #a855f7 45%, #ec4899 100%); background-size: 200% auto;
+      background: linear-gradient(90deg, #7e22ce 0%, #a855f7 45%, #ff2e63 100%); background-size: 200% auto;
 
       color: #fff; font-family: 'Orbitron', sans-serif; font-size: clamp(0.95rem, 3.2vw, 1.15rem);
 
@@ -596,7 +600,7 @@ html
 
       -webkit-appearance: none; appearance: none; overflow: hidden;
 
-      box-shadow: 0 0 28px rgba(168, 85, 247, 0.55), 0 8px 20px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 0 30px rgba(168, 85, 247, 0.6), 0 8px 22px rgba(0, 0, 0, 0.65);
 
       display: flex; align-items: center; justify-content: center;
 
@@ -630,47 +634,65 @@ html
 
     .spec-chips { display: flex; flex-wrap: wrap; }
 
-    .spec-chip { padding: 4px 10px; margin: 3px 6px 3px 0; background: rgba(168, 85, 247, 0.18); border: 1px solid rgba(192, 132, 252, 0.42); border-radius: 6px; font-size: 0.82rem; font-weight: 700; color: #f3e8ff; }
+    .spec-chip { padding: 4px 10px; margin: 3px 6px 3px 0; background: rgba(168, 85, 247, 0.18); border: 1px solid rgba(192, 132, 252, 0.45); border-radius: 6px; font-size: 0.82rem; font-weight: 700; color: #f3e8ff; }
 
-    .spec-chip.pink { background: rgba(236, 72, 153, 0.16); border-color: rgba(236, 72, 153, 0.45); color: #fbcfe8; }
+    .spec-chip.pink { background: rgba(255, 46, 99, 0.16); border-color: rgba(255, 46, 99, 0.45); color: #fda4af; }
 
     .power-meter {
 
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
 
-      background: rgba(168, 85, 247, 0.12); border: 1px solid rgba(192, 132, 252, 0.32);
+      background: linear-gradient(90deg, rgba(168, 85, 247, 0.16), rgba(255, 46, 99, 0.14));
 
-      border-radius: 10px; padding: 10px 14px; margin-bottom: 14px;
+      border: 1px solid rgba(236, 72, 153, 0.4); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px;
 
     }
 
-    .power-score { font-family: 'Orbitron', sans-serif; font-size: 1.05rem; font-weight: 900; color: #f0abfc; }
+    .power-score { font-family: 'Orbitron', sans-serif; font-size: 1.02rem; font-weight: 900; color: #ff85a6; }
 
     .sens-grid { display: grid; grid-template-columns: 1fr; grid-gap: 12px; gap: 12px; margin-bottom: 16px; }
 
     @media (min-width: 600px) { .sens-grid { grid-template-columns: repeat(2, 1fr); } }
 
-    .sens-card { background: var(--bg-card); border: 1px solid rgba(192, 132, 252, 0.14); border-radius: 12px; padding: 13px 15px; }
+    .sens-card { background: var(--bg-card); border: 1px solid rgba(192, 132, 252, 0.16); border-radius: 11px; padding: 13px 15px; }
 
     .sens-top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
 
     .sens-label { font-family: 'Orbitron', sans-serif; font-size: 0.88rem; font-weight: 700; text-transform: uppercase; display: flex; align-items: center; }
 
-    .sens-dot { width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--purple-bright); box-shadow: 0 0 8px var(--purple); }
+    .sens-dot { width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 8px var(--pink); }
 
-    .sens-val { font-family: 'Orbitron', sans-serif; font-size: 1.48rem; font-weight: 900; color: #e879f9; }
+    .sens-val { font-family: 'Orbitron', sans-serif; font-size: 1.48rem; font-weight: 900; color: #f0abfc; }
 
     .sens-max { font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-left: 3px; }
 
     .bar-track { width: 100%; height: 9px; background: rgba(255, 255, 255, 0.08); border-radius: 99px; overflow: hidden; }
 
-    .bar-fill { height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, #7e22ce, #c084fc, #ec4899); transition: width 0.65s ease-out; }
+    .bar-fill { height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, #7e22ce, #c084fc, #ff2e63); transition: width 0.65s ease-out; }
+
+    /* 3-Step Instant Red-Number Secret Box */
+
+    .secret-box {
+
+      background: linear-gradient(135deg, rgba(88, 28, 135, 0.25), rgba(255, 46, 99, 0.12));
+
+      border: 1px solid rgba(255, 46, 99, 0.4); border-radius: 12px; padding: 14px; margin-bottom: 16px;
+
+    }
+
+    .secret-steps { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 8px; }
+
+    @media (min-width: 600px) { .secret-steps { grid-template-columns: repeat(3, 1fr); } }
+
+    .secret-step { background: rgba(8, 5, 16, 0.72); border-radius: 9px; padding: 10px 11px; font-size: 0.88rem; color: #e9d5ff; }
+
+    .secret-step strong { display: block; color: #ff85a6; font-family: 'Orbitron', sans-serif; font-size: 0.76rem; margin-bottom: 3px; }
 
     .fire-sim-box {
 
       display: grid; grid-template-columns: 1fr; grid-gap: 14px; gap: 14px;
 
-      background: var(--bg-card); border: 1px solid rgba(192, 132, 252, 0.14); border-radius: 12px;
+      background: var(--bg-card); border: 1px solid rgba(192, 132, 252, 0.16); border-radius: 12px;
 
       padding: 14px; margin-bottom: 16px; align-items: center;
 
@@ -684,7 +706,7 @@ html
 
       background: radial-gradient(circle at 65% 65%, rgba(168, 85, 247, 0.25), #090612 72%);
 
-      border: 1px solid rgba(192, 132, 252, 0.22);
+      border: 1px solid rgba(192, 132, 252, 0.25);
 
     }
 
@@ -700,7 +722,7 @@ html
 
       position: absolute; bottom: 16px; right: 20px; width: 54px; height: 54px; border-radius: 50%;
 
-      background: radial-gradient(circle, rgba(192, 132, 252, 0.92), rgba(107, 33, 168, 0.85));
+      background: radial-gradient(circle, rgba(236, 72, 153, 0.92), rgba(107, 33, 168, 0.85));
 
       border: 2px solid #fff; box-shadow: 0 0 18px rgba(168, 85, 247, 0.85);
 
@@ -722,7 +744,7 @@ html
 
       padding: 13px 14px; border: 1px solid var(--purple-bright); border-radius: 10px;
 
-      background: linear-gradient(135deg, #9333ea, #db2777); color: #fff;
+      background: linear-gradient(135deg, #9333ea, #ff2e63); color: #fff;
 
       font-family: 'Orbitron', sans-serif; font-size: 0.86rem; font-weight: 800; letter-spacing: 1px;
 
@@ -818,9 +840,9 @@ html
 
     .creator-card.active {
 
-      border-color: var(--purple-bright); background: linear-gradient(145deg, rgba(168, 85, 247, 0.28), rgba(22, 15, 38, 0.96));
+      border-color: var(--purple-bright); background: linear-gradient(145deg, rgba(168, 85, 247, 0.3), rgba(22, 15, 38, 0.96));
 
-      box-shadow: 0 0 18px rgba(168, 85, 247, 0.38);
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.4);
 
     }
 
@@ -900,7 +922,11 @@ html
 
 <body>
 
-  <div class="bg-layer" aria-hidden="true"><div class="bg-grid"></div></div>
+  <!-- Real-Time 3D Perspective Grid + Floating 3D Shards -->
+
+  <canvas id="bg3dCanvas" aria-hidden="true"></canvas>
+
+  <div class="bg-carbon" aria-hidden="true"></div>
 
   <div class="bg-watermark" aria-hidden="true">
 
@@ -930,13 +956,19 @@ html
 
       </div>
 
-      <button type="button" id="soundToggleBtn" class="sound-btn on">SFX: ON</button>
+      <div class="right-toggles">
+
+        <button type="button" id="autoVibeBtn" class="sound-btn on">AUTO-VIBE: ON</button>
+
+        <button type="button" id="soundToggleBtn" class="sound-btn on">SFX: ON</button>
+
+      </div>
 
     </div>
 
-    <!-- Aesthetic Music Hub: Official Billie Eilish Spotify Embed + Dark Chill / My MP3 -->
+    <!-- Music Hub: Official Billie Eilish Spotify Embed + Dark Aesthetic Chill / My MP3 -->
 
-    <div class="music-hub">
+    <div class="music-hub" id="musicHub">
 
       <div class="music-tabs">
 
@@ -944,11 +976,11 @@ html
 
           <button type="button" class="music-tab active" data-mtab="spotify">Billie Eilish (Spotify)</button>
 
-          <button type="button" class="music-tab" data-mtab="chill">Dark Aesthetic Beats / My MP3</button>
+          <button type="button" class="music-tab" data-mtab="chill">Dark Chill / My MP3</button>
 
         </div>
 
-        <span class="hint-text" style="font-size:0.74rem;">Vibe Mode</span>
+        <span class="auto-vibe-pill" id="musicStatusHint">Tap Play on Spotify or tap page for Dark Chill</span>
 
       </div>
 
@@ -1018,7 +1050,7 @@ html
 
               <stop stop-color="#A855F7"/>
 
-              <stop offset="1" stop-color="#581C87"/>
+              <stop offset="1" stop-color="#7E22CE"/>
 
             </linearGradient>
 
@@ -1032,9 +1064,7 @@ html
 
       <h1>KING FREE FIRE <span class="highlight" id="tHeadline">SENSITIVITY GENERATOR</span></h1>
 
-      <p class="subtitle" id="tSubtitle">Aesthetic 0–200 headshot sensitivity, 15s Red-Number Aim Trainer, Daily Pro Spin, White444 &amp; B2K presets, and iPhone/Android FPS tips.</p>
-
-      <!-- Owner TikTok Card -->
+      <p class="subtitle" id="tSubtitle">3D Esports Edition: God-Tier Micro-Drag 0–200 sensitivity, 15s Red-Number Aim Trainer, Billie Eilish vibe, and White444 &amp; B2K presets.</p>
 
       <div class="owner-wrap">
 
@@ -1082,11 +1112,11 @@ html
 
       <div class="badges-row">
 
-        <span class="pill purple">0–200 Scale</span>
+        <span class="pill purple">God-Tier Micro-Drag</span>
 
-        <span class="pill">15s Aim Trainer</span>
+        <span class="pill">3D Esports Engine</span>
 
-        <span class="pill">White444 &amp; B2K</span>
+        <span class="pill">15s Aim Arena</span>
 
       </div>
 
@@ -1096,15 +1126,13 @@ html
 
     <div class="fun-grid">
 
-      <!-- Daily Pro Spin -->
-
       <div class="spin-card">
 
         <div>
 
           <div class="section-title" style="margin-bottom:6px;"><span class="step-badge">&#127922;</span> <span id="tSpinTitle">Daily Pro Loadout Spin</span></div>
 
-          <p class="creator-mini" style="margin-bottom:10px;">Tap Spin for a random 1v1 weapon challenge &amp; instant sensitivity boost!</p>
+          <p class="creator-mini" style="margin-bottom:10px;">Tap Spin for a random 1v1 challenge &amp; instant headshot boost!</p>
 
           <div class="spin-result" id="spinResultBox">
 
@@ -1123,8 +1151,6 @@ html
         </button>
 
       </div>
-
-      <!-- 15-Second One-Tap Headshot Mini-Game -->
 
       <div class="arena-card">
 
@@ -1158,7 +1184,7 @@ html
 
           </div>
 
-          <div class="arena-hint" id="arenaHint">Tap <strong>Start Game</strong>, then swipe UP on the purple FIRE button to land red headshots!</div>
+          <div class="arena-hint" id="arenaHint">Tap <strong>Start Game</strong>, then swipe UP gently on the purple FIRE button for red headshots!</div>
 
           <div class="arena-fire-pad" id="arenaFirePad">FIRE</div>
 
@@ -1168,7 +1194,7 @@ html
 
     </div>
 
-    <!-- SECTION 1: PHONE SENSITIVITY GENERATOR -->
+    <!-- PHONE SENSITIVITY GENERATOR -->
 
     <section class="hud-panel">
 
@@ -1294,7 +1320,9 @@ html
 
       <div class="mode-grid" id="modeGrid">
 
-        <button type="button" class="mode-btn active" data-mode="headshot">One-Tap Headshot</button>
+        <button type="button" class="mode-btn god active" data-mode="god">⚡ God-Tier Red</button>
+
+        <button type="button" class="mode-btn" data-mode="headshot">One-Tap HS</button>
 
         <button type="button" class="mode-btn" data-mode="balanced">Balanced Ranked</button>
 
@@ -1344,9 +1372,9 @@ html
 
         <div class="spec-chips">
 
-          <span class="spec-chip" id="resModeChip">One-Tap</span>
+          <span class="spec-chip" id="resModeChip">God-Tier Red</span>
 
-          <span class="spec-chip" id="resFireBtn">Fire Button: 45%</span>
+          <span class="spec-chip" id="resFireBtn">Fire Button: 41%</span>
 
           <span class="spec-chip pink" id="resGraphicsChip">Smooth + High FPS</span>
 
@@ -1356,13 +1384,31 @@ html
 
       <div class="power-meter">
 
-        <span class="creator-mini" style="color:#e9d5ff;">Headshot Drag Potential</span>
+        <span class="creator-mini" style="color:#e9d5ff;">Micro-Drag Headshot Velocity</span>
 
-        <span class="power-score" id="resPowerScore">96% RED NUMBER RATING</span>
+        <span class="power-score" id="resPowerScore">99% RED NUMBER RATING</span>
 
       </div>
 
       <div class="sens-grid" id="sensGrid"></div>
+
+      <!-- 3-Step Instant Red-Number Secret -->
+
+      <div class="secret-box">
+
+        <div class="cal-title" style="margin-bottom:2px;">3-Step Micro-Drag Secret (Turn Beginners Into Red-Number Pros)</div>
+
+        <div class="secret-steps">
+
+          <div class="secret-step"><strong>1. Aim At Stomach First</strong>Keep your white crosshair at stomach/lower-chest height before pressing Fire—never start at the neck.</div>
+
+          <div class="secret-step"><strong>2. Tiny 1 cm Upward Flick</strong>With 195–200 sensitivity, swipe up only 1 cm quickly in a light J-curve—let aim-assist lock the head.</div>
+
+          <div class="secret-step"><strong>3. Small Fire Button (40–43%)</strong>Place Fire slightly lower in Custom HUD so your thumb has fast snap speed with zero screen resistance.</div>
+
+        </div>
+
+      </div>
 
       <div class="fire-sim-box">
 
@@ -1376,11 +1422,11 @@ html
 
         <div>
 
-          <div class="cal-title">Fire Button Size Preview (<span id="fireSimPct">45%</span>)</div>
+          <div class="cal-title">Fire Button Size Preview (<span id="fireSimPct">41%</span>)</div>
 
-          <input type="range" id="fireSlider" class="fire-slider" min="35" max="65" value="45" />
+          <input type="range" id="fireSlider" class="fire-slider" min="35" max="65" value="41" />
 
-          <div class="creator-mini">Drag upward from chest level in a smooth J-shape for instant red numbers.</div>
+          <div class="creator-mini">Smaller fire button = faster upward micro-flick for instant red numbers.</div>
 
         </div>
 
@@ -1484,7 +1530,7 @@ html
 
     <footer>
 
-      Website Owner: <a href="https://www.tiktok.com/@ff_edit155?_r=1&_t=ZG-9CIXniXt8QT" target="_blank" rel="noopener noreferrer">Killers Gaming (@ff_edit155)</a> &bull; KING FREE FIRE Aesthetic Edition (0–200 Scale).
+      Website Owner: <a href="https://www.tiktok.com/@ff_edit155?_r=1&_t=ZG-9CIXniXt8QT" target="_blank" rel="noopener noreferrer">Killers Gaming (@ff_edit155)</a> &bull; KING FREE FIRE 3D Esports Edition (0–200 Scale).
 
     </footer>
 
@@ -1495,6 +1541,208 @@ html
   <script>
 
     (function () {
+
+      /* ===========================================================
+
+         1. REAL-TIME 3D PERSPECTIVE GRID + FLOATING 3D SHARDS CANVAS
+
+         =========================================================== */
+
+      (function init3DBackground() {
+
+        var canvas = document.getElementById('bg3dCanvas');
+
+        if (!canvas || !canvas.getContext) return;
+
+        var ctx = canvas.getContext('2d');
+
+        var w = 0, h = 0, dpr = 1, gridOffset = 0;
+
+        function resize() {
+
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+          w = window.innerWidth;
+
+          h = window.innerHeight;
+
+          canvas.width = Math.floor(w * dpr);
+
+          canvas.height = Math.floor(h * dpr);
+
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        }
+
+        window.addEventListener('resize', resize);
+
+        resize();
+
+        // 3D Floating Shards
+
+        var shards = [];
+
+        for (var i = 0; i < 34; i++) {
+
+          shards.push({
+
+            x: (Math.random() - 0.5) * 1600,
+
+            y: (Math.random() - 0.5) * 900,
+
+            z: Math.random() * 900 + 120,
+
+            sz: Math.random() * 6 + 3,
+
+            rot: Math.random() * Math.PI * 2,
+
+            vr: (Math.random() - 0.5) * 0.03,
+
+            vz: Math.random() * 1.6 + 0.6,
+
+            pink: i % 3 === 0
+
+          });
+
+        }
+
+        function drawFrame() {
+
+          ctx.clearRect(0, 0, w, h);
+
+          var horizonY = h * 0.44;
+
+          var cx = w * 0.5;
+
+          var fov = 340;
+
+          // Perspective 3D Grid Floor
+
+          ctx.lineWidth = 1;
+
+          gridOffset = (gridOffset + 0.9) % 70;
+
+          // Horizontal depth lines
+
+          for (var z = 60; z < 980; z += 70) {
+
+            var dz = z - gridOffset;
+
+            if (dz < 25) continue;
+
+            var scale = fov / dz;
+
+            var py = horizonY + 135 * scale;
+
+            if (py > h + 20) continue;
+
+            var alpha = Math.max(0.03, Math.min(0.28, (1 - dz / 980) * 0.34));
+
+            ctx.strokeStyle = 'rgba(168, 85, 247, ' + alpha + ')';
+
+            ctx.beginPath();
+
+            ctx.moveTo(0, py);
+
+            ctx.lineTo(w, py);
+
+            ctx.stroke();
+
+          }
+
+          // Vertical perspective lines
+
+          for (var gx = -9; gx <= 9; gx++) {
+
+            var xWorld = gx * 160;
+
+            var xNear = cx + (xWorld * fov) / 70;
+
+            var xFar = cx + (xWorld * fov) / 980;
+
+            ctx.strokeStyle = gx % 2 === 0 ? 'rgba(236, 72, 153, 0.16)' : 'rgba(168, 85, 247, 0.14)';
+
+            ctx.beginPath();
+
+            ctx.moveTo(xFar, horizonY + (135 * fov) / 980);
+
+            ctx.lineTo(xNear, h);
+
+            ctx.stroke();
+
+          }
+
+          // Floating 3D Diamonds
+
+          for (var j = 0; j < shards.length; j++) {
+
+            var s = shards[j];
+
+            s.z -= s.vz;
+
+            s.rot += s.vr;
+
+            if (s.z < 50) {
+
+              s.z = 950;
+
+              s.x = (Math.random() - 0.5) * 1600;
+
+              s.y = (Math.random() - 0.5) * 900;
+
+            }
+
+            var sc = fov / s.z;
+
+            var sx = cx + s.x * sc;
+
+            var sy = h * 0.42 + s.y * sc;
+
+            if (sx < -40 || sx > w + 40 || sy < -40 || sy > h + 40) continue;
+
+            var r = Math.max(1.2, s.sz * sc * 1.4);
+
+            var a = Math.max(0.08, Math.min(0.75, 1 - s.z / 950));
+
+            ctx.save();
+
+            ctx.translate(sx, sy);
+
+            ctx.rotate(s.rot);
+
+            ctx.strokeStyle = s.pink ? ('rgba(236, 72, 153, ' + a + ')') : ('rgba(192, 132, 252, ' + a + ')');
+
+            ctx.fillStyle = s.pink ? ('rgba(236, 72, 153, ' + (a * 0.25) + ')') : ('rgba(168, 85, 247, ' + (a * 0.22) + ')');
+
+            ctx.lineWidth = 1.2;
+
+            ctx.beginPath();
+
+            ctx.moveTo(0, -r);
+
+            ctx.lineTo(r * 0.85, 0);
+
+            ctx.lineTo(0, r);
+
+            ctx.lineTo(-r * 0.85, 0);
+
+            ctx.closePath();
+
+            ctx.fill();
+
+            ctx.stroke();
+
+            ctx.restore();
+
+          }
+
+          requestAnimationFrame(drawFrame);
+
+        }
+
+        requestAnimationFrame(drawFrame);
+
+      })();
 
       // Load Owner TikTok Logo
 
@@ -1516,15 +1764,15 @@ html
 
       /* ===========================================================
 
-         MODERN SOFT UI AUDIO ENGINE (APPLE / AAA TACTILE FEEL)
+         2. MODERN SOFT UI AUDIO + FIRST-TAP AUTO-VIBE CHILL ENGINE
 
          =========================================================== */
 
-      var soundEnabled = true, audioCtx = null, noiseBuf = null, bgmMaster = null;
+      var soundEnabled = true, autoVibeEnabled = true, audioCtx = null, noiseBuf = null, bgmMaster = null;
 
       var bgmPlaying = false, bgmTimer = null, bgmStep = 0, currentTrack = 0, bgmVol = 0.48;
 
-      var customAudioEl = null, usingCustomAudio = false;
+      var customAudioEl = null, usingCustomAudio = false, activeMusicTab = 'spotify', firstTapDone = false;
 
       function ensureCtx(forceForMusic) {
 
@@ -1576,9 +1824,7 @@ html
 
           var osc = ctx.createOscillator(), flt = ctx.createBiquadFilter(), g = ctx.createGain();
 
-          osc.type = 'sine';
-
-          osc.frequency.setValueAtTime(freq, now);
+          osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now);
 
           if (endFreq && endFreq !== freq) osc.frequency.exponentialRampToValueAtTime(Math.max(30, endFreq), now + dur);
 
@@ -1604,15 +1850,13 @@ html
 
         try {
 
-          var now = ctx.currentTime, src = ctx.createBufferSource();
-
-          src.buffer = noiseBuf;
+          var now = ctx.currentTime, src = ctx.createBufferSource(); src.buffer = noiseBuf;
 
           var flt = ctx.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.value = 2600; flt.Q.value = 1.8;
 
           var g = ctx.createGain();
 
-          g.gain.setValueAtTime(vol || 0.025, now);
+          g.gain.setValueAtTime(vol || 0.024, now);
 
           g.gain.exponentialRampToValueAtTime(0.0008, now + 0.018);
 
@@ -1626,9 +1870,7 @@ html
 
       var SFX = {
 
-        // Modern damped iOS haptic/glass click (zero 2008 arcade beep!)
-
-        click: function () { softSine(175, 72, 0.028, 0.06, 0); softAirTick(0.022); },
+        click: function () { softSine(175, 72, 0.028, 0.06, 0); softAirTick(0.02); },
 
         tab: function () { softSine(240, 320, 0.045, 0.045, 0); softAirTick(0.015); },
 
@@ -1644,37 +1886,13 @@ html
 
         },
 
-        creator: function () {
+        creator: function () { softSine(440, 440, 0.14, 0.04, 0); softSine(659.25, 659.25, 0.22, 0.04, 0.05); },
 
-          softSine(440, 440, 0.14, 0.04, 0);
+        headshot: function () { softSine(140, 52, 0.09, 0.08, 0); softSine(880, 1174, 0.12, 0.045, 0.02); },
 
-          softSine(659.25, 659.25, 0.22, 0.04, 0.05);
-
-        },
-
-        headshot: function () {
-
-          softSine(140, 52, 0.09, 0.08, 0);
-
-          softSine(880, 1174, 0.12, 0.045, 0.02);
-
-        },
-
-        success: function () {
-
-          softSine(587.33, 587.33, 0.12, 0.04, 0);
-
-          softSine(880, 880, 0.22, 0.045, 0.06);
-
-        }
+        success: function () { softSine(587.33, 587.33, 0.12, 0.04, 0); softSine(880, 880, 0.22, 0.045, 0.06); }
 
       };
-
-      /* ===========================================================
-
-         DARK AESTHETIC LO-FI / CHILL AMBIENT TRACKS (NO 8-BIT BUZZ)
-
-         =========================================================== */
 
       var CHILL_TRACKS = [
 
@@ -1694,9 +1912,7 @@ html
 
         flt.type = 'lowpass'; flt.frequency.value = 950;
 
-        g.gain.setValueAtTime(0.001, t);
-
-        g.gain.linearRampToValueAtTime(vol, t + 0.08);
+        g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(vol, t + 0.08);
 
         g.gain.exponentialRampToValueAtTime(0.001, t + dur);
 
@@ -1766,13 +1982,9 @@ html
 
       }
 
-      document.getElementById('musicModeTabs').addEventListener('click', function (e) {
+      function switchMusicTab(tab) {
 
-        var tab = e.target.getAttribute('data-mtab');
-
-        if (!tab) return;
-
-        SFX.tab();
+        activeMusicTab = tab;
 
         document.querySelectorAll('.music-tab').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-mtab') === tab); });
 
@@ -1782,6 +1994,8 @@ html
 
           document.getElementById('chillPanel').classList.remove('active');
 
+          if (bgmPlaying) { bgmPlaying = false; stopChillLoop(); if (customAudioEl) customAudioEl.pause(); updateMusicUi(); }
+
         } else {
 
           document.getElementById('spotifyPanel').style.display = 'none';
@@ -1789,6 +2003,14 @@ html
           document.getElementById('chillPanel').classList.add('active');
 
         }
+
+      }
+
+      document.getElementById('musicModeTabs').addEventListener('click', function (e) {
+
+        var tab = e.target.getAttribute('data-mtab'); if (!tab) return;
+
+        SFX.tab(); switchMusicTab(tab);
 
       });
 
@@ -1801,6 +2023,58 @@ html
         else { bgmPlaying = true; if (usingCustomAudio && customAudioEl) customAudioEl.play().catch(function () {}); else startChillLoop(); }
 
         updateMusicUi();
+
+      });
+
+      // Auto-start Dark Chill on visitor's very first tap if AUTO-VIBE is ON (respecting iOS/Chrome gesture rule)
+
+      document.addEventListener('pointerdown', function (e) {
+
+        if (firstTapDone) return;
+
+        firstTapDone = true;
+
+        if (!autoVibeEnabled || activeMusicTab !== 'chill' && e.target.closest('#musicHub')) return;
+
+        if (e.target.id === 'autoVibeBtn' || e.target.id === 'bgmPlayBtn') return;
+
+        // Only auto-start Dark Chill if user is on Chill tab OR taps inside main page while Auto-Vibe is on
+
+        if (activeMusicTab === 'chill' && !bgmPlaying) {
+
+          ensureCtx(true);
+
+          bgmPlaying = true;
+
+          startChillLoop();
+
+          updateMusicUi();
+
+        }
+
+      }, { passive: true });
+
+      document.getElementById('autoVibeBtn').addEventListener('click', function () {
+
+        autoVibeEnabled = !autoVibeEnabled;
+
+        this.textContent = autoVibeEnabled ? 'AUTO-VIBE: ON' : 'AUTO-VIBE: OFF';
+
+        this.classList.toggle('on', autoVibeEnabled);
+
+        SFX.click();
+
+        if (autoVibeEnabled && !bgmPlaying) {
+
+          switchMusicTab('chill');
+
+          ensureCtx(true); bgmPlaying = true; startChillLoop(); updateMusicUi();
+
+        } else if (!autoVibeEnabled && bgmPlaying) {
+
+          bgmPlaying = false; stopChillLoop(); if (customAudioEl) customAudioEl.pause(); updateMusicUi();
+
+        }
 
       });
 
@@ -1848,21 +2122,21 @@ html
 
       /* ===========================================================
 
-         TRANSLATIONS & DATABASES
+         3. TRANSLATIONS & DATABASES
 
          =========================================================== */
 
       var LANG = {
 
-        en: { dir: 'ltr', brandTag: 'KING FREE FIRE • OWNER @FF_EDIT155', headline: 'SENSITIVITY GENERATOR', subtitle: 'Aesthetic 0–200 headshot sensitivity, 15s Red-Number Aim Trainer, Daily Pro Spin, White444 & B2K presets, and iPhone/Android FPS tips.', spinTitle: 'Daily Pro Loadout Spin', arenaTitle: '15s Headshot Drag Trainer', step1: 'Select Your Phone Brand', step2: 'Choose Phone Model', searchLbl: 'Search Model', modelLbl: 'Phone Model', step3: 'Playstyle & Main Weapon', genBtn: 'GENERATE SENSITIVITY', copyBtn: 'COPY SETTINGS', saveImgBtn: 'Save Card (PNG)', shareBtn: 'Share', saveSetupBtn: 'Save Setup', retuneBtn: 'Re-Tune', calTitle: 'Quick Aim Fix (Tap if shots miss):', savedTitle: 'My Saved Setups', creatorsTitle: 'Famous Creators Sensitivity (0–200)', creatorsHint: 'Tap any creator to load', creatorsDesc: 'Signature 0–200 style presets inspired by legendary Free Fire players. Tap a creator to load their numbers above and download/copy them in one tap!', settingsTitle: 'Smooth FPS & Headshot Phone Settings', settingsHint: 'Turn ON / OFF in Settings App', sensLabels: ['General', 'Red Dot', '2X Scope', '4X Scope', 'Sniper Scope', 'Free Look'] },
+        en: { dir: 'ltr', brandTag: 'KING FREE FIRE • OWNER @FF_EDIT155', headline: 'SENSITIVITY GENERATOR', subtitle: '3D Esports Edition: God-Tier Micro-Drag 0–200 sensitivity, 15s Red-Number Aim Trainer, Billie Eilish vibe, and White444 & B2K presets.', spinTitle: 'Daily Pro Loadout Spin', arenaTitle: '15s Headshot Drag Trainer', step1: 'Select Your Phone Brand', step2: 'Choose Phone Model', searchLbl: 'Search Model', modelLbl: 'Phone Model', step3: 'Playstyle & Main Weapon', genBtn: 'GENERATE SENSITIVITY', copyBtn: 'COPY SETTINGS', saveImgBtn: 'Save Card (PNG)', shareBtn: 'Share', saveSetupBtn: 'Save Setup', retuneBtn: 'Re-Tune', calTitle: 'Quick Aim Fix (Tap if shots miss):', savedTitle: 'My Saved Setups', creatorsTitle: 'Famous Creators Sensitivity (0–200)', creatorsHint: 'Tap any creator to load', creatorsDesc: 'Signature 0–200 style presets inspired by legendary Free Fire players. Tap a creator to load their numbers above and download/copy them in one tap!', settingsTitle: 'Smooth FPS & Headshot Phone Settings', settingsHint: 'Turn ON / OFF in Settings App', sensLabels: ['General', 'Red Dot', '2X Scope', '4X Scope', 'Sniper Scope', 'Free Look'] },
 
-        fr: { dir: 'ltr', brandTag: 'KING FREE FIRE • PROPRIÉTAIRE @FF_EDIT155', headline: 'GÉNÉRATEUR DE SENSIBILITÉ', subtitle: 'Sensibilité 0–200 esthétique, Mini-Jeu Headshot 15s, Roue Pro, presets White444 & B2K et réglages FPS.', spinTitle: 'Défi Pro du Jour', arenaTitle: 'Entraînement Drag 15s', step1: 'Choisissez la marque', step2: 'Modèle de téléphone', searchLbl: 'Rechercher un modèle', modelLbl: 'Modèle', step3: 'Style de jeu & Arme', genBtn: 'GÉNÉRER LA SENSIBILITÉ', copyBtn: 'COPIER RÉGLAGES', saveImgBtn: 'Image (PNG)', shareBtn: 'Partager', saveSetupBtn: 'Sauvegarder', retuneBtn: 'Réajuster', calTitle: 'Correction rapide de visée :', savedTitle: 'Mes Configurations Sauvegardées', creatorsTitle: 'Sensibilité des Créateurs (0–200)', creatorsHint: 'Appuyez pour charger', creatorsDesc: 'Préréglages 0–200 inspirés des joueurs célèbres de Free Fire. Touchez un créateur pour charger et copier ses réglages.', settingsTitle: 'Réglages Téléphone FPS Fluide & Headshot', settingsHint: 'Activer / Désactiver dans Réglages', sensLabels: ['Général', 'Point Rouge', 'Lunette x2', 'Lunette x4', 'Lunette Sniper', 'Œil Libre'] },
+        fr: { dir: 'ltr', brandTag: 'KING FREE FIRE • PROPRIÉTAIRE @FF_EDIT155', headline: 'GÉNÉRATEUR DE SENSIBILITÉ', subtitle: 'Édition Esports 3D : sensibilité Micro-Drag 0–200, Mini-Jeu Headshot 15s, Roue Pro et presets White444 & B2K.', spinTitle: 'Défi Pro du Jour', arenaTitle: 'Entraînement Drag 15s', step1: 'Choisissez la marque', step2: 'Modèle de téléphone', searchLbl: 'Rechercher un modèle', modelLbl: 'Modèle', step3: 'Style de jeu & Arme', genBtn: 'GÉNÉRER LA SENSIBILITÉ', copyBtn: 'COPIER RÉGLAGES', saveImgBtn: 'Image (PNG)', shareBtn: 'Partager', saveSetupBtn: 'Sauvegarder', retuneBtn: 'Réajuster', calTitle: 'Correction rapide de visée :', savedTitle: 'Mes Configurations Sauvegardées', creatorsTitle: 'Sensibilité des Créateurs (0–200)', creatorsHint: 'Appuyez pour charger', creatorsDesc: 'Préréglages 0–200 inspirés des joueurs célèbres de Free Fire. Touchez un créateur pour charger et copier ses réglages.', settingsTitle: 'Réglages Téléphone FPS Fluide & Headshot', settingsHint: 'Activer / Désactiver dans Réglages', sensLabels: ['Général', 'Point Rouge', 'Lunette x2', 'Lunette x4', 'Lunette Sniper', 'Œil Libre'] },
 
-        es: { dir: 'ltr', brandTag: 'KING FREE FIRE • DUEÑO @FF_EDIT155', headline: 'GENERADOR DE SENSIBILIDAD', subtitle: 'Sensibilidad 0–200, Mini-Juego Headshot 15s, Ruleta Pro, presets de White444 y B2K, y ajustes FPS fluidos.', spinTitle: 'Ruleta Pro Diaria', arenaTitle: 'Entrenador Drag 15s', step1: 'Selecciona tu Marca', step2: 'Elige tu Modelo', searchLbl: 'Buscar Modelo', modelLbl: 'Modelo de Teléfono', step3: 'Estilo y Arma Principal', genBtn: 'GENERAR SENSIBILIDAD', copyBtn: 'COPIAR AJUSTES', saveImgBtn: 'Guardar (PNG)', shareBtn: 'Compartir', saveSetupBtn: 'Guardar Setup', retuneBtn: 'Reajustar', calTitle: 'Ajuste rápido de mira:', savedTitle: 'Mis Configuraciones Guardadas', creatorsTitle: 'Sensibilidad de Creadores (0–200)', creatorsHint: 'Toca un creador', creatorsDesc: 'Configuraciones 0–200 inspiradas en jugadores legendarios de Free Fire. Toca cualquiera para cargarla y copiarla.', settingsTitle: 'Ajustes del Teléfono para FPS y Headshots', settingsHint: 'Activar / Desactivar en Ajustes', sensLabels: ['General', 'Mira Punto Rojo', 'Mira 2X', 'Mira 4X', 'Mira Francotirador', 'Cámara Libre'] },
+        es: { dir: 'ltr', brandTag: 'KING FREE FIRE • DUEÑO @FF_EDIT155', headline: 'GENERADOR DE SENSIBILIDAD', subtitle: 'Edición Esports 3D: sensibilidad Micro-Drag 0–200, Mini-Juego 15s, Ruleta Pro y presets de White444 y B2K.', spinTitle: 'Ruleta Pro Diaria', arenaTitle: 'Entrenador Drag 15s', step1: 'Selecciona tu Marca', step2: 'Elige tu Modelo', searchLbl: 'Buscar Modelo', modelLbl: 'Modelo de Teléfono', step3: 'Estilo y Arma Principal', genBtn: 'GENERAR SENSIBILIDAD', copyBtn: 'COPIAR AJUSTES', saveImgBtn: 'Guardar (PNG)', shareBtn: 'Compartir', saveSetupBtn: 'Guardar Setup', retuneBtn: 'Reajustar', calTitle: 'Ajuste rápido de mira:', savedTitle: 'Mis Configuraciones Guardadas', creatorsTitle: 'Sensibilidad de Creadores (0–200)', creatorsHint: 'Toca un creador', creatorsDesc: 'Configuraciones 0–200 inspiradas en jugadores legendarios de Free Fire. Toca cualquiera para cargarla y copiarla.', settingsTitle: 'Ajustes del Teléfono para FPS y Headshots', settingsHint: 'Activar / Desactivar en Ajustes', sensLabels: ['General', 'Mira Punto Rojo', 'Mira 2X', 'Mira 4X', 'Mira Francotirador', 'Cámara Libre'] },
 
-        pt: { dir: 'ltr', brandTag: 'KING FREE FIRE • DONO @FF_EDIT155', headline: 'GERADOR DE SENSIBILIDADE', subtitle: 'Sensibilidade 0–200, Mini-Game Capa 15s, Roleta Pro, presets White444 e B2K e configurações de FPS.', spinTitle: 'Roleta Pro Diária', arenaTitle: 'Treino de Capa 15s', step1: 'Escolha a Marca', step2: 'Escolha o Modelo', searchLbl: 'Buscar Modelo', modelLbl: 'Modelo do Celular', step3: 'Estilo e Arma Principal', genBtn: 'GERAR SENSIBILIDADE', copyBtn: 'COPIAR CONFIGS', saveImgBtn: 'Salvar (PNG)', shareBtn: 'Compartilhar', saveSetupBtn: 'Salvar Setup', retuneBtn: 'Reajustar', calTitle: 'Ajuste rápido de mira:', savedTitle: 'Minhas Configurações Salvas', creatorsTitle: 'Sensibilidade dos Criadores (0–200)', creatorsHint: 'Toque para carregar', creatorsDesc: 'Presets 0–200 inspirados em lendas do Free Fire. Toque em um criador para carregar e copiar.', settingsTitle: 'Configurações do Celular (FPS & Capa)', settingsHint: 'Ligar / Desligar nos Ajustes', sensLabels: ['Geral', 'Ponto Vermelho', 'Mira 2X', 'Mira 4X', 'Mira AWM', 'Olhadinha'] },
+        pt: { dir: 'ltr', brandTag: 'KING FREE FIRE • DONO @FF_EDIT155', headline: 'GERADOR DE SENSIBILIDADE', subtitle: 'Edição Esports 3D: sensibilidade Micro-Drag 0–200, Mini-Game Capa 15s, Roleta Pro e presets White444 e B2K.', spinTitle: 'Roleta Pro Diária', arenaTitle: 'Treino de Capa 15s', step1: 'Escolha a Marca', step2: 'Escolha o Modelo', searchLbl: 'Buscar Modelo', modelLbl: 'Modelo do Celular', step3: 'Estilo e Arma Principal', genBtn: 'GERAR SENSIBILIDADE', copyBtn: 'COPIAR CONFIGS', saveImgBtn: 'Salvar (PNG)', shareBtn: 'Compartilhar', saveSetupBtn: 'Salvar Setup', retuneBtn: 'Reajustar', calTitle: 'Ajuste rápido de mira:', savedTitle: 'Minhas Configurações Salvas', creatorsTitle: 'Sensibilidade dos Criadores (0–200)', creatorsHint: 'Toque para carregar', creatorsDesc: 'Presets 0–200 inspirados em lendas do Free Fire. Toque em um criador para carregar e copiar.', settingsTitle: 'Configurações do Celular (FPS & Capa)', settingsHint: 'Ligar / Desligar nos Ajustes', sensLabels: ['Geral', 'Ponto Vermelho', 'Mira 2X', 'Mira 4X', 'Mira AWM', 'Olhadinha'] },
 
-        ar: { dir: 'rtl', brandTag: 'KING FREE FIRE • المالك @FF_EDIT155', headline: 'مولد حساسية فري فاير', subtitle: 'حساسية 0–200، تحدي الهيدشوت 15 ثانية، عجلة التحدي، حساسية White444 و B2K وإعدادات الهاتف.', spinTitle: 'عجلة التحدي اليومي', arenaTitle: 'تدريب الهيدشوت 15 ثانية', step1: 'اختر نوع الهاتف', step2: 'اختر الموديل', searchLbl: 'بحث عن الموديل', modelLbl: 'موديل الهاتف', step3: 'أسلوب اللعب والسلاح', genBtn: 'توليد الحساسية', copyBtn: 'نسخ الإعدادات', saveImgBtn: 'حفظ صورة PNG', shareBtn: 'مشاركة', saveSetupBtn: 'حفظ الإعداد', retuneBtn: 'إعادة ضبط', calTitle: 'تصحيح سريع للإيم:', savedTitle: 'الإعدادات المحفوظة', creatorsTitle: 'حساسية المشاهير (0–200)', creatorsHint: 'اضغط للتحميل', creatorsDesc: 'إعدادات 0–200 مستوحاة من أشهر لاعبي فري فاير. اضغط على أي لاعب لتحميل إعداداته ونسخها.', settingsTitle: 'إعدادات الهاتف لرفع الفريمات والهيدشوت', settingsHint: 'تشغيل / إيقاف في الإعدادات', sensLabels: ['عام', 'نقطة حمراء', 'عدسة 2X', 'عدسة 4X', 'عدسة القناص', 'نظرة حرة'] }
+        ar: { dir: 'rtl', brandTag: 'KING FREE FIRE • المالك @FF_EDIT155', headline: 'مولد حساسية فري فاير', subtitle: 'إصدار 3D الاحترافي: حساسية Micro-Drag 0–200، تحدي الهيدشوت 15 ثانية، وحساسية White444 و B2K.', spinTitle: 'عجلة التحدي اليومي', arenaTitle: 'تدريب الهيدشوت 15 ثانية', step1: 'اختر نوع الهاتف', step2: 'اختر الموديل', searchLbl: 'بحث عن الموديل', modelLbl: 'موديل الهاتف', step3: 'أسلوب اللعب والسلاح', genBtn: 'توليد الحساسية', copyBtn: 'نسخ الإعدادات', saveImgBtn: 'حفظ صورة PNG', shareBtn: 'مشاركة', saveSetupBtn: 'حفظ الإعداد', retuneBtn: 'إعادة ضبط', calTitle: 'تصحيح سريع للإيم:', savedTitle: 'الإعدادات المحفوظة', creatorsTitle: 'حساسية المشاهير (0–200)', creatorsHint: 'اضغط للتحميل', creatorsDesc: 'إعدادات 0–200 مستوحاة من أشهر لاعبي فري فاير. اضغط على أي لاعب لتحميل إعداداته ونسخها.', settingsTitle: 'إعدادات الهاتف لرفع الفريمات والهيدشوت', settingsHint: 'تشغيل / إيقاف في الإعدادات', sensLabels: ['عام', 'نقطة حمراء', 'عدسة 2X', 'عدسة 4X', 'عدسة القناص', 'نظرة حرة'] }
 
       };
 
@@ -2018,33 +2292,33 @@ html
 
       var WEAPONS = {
 
-        all:        { gen: 0, red: 0, s2x: 0, s4x: 0, awm: 0, fire: 0, tip: '<strong>All-Round Drag:</strong> Place crosshair slightly above chest level and swipe upward in a smooth J-drag.' },
+        all:        { gen: 0, red: 0, s2x: 0, s4x: 0, awm: 0, fire: 0, tip: '<strong>All-Round Micro-Drag:</strong> Start at stomach level and flick upward 1 cm in a quick J-curve.' },
 
-        deagle:     { gen: 4, red: 6, s2x: 0, s4x: 0, awm: 0, fire: -2, tip: '<strong>Desert Eagle / M1887 Technique:</strong> Use a fast curved J-drag from below the enemy feet or chest when enemy stands still.' },
+        deagle:     { gen: 4, red: 6, s2x: 0, s4x: 0, awm: 0, fire: -2, tip: '<strong>Desert Eagle / M1887 Secret:</strong> Wait 0.2s when enemy stops moving, then flick fast upward from below their waist.' },
 
-        mp40:       { gen: 6, red: 4, s2x: -2, s4x: -4, awm: 0, fire: 2, tip: '<strong>MP40 / UMP Spray Technique:</strong> Pull up gently while strafing left/right—do not flick too hard or bullets go over the head.' },
+        mp40:       { gen: 6, red: 4, s2x: -2, s4x: -4, awm: 0, fire: 2, tip: '<strong>MP40 / UMP Secret:</strong> Drag gently upward while strafing—smooth short pulls lock straight onto the head.' },
 
-        woodpecker: { gen: -2, red: 4, s2x: 4, s4x: 4, awm: 0, fire: -1, tip: '<strong>Woodpecker / AC80 Technique:</strong> Tap-fire 1–2 bullets with a short crisp upward micro-flick instead of holding fire.' },
+        woodpecker: { gen: -2, red: 4, s2x: 4, s4x: 4, awm: 0, fire: -1, tip: '<strong>Woodpecker / AC80 Secret:</strong> Fire 1–2 tap shots with a sharp upward micro-flick instead of spraying.' },
 
-        awm:        { gen: 2, red: -4, s2x: 2, s4x: 6, awm: 14, fire: 0, tip: '<strong>Double AWM Technique:</strong> Aim near upper torso, scope-shoot-quick weapon switch rapidly to eliminate reload delay.' }
+        awm:        { gen: 2, red: -4, s2x: 2, s4x: 6, awm: 14, fire: 0, tip: '<strong>Double AWM Secret:</strong> Aim upper chest, quick-scope and fast-switch weapon immediately.' }
 
       };
 
       var CREATORS = [
 
-        { id: 'white444', name: 'White444', role: 'One-Tap Legend', desc: 'Ultra-fast Desert Eagle & M1887 flick headshots', fireBtn: 42, gfx: 'Smooth + High FPS', dpi: '550–620 DPI (Android)', vals: [196, 192, 178, 164, 118, 170] },
+        { id: 'white444', name: 'White444', role: 'One-Tap Legend', desc: 'Ultra-fast Desert Eagle & M1887 flick headshots', fireBtn: 41, gfx: 'Smooth + High FPS', dpi: '550–620 DPI (Android)', vals: [198, 194, 180, 166, 118, 174] },
 
-        { id: 'b2k', name: 'B2K (Born2Kill)', role: 'AWM Sniper King', desc: 'Fast 360 movement + steady double-AWM & 4X scope', fireBtn: 45, gfx: 'Standard + High FPS', dpi: '520–580 DPI (Android)', vals: [190, 176, 168, 154, 136, 166] },
+        { id: 'b2k', name: 'B2K (Born2Kill)', role: 'AWM Sniper King', desc: 'Fast 360 movement + steady double-AWM & 4X scope', fireBtn: 44, gfx: 'Standard + High FPS', dpi: '520–580 DPI (Android)', vals: [192, 178, 170, 156, 138, 168] },
 
-        { id: 'raistar', name: 'Raistar', role: 'Speed & Drag King', desc: 'Lightning gloo-wall spins & SMG / shotgun headshot drag', fireBtn: 44, gfx: 'Smooth + High FPS', dpi: '540–600 DPI (Android)', vals: [198, 188, 172, 156, 116, 182] },
+        { id: 'raistar', name: 'Raistar', role: 'Speed & Drag King', desc: 'Lightning gloo-wall spins & SMG / shotgun headshot drag', fireBtn: 43, gfx: 'Smooth + High FPS', dpi: '540–600 DPI (Android)', vals: [199, 190, 174, 158, 116, 184] },
 
-        { id: 'ruok', name: 'Ruok FF', role: 'Red Number Master', desc: 'Controlled smooth upward drag with zero aim shake', fireBtn: 43, gfx: 'Ultra + High FPS', dpi: '500–560 DPI (Android)', vals: [192, 186, 174, 160, 120, 162] },
+        { id: 'ruok', name: 'Ruok FF', role: 'Red Number Master', desc: 'Controlled smooth upward drag with zero aim shake', fireBtn: 42, gfx: 'Ultra + High FPS', dpi: '500–560 DPI (Android)', vals: [194, 188, 176, 162, 120, 164] },
 
-        { id: 'vincenzo', name: 'Vincenzo', role: '1v4 Clutch & Drag', desc: 'Balanced long-range AR + close-range M1887 control', fireBtn: 46, gfx: 'Ultra + High FPS', dpi: '480–540 DPI (Android)', vals: [188, 180, 170, 158, 124, 158] },
+        { id: 'vincenzo', name: 'Vincenzo', role: '1v4 Clutch & Drag', desc: 'Balanced long-range AR + close-range M1887 control', fireBtn: 45, gfx: 'Ultra + High FPS', dpi: '480–540 DPI (Android)', vals: [190, 182, 172, 160, 124, 160] },
 
-        { id: 'nobru', name: 'Nobru', role: 'Tournament Rush', desc: 'Steady ranked spray accuracy + quick camera turning', fireBtn: 48, gfx: 'Standard + High FPS', dpi: '460–520 DPI (Android)', vals: [184, 174, 166, 155, 122, 160] },
+        { id: 'nobru', name: 'Nobru', role: 'Tournament Rush', desc: 'Steady ranked spray accuracy + quick camera turning', fireBtn: 47, gfx: 'Standard + High FPS', dpi: '460–520 DPI (Android)', vals: [186, 176, 168, 156, 122, 162] },
 
-        { id: 'm8n', name: 'M8N', role: 'Sniper & One-Tap', desc: 'Crisp desert eagle + fast sniper switch precision', fireBtn: 44, gfx: 'Standard + High FPS', dpi: '520–580 DPI (Android)', vals: [194, 182, 170, 158, 132, 168] }
+        { id: 'm8n', name: 'M8N', role: 'Sniper & One-Tap', desc: 'Crisp desert eagle + fast sniper switch precision', fireBtn: 43, gfx: 'Standard + High FPS', dpi: '520–580 DPI (Android)', vals: [195, 184, 172, 160, 132, 170] }
 
       ];
 
@@ -2054,19 +2328,19 @@ html
 
           { name: 'Low Power Mode', badge: 'OFF', cls: 'off', path: 'Settings > Battery > Low Power Mode', desc: 'Always turn OFF before playing. Low Power Mode slows down your chip and locks 120Hz iPhones to 60Hz.' },
 
-          { name: 'Limit Frame Rate', badge: 'OFF', cls: 'off', path: 'Settings > Accessibility > Motion > Limit Frame Rate', desc: 'On ProMotion iPhones (13 Pro / 14 Pro / 15 Pro / 16 Pro / 17 Pro), keep OFF for 120Hz smoothness.' },
+          { name: 'Limit Frame Rate', badge: 'OFF', cls: 'off', path: 'Settings > Accessibility > Motion > Limit Frame Rate', desc: 'On ProMotion iPhones (13 Pro–17 Pro), keep OFF so gameplay stays ultra-smooth at 120Hz.' },
 
-          { name: 'Touch Accommodations', badge: 'OFF', cls: 'off', path: 'Settings > Accessibility > Touch > Touch Accommodations', desc: 'Keep OFF so iOS does not add hold delays when flicking upward for one-tap headshots.' },
+          { name: 'Touch Accommodations', badge: 'OFF', cls: 'off', path: 'Settings > Accessibility > Touch > Touch Accommodations', desc: 'Keep OFF so iOS does not delay your fast upward micro-drag headshots.' },
 
-          { name: 'Haptic Touch Speed', badge: 'FAST', cls: 'set', path: 'Settings > Accessibility > Touch > Haptic Touch', desc: 'Set to Fast for quicker touch feel across your display.' },
+          { name: 'Haptic Touch Speed', badge: 'FAST', cls: 'set', path: 'Settings > Accessibility > Touch > Haptic Touch', desc: 'Set to Fast for snappier touch feel across your display.' },
 
-          { name: 'Display Zoom', badge: 'DEFAULT', cls: 'set', path: 'Settings > Display & Brightness > Display Zoom', desc: 'Use Default (not Larger Text) so your HUD buttons and drag room stay clean.' },
+          { name: 'Display Zoom', badge: 'DEFAULT', cls: 'set', path: 'Settings > Display & Brightness > Display Zoom', desc: 'Use Default (not Larger Text) so your HUD buttons and drag space stay clean.' },
 
-          { name: 'Gaming Focus Mode', badge: 'ON', cls: 'on', path: 'Settings > Focus > + Gaming', desc: 'Turn ON while playing to block WhatsApp/Instagram pop-up banners mid-fight.' },
+          { name: 'Gaming Focus Mode', badge: 'ON', cls: 'on', path: 'Settings > Focus > + Gaming', desc: 'Turn ON while playing to block WhatsApp/Instagram pop-ups mid-fight.' },
 
           { name: 'Background App Refresh', badge: 'OFF', cls: 'off', path: 'Settings > General > Background App Refresh', desc: 'Turn OFF for heavy social/video apps to keep RAM free and temperature cool.' },
 
-          { name: 'In-Game Graphics & FPS', badge: 'HIGH FPS', cls: 'on', path: 'Free Fire > Settings > Display', desc: 'Use Smooth or Standard graphics with High FPS = High for consistent red headshots.' }
+          { name: 'In-Game Graphics & FPS', badge: 'HIGH FPS', cls: 'on', path: 'Free Fire > Settings > Display', desc: 'Use Smooth or Standard graphics with High FPS = High for instant red headshots.' }
 
         ],
 
@@ -2084,9 +2358,9 @@ html
 
           { name: 'Animation Scales', badge: '0.5x', cls: 'set', path: 'Settings > Developer options > Window/Transition scale', desc: 'Set Window, Transition, and Animator scales to 0.5x.' },
 
-          { name: 'Storage & Cooling', badge: '15%+ FREE', cls: 'on', path: 'Settings > Storage', desc: 'Keep 15%+ storage free and remove thick cases while playing long ranked sessions.' },
+          { name: 'Storage & Cooling', badge: '15%+ FREE', cls: 'on', path: 'Settings > Storage', desc: 'Keep 15%+ storage free and remove thick cases during long ranked sessions.' },
 
-          { name: 'In-Game Graphics & FPS', badge: 'HIGH FPS', cls: 'on', path: 'Free Fire > Settings > Display', desc: 'Smooth or Standard graphics + High FPS = High gives the cleanest drag control.' }
+          { name: 'In-Game Graphics & FPS', badge: 'HIGH FPS', cls: 'on', path: 'Free Fire > Settings > Display', desc: 'Smooth or Standard graphics + High FPS = High gives the cleanest micro-drag control.' }
 
         ]
 
@@ -2094,19 +2368,19 @@ html
 
       /* ===========================================================
 
-         DAILY PRO SPIN CHALLENGE
+         4. DAILY PRO SPIN & 15s HEADSHOT MINI-GAME
 
          =========================================================== */
 
       var CHALLENGES = [
 
-        { title: 'Desert Eagle One-Tap King', sub: 'Apply deagle boost & hit 5 headshots in Training!', mode: 'headshot', weapon: 'deagle' },
+        { title: 'God-Tier Desert Eagle King', sub: '199 General Micro-Drag! Hit 5 one-taps in Training.', mode: 'god', weapon: 'deagle' },
 
-        { title: 'M1887 Jump-Shot Demon', sub: 'Close-range rush challenge with 42% Fire Button!', mode: 'rush', weapon: 'deagle' },
+        { title: 'M1887 Jump-Shot Demon', sub: '41% Fire Button speed flicks in 1v1 Custom Room!', mode: 'god', weapon: 'deagle' },
 
         { title: 'Double AWM Sniper God', sub: 'Switch fast! Precision 4X & Sniper Scope ready.', mode: 'sniper', weapon: 'awm' },
 
-        { title: 'MP40 Cobra Rush', sub: 'High General speed for fast 360 gloo-wall spins!', mode: 'rush', weapon: 'mp40' },
+        { title: 'MP40 Cobra Rush', sub: 'Lightning 360 gloo-wall spins & SMG drags!', mode: 'rush', weapon: 'mp40' },
 
         { title: 'Woodpecker Tap Master', sub: '2-tap headshots from long range in CS Ranked!', mode: 'balanced', weapon: 'woodpecker' }
 
@@ -2122,25 +2396,15 @@ html
 
         box.innerHTML = '<div class="spin-title">' + pick.title + '</div><div class="spin-sub">' + pick.sub + '</div>';
 
-        selectedMode = pick.mode;
-
-        selectedWeapon = pick.weapon;
+        selectedMode = pick.mode; selectedWeapon = pick.weapon;
 
         document.querySelectorAll('#modeGrid .mode-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-mode') === pick.mode); });
 
         document.querySelectorAll('#weaponGrid .weapon-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-weapon') === pick.weapon); });
 
-        generateForDevice();
-
-        showToast('CHALLENGE APPLIED!');
+        generateForDevice(); showToast('CHALLENGE APPLIED!');
 
       });
-
-      /* ===========================================================
-
-         15-SECOND HEADSHOT DRAG MINI-GAME
-
-         =========================================================== */
 
       var LS_BEST = 'kff_arena_best_v1', MEM_BEST = 0;
 
@@ -2152,13 +2416,7 @@ html
 
       var dragStartY = null;
 
-      function getBestScore() {
-
-        try { var v = Number(localStorage.getItem(LS_BEST)); if (v) return v; } catch (e) {}
-
-        return MEM_BEST;
-
-      }
+      function getBestScore() { try { var v = Number(localStorage.getItem(LS_BEST)); if (v) return v; } catch (e) {} return MEM_BEST; }
 
       function setBestScore(v) { MEM_BEST = v; try { localStorage.setItem(LS_BEST, String(v)); } catch (e) {} }
 
@@ -2166,9 +2424,7 @@ html
 
       function placeTarget() {
 
-        var maxX = Math.max(40, arenaStage.clientWidth - 135);
-
-        var maxY = Math.max(20, arenaStage.clientHeight - 85);
+        var maxX = Math.max(40, arenaStage.clientWidth - 135), maxY = Math.max(20, arenaStage.clientHeight - 85);
 
         arenaTarget.style.left = Math.round(18 + Math.random() * maxX) + 'px';
 
@@ -2180,15 +2436,9 @@ html
 
         var pop = document.createElement('div');
 
-        pop.className = 'hit-pop';
+        pop.className = 'hit-pop'; pop.textContent = text; pop.style.color = color;
 
-        pop.textContent = text;
-
-        pop.style.color = color;
-
-        pop.style.left = arenaTarget.style.left;
-
-        pop.style.top = arenaTarget.style.top;
+        pop.style.left = arenaTarget.style.left; pop.style.top = arenaTarget.style.top;
 
         arenaStage.appendChild(pop);
 
@@ -2202,9 +2452,7 @@ html
 
         if (arenaTimer) { clearInterval(arenaTimer); arenaTimer = null; }
 
-        arenaTarget.style.display = 'none';
-
-        arenaHint.style.display = 'block';
+        arenaTarget.style.display = 'none'; arenaHint.style.display = 'block';
 
         var best = getBestScore();
 
@@ -2234,17 +2482,13 @@ html
 
         this.textContent = 'Playing...';
 
-        arenaHint.style.display = 'none';
-
-        arenaTarget.style.display = 'flex';
+        arenaHint.style.display = 'none'; arenaTarget.style.display = 'flex';
 
         placeTarget();
 
         arenaTimer = setInterval(function () {
 
-          arenaSecs -= 1;
-
-          document.getElementById('arenaTime').textContent = arenaSecs + 's';
+          arenaSecs -= 1; document.getElementById('arenaTime').textContent = arenaSecs + 's';
 
           if (arenaSecs <= 0) endArenaGame();
 
@@ -2256,29 +2500,17 @@ html
 
         if (!arenaActive || dragStartY === null) return;
 
-        var delta = dragStartY - endY;
+        var delta = dragStartY - endY; dragStartY = null;
 
-        dragStartY = null;
-
-        if (delta >= 28 && delta <= 135) {
+        if (delta >= 26 && delta <= 135) {
 
           arenaScore += 150; arenaHsCount += 1;
 
-          SFX.headshot();
-
-          spawnHitText('-495 HEADSHOT!', '#ff2e4c');
-
-          placeTarget();
+          SFX.headshot(); spawnHitText('-495 HEADSHOT!', '#ff2e63'); placeTarget();
 
         } else if (delta > 6) {
 
-          arenaScore += 35;
-
-          SFX.click();
-
-          spawnHitText('-38 BODY', '#e9d5ff');
-
-          placeTarget();
+          arenaScore += 35; SFX.click(); spawnHitText('-38 BODY', '#e9d5ff'); placeTarget();
 
         }
 
@@ -2288,29 +2520,11 @@ html
 
       }
 
-      arenaFirePad.addEventListener('touchstart', function (e) {
+      arenaFirePad.addEventListener('touchstart', function (e) { if (!arenaActive) return; e.preventDefault(); dragStartY = e.touches[0].clientY; }, { passive: false });
 
-        if (!arenaActive) return;
+      arenaFirePad.addEventListener('touchmove', function (e) { if (arenaActive) e.preventDefault(); }, { passive: false });
 
-        e.preventDefault();
-
-        dragStartY = e.touches[0].clientY;
-
-      }, { passive: false });
-
-      arenaFirePad.addEventListener('touchmove', function (e) {
-
-        if (arenaActive) e.preventDefault();
-
-      }, { passive: false });
-
-      arenaFirePad.addEventListener('touchend', function (e) {
-
-        if (!arenaActive || !e.changedTouches.length) return;
-
-        handleSwipeEnd(e.changedTouches[0].clientY);
-
-      });
+      arenaFirePad.addEventListener('touchend', function (e) { if (arenaActive && e.changedTouches.length) handleSwipeEnd(e.changedTouches[0].clientY); });
 
       arenaFirePad.addEventListener('mousedown', function (e) { if (arenaActive) dragStartY = e.clientY; });
 
@@ -2318,15 +2532,15 @@ html
 
       /* ===========================================================
 
-         GENERATOR & APP STATE
+         5. GENERATOR & CORE UI
 
          =========================================================== */
 
       var LS_SAVED = 'kff_saved_setups_v1', MEM_SAVED = [];
 
-      var currentLang = 'en', selectedBrand = 'Apple', selectedMode = 'headshot', selectedWeapon = 'all', jitter = 0;
+      var currentLang = 'en', selectedBrand = 'Apple', selectedMode = 'god', selectedWeapon = 'all', jitter = 0;
 
-      var currentVals = null, currentLabel = '', currentFireNum = 45, currentGfx = 'Smooth + High FPS', currentDpi = '', currentIsAndroid = false;
+      var currentVals = null, currentLabel = '', currentFireNum = 41, currentGfx = 'Smooth + High FPS', currentDpi = '', currentIsAndroid = false;
 
       function $(id) { return document.getElementById(id); }
 
@@ -2374,9 +2588,7 @@ html
 
       $('langBar').addEventListener('click', function (e) {
 
-        var code = e.target.getAttribute('data-lang');
-
-        if (!code || !LANG[code]) return;
+        var code = e.target.getAttribute('data-lang'); if (!code || !LANG[code]) return;
 
         SFX.tab(); currentLang = code;
 
@@ -2526,7 +2738,7 @@ html
 
       function updateFirePreview(pct) {
 
-        var clamped = Math.max(35, Math.min(65, Number(pct) || 45));
+        var clamped = Math.max(35, Math.min(65, Number(pct) || 41));
 
         currentFireNum = clamped; fireSlider.value = clamped;
 
@@ -2568,49 +2780,51 @@ html
 
         var bases = {
 
-          ios_pro:  { gen: 185, red: 175, s2x: 164, s4x: 152, awm: 118, look: 150, fire: 44, gfx: 'Ultra + High FPS', dpi: '' },
+          ios_pro:  { gen: 188, red: 180, s2x: 168, s4x: 155, awm: 120, look: 154, fire: 42, gfx: 'Ultra + High FPS', dpi: '' },
 
-          ios_std:  { gen: 190, red: 180, s2x: 168, s4x: 156, awm: 122, look: 154, fire: 46, gfx: 'Standard + High FPS', dpi: '' },
+          ios_std:  { gen: 192, red: 185, s2x: 172, s4x: 158, awm: 124, look: 158, fire: 43, gfx: 'Standard + High FPS', dpi: '' },
 
-          ios_old:  { gen: 194, red: 185, s2x: 174, s4x: 162, awm: 128, look: 160, fire: 48, gfx: 'Smooth + High FPS', dpi: '' },
+          ios_old:  { gen: 196, red: 190, s2x: 176, s4x: 164, awm: 128, look: 162, fire: 45, gfx: 'Smooth + High FPS', dpi: '' },
 
-          flagship: { gen: 183, red: 173, s2x: 161, s4x: 148, awm: 116, look: 146, fire: 44, gfx: 'Ultra + High FPS', dpi: '470–520 DPI (Conservative Safe)' },
+          flagship: { gen: 186, red: 178, s2x: 165, s4x: 152, awm: 118, look: 150, fire: 42, gfx: 'Ultra + High FPS', dpi: '490–540 DPI (Micro-Drag Safe)' },
 
-          upper:    { gen: 189, red: 179, s2x: 167, s4x: 154, awm: 120, look: 152, fire: 46, gfx: 'Standard + High FPS', dpi: '480–540 DPI (Recommended)' },
+          upper:    { gen: 191, red: 184, s2x: 170, s4x: 158, awm: 122, look: 156, fire: 43, gfx: 'Standard + High FPS', dpi: '510–560 DPI (Recommended)' },
 
-          mid:      { gen: 194, red: 186, s2x: 174, s4x: 162, awm: 126, look: 158, fire: 48, gfx: 'Smooth + High FPS', dpi: '520–580 DPI (Recommended)' },
+          mid:      { gen: 195, red: 189, s2x: 176, s4x: 164, awm: 128, look: 162, fire: 45, gfx: 'Smooth + High FPS', dpi: '540–600 DPI (Recommended)' },
 
-          budget:   { gen: 198, red: 192, s2x: 182, s4x: 170, awm: 134, look: 166, fire: 52, gfx: 'Smooth + Normal/High FPS', dpi: '580–640 DPI (Smooth Drag)' }
+          budget:   { gen: 198, red: 194, s2x: 184, s4x: 172, awm: 134, look: 168, fire: 48, gfx: 'Smooth + Normal/High FPS', dpi: '590–650 DPI (Boosted Drag)' }
 
         };
 
         var modeMap = {
 
+          god:      { gen: 10, red: 12, s2x: 8, s4x: 6, awm: 0, look: 10, fire: -2, label: '⚡ God-Tier Red (Micro-Drag)' },
+
           headshot: { gen: 6, red: 8, s2x: 4, s4x: 2, awm: -4, look: 0, fire: -1, label: 'One-Tap Headshot' },
 
           balanced: { gen: 0, red: 0, s2x: 2, s4x: 4, awm: 4, look: 6, fire: 0, label: 'Balanced Ranked' },
 
-          rush:     { gen: 9, red: 5, s2x: -2, s4x: -6, awm: -8, look: 16, fire: 2, label: 'Fast Rush / SMG' },
+          rush:     { gen: 9, red: 5, s2x: -2, s4x: -6, awm: -8, look: 16, fire: 1, label: 'Fast Rush / SMG' },
 
           sniper:   { gen: 4, red: -2, s2x: 2, s4x: 4, awm: 14, look: 8, fire: 0, label: 'AWM / Sniper' }
 
         };
 
-        var b = bases[tier] || bases.mid, m = modeMap[selectedMode] || modeMap.headshot, w = WEAPONS[selectedWeapon] || WEAPONS.all;
+        var b = bases[tier] || bases.mid, m = modeMap[selectedMode] || modeMap.god, w = WEAPONS[selectedWeapon] || WEAPONS.all;
 
         currentVals = [
 
-          clamp200(b.gen + m.gen + w.gen + rand(1, 7)),
+          clamp200(b.gen + m.gen + w.gen + rand(1, 5)),
 
-          clamp200(b.red + m.red + w.red + rand(3, 7)),
+          clamp200(b.red + m.red + w.red + rand(3, 5)),
 
-          clamp200(b.s2x + m.s2x + w.s2x + rand(5, 9)),
+          clamp200(b.s2x + m.s2x + w.s2x + rand(5, 7)),
 
-          clamp200(b.s4x + m.s4x + w.s4x + rand(7, 9)),
+          clamp200(b.s4x + m.s4x + w.s4x + rand(7, 7)),
 
-          clamp200(b.awm + m.awm + w.awm + rand(9, 11)),
+          clamp200(b.awm + m.awm + w.awm + rand(9, 9)),
 
-          clamp200(b.look + m.look + rand(11, 11))
+          clamp200(b.look + m.look + rand(11, 9))
 
         ];
 
@@ -2654,7 +2868,7 @@ html
 
         $('resModeChip').textContent = chipText; $('resGraphicsChip').textContent = currentGfx;
 
-        var power = Math.min(99, Math.max(88, Math.round(78 + ((currentVals[0] + currentVals[1]) / 400) * 21)));
+        var power = Math.min(99, Math.max(90, Math.round(79 + ((currentVals[0] + currentVals[1]) / 400) * 20)));
 
         $('resPowerScore').textContent = power + '% RED NUMBER RATING';
 
@@ -2666,7 +2880,7 @@ html
 
           androidDpiBox.style.display = 'block';
 
-          androidDpiBox.innerHTML = '<strong>Android DPI Recommendation:</strong> ' + currentDpi + ' &mdash; Change manually in <em>Settings &gt; Developer options &gt; Smallest width</em>. (Avoid going above 700.)';
+          androidDpiBox.innerHTML = '<strong>Android DPI Recommendation:</strong> ' + currentDpi + ' &mdash; Change manually in <em>Settings &gt; Developer options &gt; Smallest width</em>. (Never go above 700.)';
 
         } else { androidDpiBox.style.display = 'none'; }
 
@@ -2704,13 +2918,7 @@ html
 
       });
 
-      function getSavedSetups() {
-
-        try { var raw = localStorage.getItem(LS_SAVED); if (raw) { MEM_SAVED = JSON.parse(raw) || []; return MEM_SAVED; } } catch (e) {}
-
-        return MEM_SAVED;
-
-      }
+      function getSavedSetups() { try { var raw = localStorage.getItem(LS_SAVED); if (raw) { MEM_SAVED = JSON.parse(raw) || []; return MEM_SAVED; } } catch (e) {} return MEM_SAVED; }
 
       function setSavedSetups(arr) { MEM_SAVED = arr; try { localStorage.setItem(LS_SAVED, JSON.stringify(arr)); } catch (e) {} }
 
@@ -2776,8 +2984,6 @@ html
 
       });
 
-      // Dark Purple & Black Aesthetic PNG Card Export
-
       saveImgBtn.addEventListener('click', function () {
 
         if (!currentVals) return;
@@ -2790,7 +2996,7 @@ html
 
         var bg = ctx.createLinearGradient(0, 0, 900, 1040);
 
-        bg.addColorStop(0, '#16092b'); bg.addColorStop(1, '#05040a');
+        bg.addColorStop(0, '#16092b'); bg.addColorStop(1, '#040308');
 
         ctx.fillStyle = bg; ctx.fillRect(0, 0, 900, 1040);
 
@@ -2804,7 +3010,7 @@ html
 
         ctx.fillStyle = '#c084fc'; ctx.font = 'bold 28px sans-serif';
 
-        ctx.fillText('KING FREE FIRE • AESTHETIC SENSITIVITY (0-200)', 60, 88);
+        ctx.fillText('KING FREE FIRE • 3D ESPORTS SENSITIVITY', 60, 88);
 
         ctx.fillStyle = '#ffffff'; ctx.font = 'bold 40px sans-serif';
 
@@ -2824,13 +3030,13 @@ html
 
           ctx.fillStyle = '#f5f3ff'; ctx.font = 'bold 28px sans-serif'; ctx.fillText(labels[i].toUpperCase(), 86, y + 42);
 
-          ctx.fillStyle = '#e879f9'; ctx.font = 'bold 38px sans-serif'; ctx.fillText(String(currentVals[i]) + ' / 200', 670, y + 44);
+          ctx.fillStyle = '#f0abfc'; ctx.font = 'bold 38px sans-serif'; ctx.fillText(String(currentVals[i]) + ' / 200', 670, y + 44);
 
           ctx.fillStyle = 'rgba(255,255,255,0.1)'; ctx.fillRect(86, y + 60, 728, 14);
 
           var barGrad = ctx.createLinearGradient(86, 0, 814, 0);
 
-          barGrad.addColorStop(0, '#7e22ce'); barGrad.addColorStop(1, '#ec4899');
+          barGrad.addColorStop(0, '#7e22ce'); barGrad.addColorStop(1, '#ff2e63');
 
           ctx.fillStyle = barGrad; ctx.fillRect(86, y + 60, Math.round(728 * (currentVals[i] / 200)), 14);
 
